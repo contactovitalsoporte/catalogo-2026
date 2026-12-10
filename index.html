@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TABLA DE REFERENCIA RÁPIDA: CATÁLOGO 2026 - CONTACTO VITAL</title>
     <link rel="icon" type="image/png" href="img/logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #10233f;
@@ -18,6 +18,9 @@
             --text-main: #26364a;
             --text-muted: #6b7b91;
             --border-color: #dce5f0;
+            --warning-bg: #fff8eb;
+            --warning-border: #f59e0b;
+            --warning-text: #92400e;
             --shadow-sm: 0 8px 24px rgba(24, 55, 91, 0.06);
             --shadow-md: 0 16px 40px rgba(24, 55, 91, 0.10);
         }
@@ -118,6 +121,333 @@
             opacity: 0.7;
         }
 
+        /* ==========================================
+           MÓDULO 1: BÚSQUEDA Y FILTRADO INTELIGENTE
+           ========================================== */
+        .search-hub {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 20px 22px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 34px;
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .catalog-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .search-label {
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 700;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+            display: flex;
+            align-items: center;
+        }
+
+        #product-search {
+            width: 100%;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 13px 130px 13px 16px;
+            font: inherit;
+            font-size: 0.98rem;
+            color: var(--text-main);
+            background: var(--surface-soft);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        #product-search:focus {
+            border-color: var(--accent);
+            background: var(--surface);
+            box-shadow: 0 0 0 4px rgba(29, 120, 242, 0.14);
+        }
+
+        .search-shortcuts-hint {
+            position: absolute;
+            right: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+        }
+
+        .kbd-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2px 6px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+
+        .clear-search-btn {
+            position: absolute;
+            right: 105px;
+            background: rgba(107, 123, 145, 0.14);
+            border: none;
+            color: var(--text-main);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .clear-search-btn.visible {
+            display: inline-flex;
+        }
+
+        .clear-search-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .search-status-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-count {
+            color: var(--primary-soft);
+            background: var(--accent-soft);
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .reset-filters-btn {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .reset-filters-btn.visible {
+            display: inline-flex;
+        }
+
+        .reset-filters-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        /* Barra de filtros rápidos por necesidad */
+        .quick-filters-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .filters-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .filter-chip {
+            border: 1px solid var(--border-color);
+            background: var(--surface-soft);
+            color: var(--text-main);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .filter-chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(29, 120, 242, 0.28);
+        }
+
+        .filter-chip[data-filter="precauciones"] {
+            border-color: rgba(245, 158, 11, 0.45);
+            background: #fffbeb;
+            color: #92400e;
+        }
+
+        .filter-chip[data-filter="precauciones"]:hover {
+            border-color: #f59e0b;
+            background: #fef3c7;
+        }
+
+        .filter-chip[data-filter="precauciones"].active {
+            background: #d97706;
+            border-color: #d97706;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.30);
+        }
+
+        /* Banner informativo de protocolo de precauciones */
+        .precautions-protocol-banner {
+            display: none;
+            background: var(--warning-bg);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-left: 5px solid var(--warning-border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: var(--warning-text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .precautions-protocol-banner.visible {
+            display: block;
+            animation: fadeInDown 0.25s ease;
+        }
+
+        .precautions-protocol-banner strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Etiquetas comerciales dentro de cada tarjeta */
+        .card-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+
+        .uso-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .uso-inmediato {
+            background: #eef2ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe;
+        }
+
+        .uso-diario {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .uso-precaucion {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .precaucion-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 3px solid #f59e0b;
+            border-radius: 8px;
+            padding: 9px 11px;
+            margin-top: 2px;
+        }
+
+        .precaucion-box .spec-label {
+            color: #b45309;
+        }
+
+        .precaucion-box .spec-value {
+            color: #78350f;
+            font-size: 0.88rem;
+        }
+
+        /* Estado sin resultados */
+        .empty-catalog-state {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 48px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 36px;
+        }
+
+        .empty-catalog-state.visible {
+            display: block;
+        }
+
+        .empty-catalog-state h3 {
+            margin: 0 0 8px;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .empty-catalog-state p {
+            margin: 0 0 18px;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
         /* Estilos de Secciones */
         .wiki-section {
             margin-bottom: 45px;
@@ -134,6 +464,19 @@
             border: 1px solid rgba(29, 120, 242, 0.10);
             border-left: 5px solid var(--accent);
             letter-spacing: -0.02em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-counter {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.85);
+            padding: 4px 11px;
+            border-radius: 999px;
         }
 
         /* Cuadrícula de Fichas tipo Wiki */
@@ -235,7 +578,7 @@
             padding: 22px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             flex-grow: 1;
         }
 
@@ -263,7 +606,7 @@
         .spec-row {
             display: flex;
             flex-direction: column;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
         }
 
         .spec-label {
@@ -280,98 +623,41 @@
             line-height: 1.4;
         }
 
-        /* Mejoras de legibilidad y búsqueda rápida */
-        .catalog-toolbar {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            background: rgba(255,255,255,0.92);
-            padding: 15px 18px;
-            border-radius: 16px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-color);
-            margin-bottom: 34px;
-            backdrop-filter: blur(12px);
-        }
-
-        .search-label {
-            color: var(--primary);
-            font-size: 1.05rem;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        #product-search {
-            flex: 1;
-            min-width: 0;
-            border: 1px solid var(--border-color);
-            border-radius: 11px;
-            padding: 13px 16px;
-            font: inherit;
-            font-size: 0.98rem;
-            color: var(--text-main);
-            background: var(--surface-soft);
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-        }
-
-        #product-search:focus {
-            border-color: var(--accent);
-            background: var(--surface);
-            box-shadow: 0 0 0 4px rgba(29,120,242,0.12);
-        }
-
-        .search-count {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .no-results {
-            display: none;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 24px;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            text-align: center;
-            grid-column: 1 / -1;
-        }
-
         @media (max-width: 700px) {
-            .wiki-header {
-                padding-right: 18px;
-            }
-
-            .logo-area {
-                align-items: flex-start;
-            }
-
-            .logo-area img {
-                width: clamp(54px, 18vw, 82px);
-                max-width: 24%;
-            }
-
+            .wiki-header { padding-right: 18px; }
+            .logo-area { align-items: flex-start; }
+            .logo-area img { width: clamp(54px, 18vw, 82px); max-width: 24%; }
             .catalog-toolbar { align-items: stretch; flex-direction: column; }
-            .search-label, .search-count { white-space: normal; }
+            .search-label { white-space: normal; }
+            .search-shortcuts-hint { display: none; }
+            #product-search { padding-right: 40px; }
+            .clear-search-btn { right: 12px; }
             .it-credit { text-align: center; }
         }
-        /* Modo oscuro añadido */
+
+        /* ==========================================
+           MODO OSCURO
+           ========================================== */
         body.dark-mode {
             --primary: #e2e8f0;
+            --primary-soft: #93c5fd;
             --accent: #60a5fa;
+            --accent-soft: rgba(96, 165, 250, 0.16);
             --bg-color: #0f172a;
+            --surface: #111827;
+            --surface-soft: #1e293b;
             --text-main: #e5e7eb;
             --text-muted: #94a3b8;
             --border-color: #334155;
+            --warning-bg: rgba(245, 158, 11, 0.14);
+            --warning-border: #f59e0b;
+            --warning-text: #fde68a;
         }
 
         body.dark-mode .wiki-header,
-        body.dark-mode .catalog-toolbar,
+        body.dark-mode .search-hub,
         body.dark-mode .producto-card,
-        body.dark-mode .no-results {
+        body.dark-mode .empty-catalog-state {
             background: #111827;
             border-color: var(--border-color);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
@@ -382,9 +668,9 @@
             color: #f8fafc;
         }
 
-        body.dark-mode .tag-wiki {
-            background: #1e293b;
-            color: #e2e8f0;
+        body.dark-mode .section-counter {
+            background: #0f172a;
+            color: #60a5fa;
         }
 
         body.dark-mode .producto-img-container {
@@ -410,6 +696,71 @@
 
         body.dark-mode #product-search::placeholder {
             color: #94a3b8;
+        }
+
+        body.dark-mode .kbd-badge {
+            background: #1e293b;
+            border-color: #475569;
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .filter-chip {
+            background: #1e293b;
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .filter-chip:hover {
+            background: #283548;
+            border-color: #60a5fa;
+        }
+
+        body.dark-mode .filter-chip.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        body.dark-mode .filter-chip[data-filter="precauciones"] {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #fcd34d;
+        }
+
+        body.dark-mode .filter-chip[data-filter="precauciones"].active {
+            background: #d97706;
+            color: #ffffff;
+        }
+
+        body.dark-mode .uso-inmediato {
+            background: rgba(99, 102, 241, 0.2);
+            color: #c7d2fe;
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        body.dark-mode .uso-diario {
+            background: rgba(16, 185, 129, 0.18);
+            color: #a7f3d0;
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        body.dark-mode .uso-precaucion {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fde68a;
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        body.dark-mode .precaucion-box {
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        body.dark-mode .precaucion-box .spec-label {
+            color: #fbbf24;
+        }
+
+        body.dark-mode .precaucion-box .spec-value {
+            color: #fde68a;
         }
 
         .theme-toggle {
@@ -466,7 +817,6 @@
                 font-size: 0.82rem;
             }
         }
-
 
         /* ==========================================
            CARRUSEL DE ANUNCIOS DE CAPACITACIÓN
@@ -603,7 +953,6 @@
                 transition: opacity 0.15s ease;
             }
         }
-
     </style>
 </head>
 <body>
@@ -622,8 +971,6 @@
             <span class="theme-toggle-icon" aria-hidden="true">☾</span>
             <span class="theme-toggle-text">Modo oscuro</span>
         </button>
-
-
 
         <!-- CARRUSEL DE ANUNCIOS DE CAPACITACIÓN -->
         <section class="capacitacion-banner" aria-label="Anuncios de capacitación">
@@ -650,8 +997,8 @@
                     <img src="img/capacitacion-7.webp" alt="Capacitación 7">
                 </div>
 
-                <button class="capacitacion-arrow capacitacion-prev" type="button" aria-label="Anuncio anterior">&#10094;</button>
-                <button class="capacitacion-arrow capacitacion-next" type="button" aria-label="Siguiente anuncio">&#10095;</button>
+                <button class="capacitacion-arrow capacitacion-prev" type="button" aria-label="Anuncio anterior">❮</button>
+                <button class="capacitacion-arrow capacitacion-next" type="button" aria-label="Siguiente anuncio">❯</button>
 
                 <div class="capacitacion-dots" aria-label="Seleccionar anuncio">
                     <button class="capacitacion-dot active" type="button" aria-label="Ver anuncio 1"></button>
@@ -665,40 +1012,94 @@
             </div>
         </section>
 
+        <!-- MÓDULO 1: BÚSQUEDA Y FILTRADO INTELIGENTE -->
+        <section class="search-hub" aria-label="Búsqueda inteligente y filtros de catálogo">
+            <div class="catalog-toolbar" role="search">
+                <label class="search-label" for="product-search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    Buscador Inteligente:
+                </label>
 
-        <div class="catalog-toolbar" role="search">
-            <label class="search-label" for="product-search">Buscar producto:</label>
-            <input id="product-search" type="search" placeholder="Escribe el nombre o una característica..." autocomplete="off">
-            <span class="search-count" id="search-count" aria-live="polite"></span>
+                <div class="search-input-wrapper">
+                    <input id="product-search" type="search" placeholder="Busca por nombre (ej. Viagra, Potensia, Maca) o necesidad del cliente..." autocomplete="off">
+                    <button type="button" class="clear-search-btn" id="clear-search-btn" aria-label="Limpiar búsqueda" title="Limpiar texto">×</button>
+                    <div class="search-shortcuts-hint" aria-hidden="true">
+                        <span class="kbd-badge">Ctrl+B</span>
+                        <span class="kbd-badge">Ctrl+F</span>
+                    </div>
+                </div>
+
+                <div class="search-status-group">
+                    <span class="search-count" id="search-count" aria-live="polite">59 productos</span>
+                    <button type="button" class="reset-filters-btn" id="reset-filters-btn">
+                        ↺ Limpiar filtros
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros rápidos por necesidad del cliente -->
+            <div class="quick-filters-bar" role="group" aria-label="Filtros rápidos por necesidad del cliente">
+                <span class="filters-title">Necesidad / Uso:</span>
+                <button type="button" class="filter-chip" data-filter="inmediato">⚡ Efecto inmediato / uso ocasional</button>
+                <button type="button" class="filter-chip" data-filter="diario">📅 Uso diario</button>
+                <button type="button" class="filter-chip" data-filter="retardante">⏱️ Control y retardante</button>
+                <button type="button" class="filter-chip" data-filter="energia">🔋 Energía y vitalidad</button>
+                <button type="button" class="filter-chip" data-filter="prostata">🛡️ Próstata</button>
+                <button type="button" class="filter-chip" data-filter="articulaciones">🦴 Articulaciones</button>
+                <button type="button" class="filter-chip" data-filter="precauciones">⚠️ Consultar precauciones</button>
+            </div>
+
+            <!-- Protocolo comercial al activar filtro de precauciones -->
+            <div class="precautions-protocol-banner" id="precautions-banner" role="alert">
+                <strong>⚠️ Protocolo Comercial de Precauciones Activo:</strong>
+                Verifica antes de recomendar: (1) Hipertensión arterial no controlada, cardiopatías o uso de nitratos/vasodilatadores; (2) No exceder la dosis máxima indicada en ficha; (3) En tópicos retardantes o con anestésicos locales, indicar lavado previo si habrá contacto oral; (4) En dispositivos de vacío o inhaladores, enfatizar uso recreativo/rehabilitación responsable y contraindicaciones médicas.
+            </div>
+        </section>
+
+        <!-- MENSAJE DE ESTADO VACÍO -->
+        <div class="empty-catalog-state" id="empty-state" role="status" aria-live="polite">
+            <h3>No se encontraron productos con esos criterios</h3>
+            <p id="empty-state-detail">Intenta con otro término relacionado o restablece los filtros activos para volver al catálogo completo.</p>
+            <button type="button" class="reset-filters-btn visible" id="empty-reset-btn">↺ Ver catálogo completo</button>
         </div>
-
 
         <!-- ========================================== -->
         <!-- SECCIÓN 1: SUPLEMENTOS ORALES -->
         <!-- ========================================== -->
-        <section class="wiki-section">
-            <h2 class="section-title">Sección 1: Suplementos de Administración Oral</h2>
+        <section class="wiki-section" data-section="orales">
+            <h2 class="section-title">
+                <span>Sección 1: Suplementos de Administración Oral</span>
+                <span class="section-counter"></span>
+            </h2>
             <div class="productos-grid">
 
-                            <!-- POTENZIA HONEY -->
-                <div class="producto-card">
+                <!-- POTENZIA HONEY -->
+                <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="potensia potencia miel honey sobre sachet ereccion libido pump rendimiento sexual viagra natural">
                     <div class="producto-img-container"><img src="img/potenziahoney.png" alt="POTENZIA HONEY"></div>
                     <div class="producto-info">
                         <span class="nuevo-badge">Nuevo</span>
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución cardiovascular</span>
+                        </div>
                         <h3 class="producto-titulo">POTENZIA HONEY</h3>
                         <div class="wiki-specs">
-                            <div class="spec-row"><span class="spec-label">¿Cuáles son los beneficios?</span><span class="spec-value">Mejora del rendimiento sexual y la ereccion, Aumento de libido, Apoyo hormonal, Energia, rendimiento y “pump” fisico.</span></div>
-                            <div class="spec-row"><span class="spec-label">Modo de consumo</span><span class="spec-value">Toma directa: Abrir el sachet o sobre por la parte superior e ingerir el contenido directamente con la boca poco a poco.<br>Disuelto en bebidas: También es común diluir el contenido del sobre en un vaso de agua tibia o mezclarlo con alguna infusión o té.</span></div>
-                            <div class="spec-row"><span class="spec-label">Sugerencia</span><span class="spec-value">sugerir consumirlo por la mañana o entre 30 y 60 minutos antes de realizar la actividad física o íntima.</span></div>
+                            <div class="spec-row"><span class="spec-label">¿Cuáles son los beneficios?</span><span class="spec-value">Mejora del rendimiento sexual y la erección, aumento de libido, apoyo hormonal, energía, rendimiento y "pump" físico.</span></div>
+                            <div class="spec-row"><span class="spec-label">Modo de consumo</span><span class="spec-value">Toma directa: Abrir el sachet o sobre por la parte superior e ingerir el contenido directamente con la boca poco a poco.<br>Disuelto en bebidas: Diluir el contenido del sobre en un vaso de agua tibia o mezclarlo con alguna infusión o té.</span></div>
+                            <div class="spec-row"><span class="spec-label">Sugerencia</span><span class="spec-value">Sugerir consumirlo por la mañana o entre 30 y 60 minutos antes de realizar la actividad física o íntima.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Consultar antecedentes de hipertensión arterial o problemas cardíacos. No consumir más de 1 sobre cada 48 horas.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- MACA CAPS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="maca peruana capsulas energia fatiga cansancio vitalidad hormonal libido deseo">
                     <div class="producto-img-container"><img src="img/maca.png" alt="MACA CAPS"></div>
                     <div class="producto-info">
                         <span class="nuevo-badge">Nueva presentación</span>
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">MACA CAPS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">En la mañana o al medio día, no de noche.</span></div>
@@ -709,36 +1110,49 @@
                 </div>
 
                 <!-- TIGER / VIGRA VEGETAL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato precauciones" data-keywords="viagra vigra tiger vegetal ereccion firmeza inmediato potencia sildenafil natural">
                     <div class="producto-img-container"><img src="img/tigervegetal.png" alt="TIGER VEGETAL"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución cardiovascular</span>
+                        </div>
                         <h3 class="producto-titulo">TIGER / VIGRA VEGETAL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Tomar 30-60 min antes del encuentro sexual.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Optimización de la función eréctil; asistencia técnica para lograr y mantener erecciones firmes con eficacia clínica.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">1 cápsula (duración de 4-5 horas).</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">No combinar con alcohol en exceso ni medicamentos vasodilatadores/nitratos. Evitar en hipertensión no controlada.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- DIA B-T CAPS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario precauciones" data-keywords="diabet diabetes azucar glucosa insulina metabolismo glicemia">
                     <div class="producto-img-container"><img src="img/diab-t.png" alt="DIA B-T CAPS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución glucemia</span>
+                        </div>
                         <h3 class="producto-titulo">DIA B-T CAPS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Con alimentos en el almuerzo o cena.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Soporte al metabolismo de la glucosa; mantenimiento de niveles normales de azúcar en sangre; equilibrio energético metabólico.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">1 cápsula.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Suplemento coadyuvante; no reemplaza insulina ni hipoglucemiantes médicos. Monitorear niveles de glucosa.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- HGH CV -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="hgh hormona crecimiento masa muscular regeneracion vitalidad gimnasio gym">
                     <div class="producto-img-container"><img src="img/hghcv.png" alt="HGH CV"></div>
                     <div class="producto-info">
                         <span class="nuevo-badge">Nueva presentación</span>
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">HGH CV</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Preferiblemente con las comidas.</span></div>
@@ -749,9 +1163,12 @@
                 </div>
 
                 <!-- SLIM BURNER -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="slim burner bajar peso quemador grasa metabolismo higado adelgazar">
                     <div class="producto-img-container"><img src="img/slimburner.png" alt="SLIM BURNER"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">SLIM BURNER</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Tomar con un vaso de agua antes de las comidas principales para una mejor asimilación.</span></div>
@@ -762,10 +1179,13 @@
                 </div>
 
                 <!-- PROSTA VITAL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario prostata" data-keywords="prosta vital prostata orinar miccion inflamacion vejiga flujo urinario">
                     <div class="producto-img-container"><img src="img/prostavital.png" alt="PROSTA VITAL"></div>
                     <div class="producto-info">
                         <span class="nuevo-badge">Nueva presentación</span>
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">PROSTA VITAL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Tomar después de una comida principal (almuerzo o cena) junto con un vaso de agua.</span></div>
@@ -776,10 +1196,13 @@
                 </div>
 
                 <!-- TESTO VITAL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="testo vital testosterona libido deseo sexual circulacion rendimiento">
                     <div class="producto-img-container"><img src="img/testovital.png" alt="TESTO VITAL"></div>
                     <div class="producto-info">
                         <span class="nuevo-badge">Nueva presentación</span>
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">TESTO VITAL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Tomar preferiblemente junto con los alimentos para facilitar la digestión.</span></div>
@@ -790,10 +1213,13 @@
                 </div>
 
                 <!-- VIGOR VITAL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario prostata energia" data-keywords="vigor vital prostata testosterona vitalidad conductos limpieza masculina">
                     <div class="producto-img-container"><img src="img/vigorvital.png" alt="VIGOR VITAL"></div>
                     <div class="producto-info">
                         <span class="nuevo-badge">Nueva presentación</span>
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">VIGOR VITAL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Ingerir junto con los alimentos para facilitar la digestión.</span></div>
@@ -804,9 +1230,12 @@
                 </div>
 
                 <!-- CREATINE GUMMIES -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="creatina gomitas gummies fuerza potencia muscular deporte gimnasio energia">
                     <div class="producto-img-container"><img src="img/creatinegummies.png" alt="CREATINE GUMMIES"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">CREATINE GUMMIES (30)</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Preferiblemente en la mañana o antes del mediodía.</span></div>
@@ -817,22 +1246,30 @@
                 </div>
 
                 <!-- VIAX 4MEN -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="viax 4men viagra ereccion libido inmediato potencia">
                     <div class="producto-img-container"><img src="img/viax4men.png" alt="VIAX 4MEN"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución cardiovascular</span>
+                        </div>
                         <h3 class="producto-titulo">VIAX 4MEN (8 caps)</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Tomarse 30 minutos a 1 hora antes de la actividad sexual.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Incremento de la libido y la función eréctil; mejora el estado de ánimo y la vitalidad diaria.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">1 cápsula.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">No mezclar con otros potenciadores inmediatos ni medicamentos para presión arterial sin consulta médica.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ASHWAGANDHA GUMMIES -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="ashwagandha ashwa gomitas gummies estres ansiedad dormir sueño relajacion calma">
                     <div class="producto-img-container"><img src="img/ashwagummies.png" alt="ASHWA GUMMIES"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">ASHWA GUMMIES (60)</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Por la mañana (mantiene la calma) o antes de acostarse (relajación nocturna).</span></div>
@@ -843,9 +1280,12 @@
                 </div>
 
                 <!-- MACA GUMMIES -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="maca gomitas gummies mujer hormonal libido fertilidad fatiga energia">
                     <div class="producto-img-container"><img src="img/macagummies.png" alt="MACA GUMMIES"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">MACA GUMMIES (60)</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Ingerir en la mañana o antes del mediodía.</span></div>
@@ -856,9 +1296,12 @@
                 </div>
 
                 <!-- SHILAJIT GUMMIES -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="shilajit gomitas gummies testosterona fatiga energia memoria vitalidad">
                     <div class="producto-img-container"><img src="img/shilajitgummies.png" alt="SHILAJIT GUMMIES"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">SHILAJIT GUMMIES (60)</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">En ayunas preferiblemente o después del desayuno.</span></div>
@@ -869,9 +1312,12 @@
                 </div>
 
                 <!-- SHILAJIT RESINA -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="shilajit resina pura minerales desintoxicacion memoria fertilidad inmunologico">
                     <div class="producto-img-container"><img src="img/shilajitresina.png" alt="SHILAJIT RESINA"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">SHILAJIT RESINA</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Disolver en agua, té o leche en ayunas o después del desayuno.</span></div>
@@ -882,9 +1328,12 @@
                 </div>
 
                 <!-- SHILAJIT GOODSSY -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="shilajit goodssy capsulas metabolismo peso hormonal muscular oseo">
                     <div class="producto-img-container"><img src="img/shilajitgoodssy.png" alt="SHILAJIT GOODSSY"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">SHILAJIT GOODSSY</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">En ayunas o después del desayuno.</span></div>
@@ -895,22 +1344,30 @@
                 </div>
 
                 <!-- POTENZIA MIEL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="potensia potencia miel sobre rapido 5 minutos libido pump ereccion">
                     <div class="producto-img-container"><img src="img/potenziamiel.png" alt="POTENZIA MIEL"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución cardiovascular</span>
+                        </div>
                         <h3 class="producto-titulo">POTENZIA MIEL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Tomarse 5 a 10 minutos antes de la actividad sexual.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Mejora del rendimiento sexual; aumento de libido y efecto de bombeo ("pump") físico.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">Beber todo el sobre.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">No exceder 1 sobre por toma. Contraindicado en personas con hipertensión no controlada.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- POTENZIA DROPS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato energia" data-keywords="potensia potencia gotas drops liquido circulacion ereccion hormonal">
                     <div class="producto-img-container"><img src="img/potenziadrops.png" alt="POTENZIA DROPS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                        </div>
                         <h3 class="producto-titulo">POTENZIA DROPS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Ingerir 30 minutos antes de la actividad o encuentro íntimo.</span></div>
@@ -921,9 +1378,12 @@
                 </div>
 
                 <!-- POTENZIA OIL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato" data-keywords="potensia potencia aceite oil gotas masaje ereccion local libido">
                     <div class="producto-img-container"><img src="img/potenziaoil.png" alt="POTENZIA OIL"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                        </div>
                         <h3 class="producto-titulo">POTENZIA OIL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">En la noche para masajes y 5-10 minutos antes de la relación sexual.</span></div>
@@ -934,9 +1394,12 @@
                 </div>
 
                 <!-- POTENZIA MULTIVITAMIN -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="potensia potencia multivitamin vitaminas defensas inmunologico energia diaria">
                     <div class="producto-img-container"><img src="img/potenziamultivitamin.png" alt="POTENZIA MULTIVITAMIN"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">POTENZIA MULTIVITAMIN</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Con un vaso de agua, preferiblemente junto con una de las comidas principales.</span></div>
@@ -947,9 +1410,12 @@
                 </div>
 
                 <!-- POTENZIA GUMMIES -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato energia" data-keywords="potensia potencia gomitas gummies libido circulacion desempeño">
                     <div class="producto-img-container"><img src="img/potenziagummies.png" alt="POTENZIA GUMMIES"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                        </div>
                         <h3 class="producto-titulo">POTENZIA GUMMIES</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Comer 30 a 45 minutos antes de la actividad íntima.</span></div>
@@ -960,22 +1426,30 @@
                 </div>
 
                 <!-- POTENZIA BLISTER -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="potensia potencia blister pastilla tableta viagra inmediato rendimiento">
                     <div class="producto-img-container"><img src="img/potenziablister.png" alt="POTENZIA BLISTER"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución cardiovascular</span>
+                        </div>
                         <h3 class="producto-titulo">POTENZIA BLISTER</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Entre 30 y 45 minutos antes de iniciar la actividad sexual.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Soporte hormonal; aumento de vitalidad y energía para el rendimiento sexual.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">1 sola tableta.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">No tomar más de 1 tableta en 24 horas. Evitar en pacientes cardíacos o hipertensos no controlados.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- NAD -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="nad antienvejecimiento celular atp energia cardiovascular resistencia">
                     <div class="producto-img-container"><img src="img/nad.png" alt="NAD"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">NAD</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Idealmente tomar en la mañana para no afectar el sueño.</span></div>
@@ -986,22 +1460,30 @@
                 </div>
 
                 <!-- BLACK ANT -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="black ant hormiga negra gomita masticable ereccion libido viagra">
                     <div class="producto-img-container"><img src="img/blackant.png" alt="BLACK ANT"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución dosis</span>
+                        </div>
                         <h3 class="producto-titulo">BLACK ANT</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Entre 30 y 45 minutos antes de la actividad sexual (permitir masticación).</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Incremento de libido; mejora de la función eréctil y el estado de ánimo general.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">1 sola gomita por ocasión.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Respetar estrictamente 1 sola gomita por ocasión. No combinar con alcohol o vasodilatadores.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- POWER HORSE -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato diario energia" data-keywords="power horse caballo fuerza energia vitalidad masa muscular rendimiento">
                     <div class="producto-img-container"><img src="img/powerhorse.png" alt="POWER HORSE"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Ocasional / 📅 Diario</span>
+                        </div>
                         <h3 class="producto-titulo">POWER HORSE</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Diaria (después de comida principal) u ocasional (antes de actividad física/sexual).</span></div>
@@ -1012,9 +1494,12 @@
                 </div>
 
                 <!-- POWER V -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="power v testosterona aguante resistencia desempeño diario">
                     <div class="producto-img-container"><img src="img/powerv.png" alt="POWER V"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">POWER V</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Una cápsula con el desayuno y otra con el almuerzo.</span></div>
@@ -1025,9 +1510,12 @@
                 </div>
 
                 <!-- ALPHA MEN -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="alpha men alfa circulacion ereccion deseo sexual vitalidad">
                     <div class="producto-img-container"><img src="img/alphamen.png" alt="ALPHA MEN"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">ALPHA MEN</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Ingerir junto con alimentos, una en la mañana y otra en la tarde.</span></div>
@@ -1038,9 +1526,12 @@
                 </div>
 
                 <!-- SUPER 4C-FACTOR -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato diario energia" data-keywords="super 4c factor flujo sanguineo libido resistencia fisica rendimiento">
                     <div class="producto-img-container"><img src="img/super4cfactor.png" alt="SUPER 4C-FACTOR"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Diario / ⚡ Pre-actividad</span>
+                        </div>
                         <h3 class="producto-titulo">SUPER 4C-FACTOR</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Por la mañana con desayuno o 30 min antes de actividad física/íntima.</span></div>
@@ -1051,9 +1542,12 @@
                 </div>
 
                 <!-- T FACTOR MEN -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="t factor men fuerza muscular erecciones firmes tratamiento mes">
                     <div class="producto-img-container"><img src="img/tfactormen.png" alt="T FACTOR MEN"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">T FACTOR MEN</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">1 cápsula con el desayuno y 1 cápsula con el almuerzo.</span></div>
@@ -1064,9 +1558,12 @@
                 </div>
 
                 <!-- TONG KALI -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="tong kali tongkat ali testosterona fertilidad estres ansiedad hormonal">
                     <div class="producto-img-container"><img src="img/tongkali.png" alt="TONG KALI"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">TONG KALI</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Temprano por la mañana (con desayuno) o antes del almuerzo.</span></div>
@@ -1077,9 +1574,12 @@
                 </div>
 
                 <!-- VIGRA XL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario retardante" data-keywords="viagra vigra xl circulacion erecciones firmes orgasmos control sexual">
                     <div class="producto-img-container"><img src="img/vigraxl.png" alt="VIGRA XL"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">VIGRA XL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Por la mañana con el desayuno o al mediodía con el almuerzo.</span></div>
@@ -1090,9 +1590,12 @@
                 </div>
 
                 <!-- ERECTUS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario inmediato energia" data-keywords="erectus ereccion libido energia salud reproductiva masculina">
                     <div class="producto-img-container"><img src="img/erectus.png" alt="ERECTUS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Diario / ⚡ Pre-relación</span>
+                        </div>
                         <h3 class="producto-titulo">ERECTUS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">En la mañana con el desayuno.</span></div>
@@ -1103,9 +1606,12 @@
                 </div>
 
                 <!-- ENGROMAX -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario" data-keywords="engromax engrosamiento alargamiento tamaño miembro crecimiento">
                     <div class="producto-img-container"><img src="img/engromax.png" alt="ENGROMAX"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">ENGROMAX</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Junto con alimentos (desayuno o almuerzo) para mejorar absorción.</span></div>
@@ -1116,9 +1622,12 @@
                 </div>
 
                 <!-- POTENCY 3X CAPS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato diario energia" data-keywords="potency 3x potencia capsulas circulacion ereccion resistencia">
                     <div class="producto-img-container"><img src="img/potency3xcaps.png" alt="POTENCY 3X CAPS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Diario / ⚡ Inmediato</span>
+                        </div>
                         <h3 class="producto-titulo">POTENCY 3X CAPS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Por la mañana/tarde con alimentos, o 30-45 min antes de la actividad íntima.</span></div>
@@ -1129,9 +1638,12 @@
                 </div>
 
                 <!-- POTENCY 3X GOTAS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato retardante" data-keywords="potency 3x potencia gotas sublingual resistencia control desempeño ereccion">
                     <div class="producto-img-container"><img src="img/potency3xdrops.png" alt="POTENCY 3X GOTAS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                        </div>
                         <h3 class="producto-titulo">POTENCY 3X GOTAS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Tomar antes de la relación íntima.</span></div>
@@ -1142,22 +1654,30 @@
                 </div>
 
                 <!-- XTRONGER CAPS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato precauciones" data-keywords="xtronger stronger 72 horas ocasional firmeza resistencia viagra">
                     <div class="producto-img-container"><img src="img/xtrongercaps.png" alt="XTRONGER CAPS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Efecto 72h / ocasional</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución cardiovascular</span>
+                        </div>
                         <h3 class="producto-titulo">XTRONGER CAPS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Uso ocasional (Efecto prolongado de 72 horas).</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Potenciador de uso ocasional de alta intensidad para la firmeza y resistencia.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">Tomar entre 1 y 2 cápsulas.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Alta intensidad (efecto hasta 72h). No repetir dosis antes de 3 días ni combinar con otros potenciadores.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- MAXIMUS 4MEN ONLY -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato energia" data-keywords="maximus 4men tribulus terrestris rendimiento ocasional">
                     <div class="producto-img-container"><img src="img/maximus4men.png" alt="MAXIMUS 4MEN ONLY"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                        </div>
                         <h3 class="producto-titulo">MAXIMUS 4MEN ONLY</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">1 hora antes de la actividad sexual (no es mantenimiento diario).</span></div>
@@ -1168,35 +1688,48 @@
                 </div>
 
                 <!-- MR YOHIMBE -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="mr yohimbe yohimbina circulacion vitalidad rendimiento sexual">
                     <div class="producto-img-container"><img src="img/mryohimbe.png" alt="MR YOHIMBE"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Pre-evento / Mañana</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución presión/ansiedad</span>
+                        </div>
                         <h3 class="producto-titulo">MR YOHIMBE</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Por la mañana.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Soporte a la circulación sanguínea; aumento de vitalidad y rendimiento sexual.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">1 cápsula previo al evento o con el desayuno.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Contiene Yohimbe: evitar en personas con hipertensión arterial, taquicardia, ansiedad severa o problemas renales.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- BLACK BULL EXTREME SOBRES -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="black bull toro negro sobres booster energia resistencia rendimiento">
                     <div class="producto-img-container"><img src="img/blackbullextreme.png" alt="BLACK BULL EXTREME"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional / inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución cardiovascular</span>
+                        </div>
                         <h3 class="producto-titulo">BLACK BULL EXTREME (Sobres)</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Booster de energía previo al encuentro íntimo.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Aumento de la resistencia y rendimiento sexual; mejora de la confianza y el bienestar.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">Acompañado de agua.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">No exceder 1 sobre por toma ni combinar con bebidas energizantes o alcohol.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- BLACK BULL EXTREME CAPS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="black bull toro negro capsulas libido energia vitalidad">
                     <div class="producto-img-container"><img src="img/blackbullcaps.png" alt="BLACK BULL CAPS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">BLACK BULL EXTREME CAPS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Fórmula para el rendimiento masculino constante.</span></div>
@@ -1207,9 +1740,12 @@
                 </div>
 
                 <!-- VIGRAMEN -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="vigramen viagra estres libido rendimiento vitalidad">
                     <div class="producto-img-container"><img src="img/vigramen.png" alt="VIGRAMEN"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">VIGRAMEN</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Por las mañanas junto con el desayuno.</span></div>
@@ -1220,25 +1756,33 @@
                 </div>
 
                 <!-- DIA B-T GOTAS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario precauciones" data-keywords="diabet gotas diabetes antioxidante antiinflamatorio inmunologico">
                     <div class="producto-img-container"><img src="img/diabtgotas.png" alt="DIA B-T GOTAS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución glucemia</span>
+                        </div>
                         <h3 class="producto-titulo">DIA B-T GOTAS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">3 veces al día (total 60 gotas).</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Propiedades antioxidantes y antiinflamatorias; apoyo al sistema inmunológico y salud cerebral.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">20 gotas por toma.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">No suspende medicación médica prescrita para diabetes o control metabólico.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- COLLAGEN CAPS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario articulaciones" data-keywords="colageno collagen piel huesos articulaciones cartilagos tejidos">
                     <div class="producto-img-container"><img src="img/collagencaps.png" alt="COLLAGEN CAPS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">COLLAGEN CAPS</h3>
                         <div class="wiki-specs">
-                            <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">En la noche: tomarlo antes de dormir, con el estomago vacio, es ideal si buscas regeneración celular y apoyo articular, ya que coincide con los procesos de reparación del cuerpo durante el sueño.</span></div>
+                            <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">En la noche: tomarlo antes de dormir, con el estómago vacío, es ideal si buscas regeneración celular y apoyo articular, ya que coincide con los procesos de reparación del cuerpo durante el sueño.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Firmeza de la piel; fortalecimiento de huesos, articulaciones y cartílagos; reparación de tejidos.</span></div>
                             <div class="spec-row"><span class="spec-label">Consumo</span><span class="spec-value">1 a 2 cápsulas al día.</span></div>
                         </div>
@@ -1246,9 +1790,12 @@
                 </div>
 
                 <!-- SUPER FLEX 2000 -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario articulaciones" data-keywords="super flex 2000 dolor articular cartilago rodillas rigidez artritis huesos">
                     <div class="producto-img-container"><img src="img/superflex2000.png" alt="SUPER FLEX 2000"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">SUPER FLEX 2000</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Luego de ingerir algún alimento (desayuno, almuerzo o cena).</span></div>
@@ -1259,9 +1806,12 @@
                 </div>
 
                 <!-- FLEX SOLUTION CAPS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario articulaciones" data-keywords="flex solution capsulas dolor articular inflamacion cartilago movilidad">
                     <div class="producto-img-container"><img src="img/flexsolutioncaps.png" alt="FLEX SOLUTION CAPS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">FLEX SOLUTION CAPS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Siempre junto con las comidas principales.</span></div>
@@ -1272,9 +1822,12 @@
                 </div>
 
                 <!-- OMEGA 3 -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario articulaciones" data-keywords="omega 3 corazon trigliceridos presion arterial memoria cardiovascular">
                     <div class="producto-img-container"><img src="img/omega3.png" alt="OMEGA 3"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">OMEGA 3</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Acompañadas de alimentos (desayuno o almuerzo).</span></div>
@@ -1285,9 +1838,12 @@
                 </div>
 
                 <!-- WOMEN'S HORMONE BALANCE -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario" data-keywords="womens hormone balance mujer ciclo menstrual menopausia sueño peso">
                     <div class="producto-img-container"><img src="img/womenshormonebalance.png" alt="WOMEN'S HORMONE BALANCE"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">WOMEN'S HORMONE BALANCE</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Debajo de la lengua o mezclado en agua/jugo en la mañana.</span></div>
@@ -1298,9 +1854,12 @@
                 </div>
 
                 <!-- FEMINA CÁPSULAS -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario" data-keywords="femina mujer sofocos calores menopausia hormonal huesos">
                     <div class="producto-img-container"><img src="img/feminacapsulas.png" alt="FEMINA CÁPSULAS"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">FEMINA CÁPSULAS</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Se recomienda ingerirlas junto con alimentos.</span></div>
@@ -1311,9 +1870,12 @@
                 </div>
 
                 <!-- FULL 4 WOMEN'S -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="full 4 womens mujer vitaminas defensas energia vitalidad">
                     <div class="producto-img-container"><img src="img/full4womens.png" alt="FULL 4 WOMEN'S"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">FULL 4 WOMEN'S</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Se toma por la mañana con el desayuno.</span></div>
@@ -1324,9 +1886,12 @@
                 </div>
 
                 <!-- FULL 4 MEN'S -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario energia" data-keywords="full 4 mens hombre libido energia circulacion rendimiento">
                     <div class="producto-img-container"><img src="img/full4mens.png" alt="FULL 4 MEN'S"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">FULL 4 MEN'S</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Momento de la toma</span><span class="spec-value">Por la mañana con el desayuno.</span></div>
@@ -1336,46 +1901,60 @@
                     </div>
                 </div>
 
-
-</div>
+            </div>
         </section>
-
 
         <!-- ========================================== -->
         <!-- SECCIÓN 2: PARCHES DE USO TÓPICO -->
         <!-- ========================================== -->
-        <section class="wiki-section">
-            <h2 class="section-title">Sección 2: Parches de Uso Tópico</h2>
+        <section class="wiki-section" data-section="parches">
+            <h2 class="section-title">
+                <span>Sección 2: Parches de Uso Tópico</span>
+                <span class="section-counter"></span>
+            </h2>
             <div class="productos-grid">
 
                 <!-- DIABETIC PATCH -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario precauciones" data-keywords="diabetic patch parche diabetes azucar glucosa transdermico">
                     <div class="producto-img-container"><img src="img/diabeticpatch.png" alt="DIABETIC PATCH"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso continuo (24h-72h)</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución médica</span>
+                        </div>
                         <h3 class="producto-titulo">DIABETIC PATCH</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Parche de absorción transdérmica (24h - 3 días).</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Fórmula natural para el soporte en personas con Diabetes Tipo I y II.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Aplicar sobre piel limpia y seca (zona ombligo). No aplicar sobre heridas ni suspender tratamiento médico.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- HIPERTENSIÓN PATCH -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario precauciones" data-keywords="hipertension patch parche presion arterial corazon cardiovascular">
                     <div class="producto-img-container"><img src="img/hypertensionpatch.png" alt="HIPERTENSIÓN PATCH"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución presión</span>
+                        </div>
                         <h3 class="producto-titulo">HIPERTENSIÓN PATCH</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Parche cardiovascular.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Apoyo a la salud arterial y mantenimiento de los niveles de presión sanguínea.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Apoyo complementario; el paciente no debe abandonar sus antihipertensivos recetados.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- PARCHE PROSTÁTICO -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario prostata" data-keywords="parche prostatico prostata orinar vejiga miccion inflamacion">
                     <div class="producto-img-container"><img src="img/parcheprostatico.png" alt="PARCHE PROSTÁTICO"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">PARCHE PROSTÁTICO</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Parche herbal de medicina tradicional.</span></div>
@@ -1385,9 +1964,12 @@
                 </div>
 
                 <!-- PARCHES PESO -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="diario" data-keywords="parches peso abdomen piernas adelgazar grasa apetito tonificar">
                     <div class="producto-img-container"><img src="img/parchespeso.png" alt="PARCHES PESO"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-diario">📅 Uso diario</span>
+                        </div>
                         <h3 class="producto-titulo">PARCHES PESO (Abdomen/Piernas)</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Parche de liberación gradual de activos.</span></div>
@@ -1399,44 +1981,59 @@
             </div>
         </section>
 
-
         <!-- ========================================== -->
         <!-- SECCIÓN 3: PRODUCTOS TÓPICOS -->
         <!-- ========================================== -->
-        <section class="wiki-section">
-            <h2 class="section-title">Sección 3: Tópicos (Cremas, Geles y Sprays)</h2>
+        <section class="wiki-section" data-section="topicos">
+            <h2 class="section-title">
+                <span>Sección 3: Tópicos (Cremas, Geles y Sprays)</span>
+                <span class="section-counter"></span>
+            </h2>
             <div class="productos-grid">
 
                 <!-- STUD 100 -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato retardante precauciones" data-keywords="stud 100 spray retardante eyaculacion precoz durar mas control">
                     <div class="producto-img-container"><img src="img/stud100.png" alt="STUD 100"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Efecto inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución aplicación</span>
+                        </div>
                         <h3 class="producto-titulo">STUD 100</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Spray retardante.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Control de la eyaculación; mayor duración y satisfacción sexual.</span></div>
                             <div class="spec-row"><span class="spec-label">Modo de uso</span><span class="spec-value">Aplicar en el glande 5 minutos antes del acto sexual.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Aplicar solo 2 a 3 atomizaciones; lavar exceso tras absorción (5-10 min) para evitar adormecimiento en la pareja.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- POTENZIA SPRAY -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato retardante precauciones" data-keywords="potensia potencia spray retardante eyaculacion durar mas control">
                     <div class="producto-img-container"><img src="img/potenziaspray.png" alt="POTENZIA SPRAY"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Efecto inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Precaución aplicación</span>
+                        </div>
                         <h3 class="producto-titulo">POTENZIA SPRAY</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Spray retardante de alta precisión.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Retrasa la eyaculación entre 10 y 25 minutos adicionales; mejora la confianza.</span></div>
                             <div class="spec-row"><span class="spec-label">Modo de uso</span><span class="spec-value">Aplicar en el glande 5 minutos antes del acto sexual.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">No aplicar sobre piel irritada. Enjuagar antes de contacto oral para evitar sensación anestésica.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- BIG XXL CREMA -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato diario retardante" data-keywords="big xxl crema rojo volumen firmeza retardante masaje tamaño">
                     <div class="producto-img-container"><img src="img/bigxxl.png" alt="BIG XXL CREMA"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Pre-acto / 📅 Diario</span>
+                        </div>
                         <h3 class="producto-titulo">BIG XXL CREMA (ROJO)</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Crema de aplicación local con masaje.</span></div>
@@ -1447,9 +2044,12 @@
                 </div>
 
                 <!-- RHINO GOLD -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato retardante" data-keywords="rhino gold gel estimulante retardante ereccion">
                     <div class="producto-img-container"><img src="img/rhinogold.png" alt="RHINO GOLD"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Efecto inmediato</span>
+                        </div>
                         <h3 class="producto-titulo">RHINO GOLD</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Gel estimulante.</span></div>
@@ -1460,22 +2060,30 @@
                 </div>
 
                 <!-- MAXMAN GEL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato retardante precauciones" data-keywords="maxman gel masaje retardante ereccion firme">
                     <div class="producto-img-container"><img src="img/maxman.png" alt="MAXMAN GEL"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Efecto inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Lavar si hay sexo oral</span>
+                        </div>
                         <h3 class="producto-titulo">MAXMAN GEL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Gel para rutina de masaje y retardante.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Erecciones más firmes y efecto retardante.</span></div>
                             <div class="spec-row"><span class="spec-label">Modo de uso</span><span class="spec-value">10-20 min antes. Nota: Lavar si hay sexo oral (sabor amargo).</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Advertir al cliente que debe lavar la zona después de la absorción si habrá sexo oral (sabor amargo).</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- TITAN GOLD GEL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato diario retardante" data-keywords="titan gold gel retardante lubricante ereccion tamaño">
                     <div class="producto-img-container"><img src="img/titangold.png" alt="TITAN GOLD GEL"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Inmediato / 📅 Diario</span>
+                        </div>
                         <h3 class="producto-titulo">TITAN GOLD GEL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Gel de aplicación en longitud y base.</span></div>
@@ -1486,9 +2094,12 @@
                 </div>
 
                 <!-- ENLARGER MASSAGE OIL -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato" data-keywords="enlarger massage oil aceite lubricante masaje friccion">
                     <div class="producto-img-container"><img src="img/enlargermassageoil.png" alt="ENLARGER MASSAGE OIL"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional</span>
+                        </div>
                         <h3 class="producto-titulo">ENLARGER MASSAGE OIL</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Aceite lubricante.</span></div>
@@ -1499,22 +2110,30 @@
                 </div>
 
                 <!-- ENLARGER OIL/X -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato precauciones" data-keywords="enlarger oil x gel estimulante frio calor mentol sensibilidad">
                     <div class="producto-img-container"><img src="img/enlargeroilx.png" alt="ENLARGER OIL/X"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Efecto inmediato</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Sensación frío/calor</span>
+                        </div>
                         <h3 class="producto-titulo">ENLARGER OIL/X</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Gel estimulante.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios clave</span><span class="spec-value">Aumento de la excitación y sensibilidad local.</span></div>
                             <div class="spec-row"><span class="spec-label">Modo de uso</span><span class="spec-value">Produce sensación de frío/calor (mentol); efecto temporal.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Contiene mentol: aplicar poca cantidad primero para evaluar tolerancia y evitar contacto con ojos o mucosas irritadas.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- FLEX SOLUTION CREMA -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato articulaciones" data-keywords="flex solution crema dolor muscular articular inflamacion rodilla espalda">
                     <div class="producto-img-container"><img src="img/flexsolutioncrema.png" alt="FLEX SOLUTION CREMA"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Alivio local</span>
+                        </div>
                         <h3 class="producto-titulo">FLEX SOLUTION CREMA</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Tipo de producto</span><span class="spec-value">Crema analgésica tópica.</span></div>
@@ -1527,67 +2146,91 @@
             </div>
         </section>
 
-
         <!-- ========================================== -->
         <!-- SECCIÓN 4: DISPOSITIVOS Y ACCESORIOS -->
         <!-- ========================================== -->
-        <section class="wiki-section">
-            <h2 class="section-title">Sección 4: Dispositivos y Accesorios Masculinos</h2>
+        <section class="wiki-section" data-section="dispositivos">
+            <h2 class="section-title">
+                <span>Sección 4: Dispositivos y Accesorios Masculinos</span>
+                <span class="section-counter"></span>
+            </h2>
             <div class="productos-grid">
 
                 <!-- ELASTIC RING -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato retardante precauciones" data-keywords="elastic pleasure ring anillo constriccion firmeza retardar">
                     <div class="producto-img-container"><img src="img/elasticring.png" alt="ELASTIC RING"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Tiempo máximo 20-30 min</span>
+                        </div>
                         <h3 class="producto-titulo">ELASTIC RING / PLEASURE RING</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Categoría</span><span class="spec-value">Anillo de constricción.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios técnicos</span><span class="spec-value">Mantiene una erección más firme y duradera; retrasa la eyaculación por retención sanguínea.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">No usar por más de 20-30 minutos continuos ni dormir con el anillo puesto. Usar lubricante a base de agua.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- LILY / PLAY / MAGIC RING -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato precauciones" data-keywords="lily play magic ring anillo soporte sensibilidad rigidez">
                     <div class="producto-img-container"><img src="img/magicring.png" alt="MAGIC RING"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Tiempo máximo 30 min</span>
+                        </div>
                         <h3 class="producto-titulo">LILY / PLAY / MAGIC RING</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Categoría</span><span class="spec-value">Anillo de soporte.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios técnicos</span><span class="spec-value">Aumenta la sensibilidad y ayuda a sostener la rigidez de la base.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Retirar inmediatamente si se siente entumecimiento, frío o molestia. Máximo 30 minutos por sesión.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ELECTRIC PUMP -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato precauciones" data-keywords="electric pump bomba vacio automatica ereccion rehabilitacion">
                     <div class="producto-img-container"><img src="img/electricpump.png" alt="ELECTRIC PUMP"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Sesión / Rehabilitación</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Uso responsable</span>
+                        </div>
                         <h3 class="producto-titulo">ELECTRIC PUMP</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Categoría</span><span class="spec-value">Bomba de vacío automática.</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios técnicos</span><span class="spec-value">Dispositivo no invasivo para inducir el flujo sanguíneo y tratar disfunción.</span></div>
-                            <div class="spec-row"><span class="spec-label">Seguridad</span><span class="spec-value">No produce aumento permanente. Uso exclusivo en rehabilitación.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Seguridad y Precaución</span><span class="spec-value">No produce aumento permanente. Sesiones cortas (10-15 min máx.); liberar presión ante cualquier molestia.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- MANUAL PUMP -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato precauciones" data-keywords="manual hydro pump bomba vacio aire agua firmeza">
                     <div class="producto-img-container"><img src="img/manualpump.png" alt="MANUAL PUMP"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional</span>
+                            <span class="uso-badge uso-precaucion">⚠️ Control de presión</span>
+                        </div>
                         <h3 class="producto-titulo">MANUAL PUMP / HYDRO PUMP</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Categoría</span><span class="spec-value">Bomba de vacío (Aire/Agua).</span></div>
                             <div class="spec-row"><span class="spec-label">Beneficios técnicos</span><span class="spec-value">Mejora temporal de la firmeza y el tamaño durante el uso del dispositivo.</span></div>
+                            <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución comercial</span><span class="spec-value">Bombear gradualmente sin exceder presión cómoda. Higienizar antes y después de cada uso.</span></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- VAG TOY -->
-                <div class="producto-card">
+                <div class="producto-card" data-categories="inmediato" data-keywords="vag toy accesorio silicona masturbador estimulacion individual">
                     <div class="producto-img-container"><img src="img/vagtoy.png" alt="VAG TOY"></div>
                     <div class="producto-info">
+                        <div class="card-tags-row">
+                            <span class="uso-badge uso-inmediato">⚡ Uso ocasional</span>
+                        </div>
                         <h3 class="producto-titulo">VAG TOY</h3>
                         <div class="wiki-specs">
                             <div class="spec-row"><span class="spec-label">Categoría</span><span class="spec-value">Accesorio de silicona.</span></div>
@@ -1601,41 +2244,197 @@
 
     </div>
 
-
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const searchInput = document.getElementById('product-search');
-            const count = document.getElementById('search-count');
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+            const resetFiltersBtn = document.getElementById('reset-filters-btn');
+            const emptyResetBtn = document.getElementById('empty-reset-btn');
+            const countBadge = document.getElementById('search-count');
+            const emptyState = document.getElementById('empty-state');
+            const emptyStateDetail = document.getElementById('empty-state-detail');
+            const precautionsBanner = document.getElementById('precautions-banner');
+            const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
+            const sections = Array.from(document.querySelectorAll('.wiki-section'));
             const cards = Array.from(document.querySelectorAll('.producto-card'));
 
-            if (!searchInput || !count || cards.length === 0) return;
+            let activeFilter = null;
 
+            // Normaliza texto eliminando tildes, signos y mayúsculas
             function normalize(value) {
                 return String(value || '')
                     .toLowerCase()
                     .normalize('NFD')
                     .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/[^a-z0-9\s]/g, ' ')
+                    .replace(/\s+/g, ' ')
                     .trim();
             }
 
-            function updateResults() {
-                const query = normalize(searchInput.value);
-                let visible = 0;
+            // Distancia de Levenshtein para tolerar errores ortográficos (ej. "potensia", "viagra", "prostata")
+            function levenshteinDistance(a, b) {
+                if (a.length === 0) return b.length;
+                if (b.length === 0) return a.length;
 
-                cards.forEach(function (card) {
-                    const productText = normalize(card.innerText || card.textContent);
-                    const matches = query === '' || productText.indexOf(query) !== -1;
-                    card.style.display = matches ? '' : 'none';
-                    if (matches) visible += 1;
-                });
+                const matrix = Array.from({ length: b.length + 1 }, (_, i) => [i]);
+                for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
 
-                count.textContent = visible + ' producto' + (visible === 1 ? '' : 's');
+                for (let i = 1; i <= b.length; i++) {
+                    for (let j = 1; j <= a.length; j++) {
+                        const cost = b.charAt(i - 1) === a.charAt(j - 1) ? 0 : 1;
+                        matrix[i][j] = Math.min(
+                            matrix[i - 1][j] + 1,
+                            matrix[i][j - 1] + 1,
+                            matrix[i - 1][j - 1] + cost
+                        );
+                    }
+                }
+                return matrix[b.length][a.length];
             }
 
-            searchInput.addEventListener('input', updateResults);
-            searchInput.addEventListener('change', updateResults);
-            searchInput.addEventListener('keyup', updateResults);
-            updateResults();
+            // Pre-indexado de cada tarjeta para búsqueda instantánea
+            const indexedCards = cards.map(function (card) {
+                const title = card.querySelector('.producto-titulo')?.textContent || '';
+                const bodyText = card.innerText || card.textContent || '';
+                const keywords = card.getAttribute('data-keywords') || '';
+                const categories = (card.getAttribute('data-categories') || '').split(/\s+/).filter(Boolean);
+
+                const fullNormalized = normalize(title + ' ' + keywords + ' ' + bodyText);
+                const words = Array.from(new Set(fullNormalized.split(' ').filter(w => w.length >= 3)));
+
+                return {
+                    element: card,
+                    categories: categories,
+                    fullText: fullNormalized,
+                    words: words
+                };
+            });
+
+            // Verifica si un token coincide de forma exacta, parcial o difusa
+            function tokenMatchesCard(token, cardData) {
+                if (cardData.fullText.includes(token)) return true;
+
+                // Tolerancia a errores ortográficos para palabras de 4 o más letras
+                if (token.length >= 4) {
+                    const maxErrors = token.length >= 7 ? 2 : 1;
+                    for (let i = 0; i < cardData.words.length; i++) {
+                        const word = cardData.words[i];
+                        if (Math.abs(word.length - token.length) > maxErrors) continue;
+                        if (levenshteinDistance(token, word) <= maxErrors) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+
+            function applyCatalogFilters() {
+                const rawQuery = searchInput.value;
+                const normalizedQuery = normalize(rawQuery);
+                const queryTokens = normalizedQuery ? normalizedQuery.split(' ') : [];
+                let totalVisible = 0;
+
+                // Mostrar/ocultar botón de limpiar input y botón general de reseteo
+                clearSearchBtn.classList.toggle('visible', rawQuery.length > 0);
+                const hasActiveControls = normalizedQuery.length > 0 || activeFilter !== null;
+                resetFiltersBtn.classList.toggle('visible', hasActiveControls);
+
+                // Mostrar protocolo de precauciones si está activo el filtro correspondiente
+                precautionsBanner.classList.toggle('visible', activeFilter === 'precauciones');
+
+                indexedCards.forEach(function (item) {
+                    const matchesCategory = !activeFilter || item.categories.includes(activeFilter);
+                    const matchesQuery = queryTokens.length === 0 || queryTokens.every(token => tokenMatchesCard(token, item));
+
+                    const isVisible = matchesCategory && matchesQuery;
+                    item.element.style.display = isVisible ? '' : 'none';
+                    if (isVisible) totalVisible += 1;
+                });
+
+                // Actualizar visibilidad y contador de cada sección
+                sections.forEach(function (section) {
+                    const sectionCards = Array.from(section.querySelectorAll('.producto-card'));
+                    const visibleInSection = sectionCards.filter(c => c.style.display !== 'none').length;
+                    const counterEl = section.querySelector('.section-counter');
+
+                    section.style.display = visibleInSection > 0 ? '' : 'none';
+                    if (counterEl) {
+                        counterEl.textContent = visibleInSection + (visibleInSection === 1 ? ' ficha' : ' fichas');
+                    }
+                });
+
+                // Actualizar contador global y estado vacío
+                countBadge.textContent = totalVisible + ' producto' + (totalVisible === 1 ? '' : 's');
+
+                if (totalVisible === 0) {
+                    emptyState.classList.add('visible');
+                    emptyStateDetail.textContent = rawQuery
+                        ? `No encontramos coincidencias para "${rawQuery}". Prueba con otro término o limpia los filtros.`
+                        : 'No hay productos disponibles en esta combinación de filtros.';
+                } else {
+                    emptyState.classList.remove('visible');
+                }
+            }
+
+            function resetAllFilters() {
+                searchInput.value = '';
+                activeFilter = null;
+                filterChips.forEach(chip => {
+                    chip.classList.remove('active');
+                    chip.setAttribute('aria-pressed', 'false');
+                });
+                applyCatalogFilters();
+                searchInput.focus();
+            }
+
+            // Eventos del buscador
+            searchInput.addEventListener('input', applyCatalogFilters);
+
+            clearSearchBtn.addEventListener('click', function () {
+                searchInput.value = '';
+                applyCatalogFilters();
+                searchInput.focus();
+            });
+
+            resetFiltersBtn.addEventListener('click', resetAllFilters);
+            emptyResetBtn.addEventListener('click', resetAllFilters);
+
+            // Eventos de filtros rápidos (toggle)
+            filterChips.forEach(function (chip) {
+                chip.setAttribute('aria-pressed', 'false');
+                chip.addEventListener('click', function () {
+                    const selected = chip.getAttribute('data-filter');
+                    if (activeFilter === selected) {
+                        activeFilter = null;
+                        chip.classList.remove('active');
+                        chip.setAttribute('aria-pressed', 'false');
+                    } else {
+                        activeFilter = selected;
+                        filterChips.forEach(c => {
+                            const isCurrent = c === chip;
+                            c.classList.toggle('active', isCurrent);
+                            c.setAttribute('aria-pressed', String(isCurrent));
+                        });
+                    }
+                    applyCatalogFilters();
+                });
+            });
+
+            // Atajos de teclado: Ctrl+B y Ctrl+F
+            document.addEventListener('keydown', function (event) {
+                if ((event.ctrlKey || event.metaKey) && (event.key.toLowerCase() === 'b' || event.key.toLowerCase() === 'f')) {
+                    event.preventDefault();
+                    searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    searchInput.focus();
+                    searchInput.select();
+                } else if (event.key === 'Escape' && document.activeElement === searchInput && searchInput.value !== '') {
+                    searchInput.value = '';
+                    applyCatalogFilters();
+                }
+            });
+
+            // Inicialización
+            applyCatalogFilters();
         });
 
         // Control profesional de modo oscuro
@@ -1668,10 +2467,8 @@
 
             updateThemeToggle();
         });
-    </script>
 
-
-    <script>
+        // Carrusel de anuncios de capacitación
         document.addEventListener('DOMContentLoaded', function () {
             const slider = document.getElementById('capacitacion-slider');
             if (!slider) return;
