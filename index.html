@@ -49,7 +49,7 @@
         }
 
         /* ==========================================
-           ENCABEZADO Y PESTAÑAS DE MÓDULOS
+           ENCABEZADO Y CONTROLES SUPERIORES
            ========================================== */
         .wiki-header {
             display: flex;
@@ -58,8 +58,7 @@
             flex-wrap: wrap;
             gap: 16px;
             background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(246,250,255,0.98));
-            padding: clamp(18px, 3vw, 28px) clamp(18px, 3.5vw, 36px);
-            padding-right: clamp(18px, 3.5vw, 180px);
+            padding: clamp(18px, 3vw, 26px) clamp(18px, 3.5vw, 34px);
             border-radius: 22px;
             box-shadow: var(--shadow-md);
             border: 1px solid rgba(220, 229, 240, 0.9);
@@ -85,10 +84,11 @@
             align-items: center;
             gap: clamp(12px, 2vw, 20px);
             min-width: 0;
+            flex: 1 1 420px;
         }
 
         .logo-area img {
-            width: clamp(54px, 9vw, 95px);
+            width: clamp(54px, 9vw, 90px);
             height: auto;
             object-fit: contain;
             filter: drop-shadow(0 6px 10px rgba(16, 35, 63, 0.10));
@@ -96,11 +96,89 @@
 
         .logo-area h1 {
             color: var(--primary);
-            font-size: clamp(1.1rem, 2.5vw, 1.85rem);
+            font-size: clamp(1.08rem, 2.2vw, 1.72rem);
             line-height: 1.15;
             letter-spacing: -0.03em;
             margin: 0;
             font-weight: 800;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            z-index: 2;
+        }
+
+        /* Botón de Anuncios de Capacitación */
+        .anuncios-trigger-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            border: 1.5px solid rgba(29, 120, 242, 0.25);
+            border-radius: 999px;
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #1d78f2, #1e40af);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(29, 120, 242, 0.28);
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .anuncios-trigger-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(29, 120, 242, 0.38);
+        }
+
+        .anuncios-pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.8);
+            animation: pulseGreen 1.8s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.8); }
+            70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        }
+
+        .anuncios-count-pill {
+            background: rgba(255, 255, 255, 0.22);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        /* Botón de Modo Oscuro integrado en Header */
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #0b1329, #1e3a8a);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(11, 19, 41, 0.2);
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(11, 19, 41, 0.3);
         }
 
         .it-credit {
@@ -116,34 +194,163 @@
             gap: 8px;
         }
 
-        /* Botón fijo de Modo Oscuro */
-        .theme-toggle {
+        /* ==========================================
+           MODAL EMERGENTE DE ANUNCIOS (CARRUSEL)
+           ========================================== */
+        .anuncios-modal-backdrop {
+            display: none;
             position: fixed;
-            top: 22px;
-            right: 22px;
-            z-index: 1000;
-            display: inline-flex;
+            inset: 0;
+            z-index: 2500;
+            background: rgba(11, 19, 41, 0.76);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: clamp(12px, 3vw, 28px);
+        }
+
+        .anuncios-modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.22s ease;
+        }
+
+        .anuncios-modal-dialog {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 1020px;
+            padding: clamp(16px, 2.5vw, 24px);
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .anuncios-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .anuncios-modal-title {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
             align-items: center;
             gap: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .anuncios-close-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-soft);
+            color: var(--text-main);
             border-radius: 999px;
-            padding: 10px 16px;
-            background: linear-gradient(135deg, #0b1329, #1e3a8a);
-            color: #ffffff;
-            box-shadow: 0 8px 22px rgba(11, 19, 41, 0.25);
-            cursor: pointer;
+            padding: 7px 14px;
             font: inherit;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 700;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .theme-toggle:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(11, 19, 41, 0.34);
+        .anuncios-close-btn:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: #ffffff;
         }
 
-        /* Navegación principal Módulo 1 / Módulo 2 */
+        .capacitacion-slider {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 70vh;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #f5f8fc;
+            border: 1px solid var(--border-color);
+        }
+
+        .capacitacion-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .capacitacion-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+        }
+
+        .capacitacion-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .capacitacion-arrow {
+            position: absolute;
+            top: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.58);
+            border-radius: 50%;
+            background: rgba(16, 35, 63, 0.72);
+            color: #ffffff;
+            font-size: 1.45rem;
+            cursor: pointer;
+            transform: translateY(-50%);
+            transition: background 0.2s ease;
+        }
+
+        .capacitacion-arrow:hover { background: #1d78f2; }
+        .capacitacion-prev { left: 16px; }
+        .capacitacion-next { right: 16px; }
+
+        .capacitacion-dots {
+            position: absolute;
+            left: 50%;
+            bottom: 14px;
+            z-index: 5;
+            display: flex;
+            gap: 8px;
+            transform: translateX(-50%);
+        }
+
+        .capacitacion-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            background: rgba(16, 35, 63, 0.45);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .capacitacion-dot.active {
+            width: 28px;
+            border-radius: 999px;
+            background: #ffffff;
+        }
+
+        /* ==========================================
+           NAVEGACIÓN MÓDULO 1 / MÓDULO 2
+           ========================================== */
         .module-nav-bar {
             display: flex;
             align-items: center;
@@ -206,142 +413,6 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ==========================================
-           CARRUSEL COMPACTO Y COLAPSABLE
-           ========================================== */
-        .capacitacion-wrapper {
-            background: var(--surface);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 10px 16px;
-            margin-bottom: 22px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .capacitacion-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .capacitacion-badge-title {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .toggle-banner-btn {
-            background: var(--accent-soft);
-            color: var(--accent);
-            border: none;
-            border-radius: 999px;
-            padding: 5px 13px;
-            font: inherit;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .toggle-banner-btn:hover {
-            background: var(--accent);
-            color: #ffffff;
-        }
-
-        .capacitacion-banner {
-            width: 100%;
-            margin-top: 10px;
-        }
-
-        .capacitacion-wrapper.collapsed .capacitacion-banner {
-            display: none;
-        }
-
-        .capacitacion-slider {
-            position: relative;
-            width: 100%;
-            height: 230px;
-            overflow: hidden;
-            border-radius: 14px;
-            background: #f5f8fc;
-            border: 1px solid var(--border-color);
-        }
-
-        .capacitacion-slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
-        }
-
-        .capacitacion-slide.active {
-            opacity: 1;
-            visibility: visible;
-            z-index: 1;
-        }
-
-        .capacitacion-slide img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .capacitacion-arrow {
-            position: absolute;
-            top: 50%;
-            z-index: 5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border: 1px solid rgba(255, 255, 255, 0.58);
-            border-radius: 50%;
-            background: rgba(16, 35, 63, 0.7);
-            color: #ffffff;
-            font-size: 1.25rem;
-            cursor: pointer;
-            transform: translateY(-50%);
-            transition: background 0.2s ease;
-        }
-
-        .capacitacion-arrow:hover { background: #1d78f2; }
-        .capacitacion-prev { left: 12px; }
-        .capacitacion-next { right: 12px; }
-
-        .capacitacion-dots {
-            position: absolute;
-            left: 50%;
-            bottom: 10px;
-            z-index: 5;
-            display: flex;
-            gap: 6px;
-            transform: translateX(-50%);
-        }
-
-        .capacitacion-dot {
-            width: 8px;
-            height: 8px;
-            padding: 0;
-            border: 1.5px solid rgba(255, 255, 255, 0.9);
-            border-radius: 50%;
-            background: rgba(16, 35, 63, 0.45);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .capacitacion-dot.active {
-            width: 24px;
-            border-radius: 999px;
-            background: #ffffff;
         }
 
         /* ==========================================
@@ -773,7 +844,6 @@
         .subpanel-view { display: none; }
         .subpanel-view.active { display: block; animation: fadeIn 0.2s ease; }
 
-        /* Layout dividido: Lista de objeciones a la izquierda + Respuesta rápida a la derecha */
         .objections-workspace {
             display: grid;
             grid-template-columns: minmax(300px, 390px) 1fr;
@@ -862,7 +932,6 @@
             flex-shrink: 0;
         }
 
-        /* Panel derecho de respuesta completa */
         .objection-detail-card {
             background: var(--surface);
             border: 1px solid var(--border-color);
@@ -940,7 +1009,6 @@
             color: #ffffff;
         }
 
-        /* Sección 2: ARGUMENTO (Desarme + Argumento + Beneficio) */
         .argumento-container {
             background: var(--surface-soft);
             border: 1px solid var(--border-color);
@@ -987,7 +1055,6 @@
             color: var(--text-main);
         }
 
-        /* Sección 3: CIERRE (Diferenciado visualmente) */
         .cierre-container {
             background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
             border: 1.5px solid #6ee7b7;
@@ -1026,7 +1093,6 @@
             line-height: 1.5;
         }
 
-        /* Banco Independiente de Cierres Comerciales */
         .closings-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
@@ -1116,7 +1182,7 @@
         body.dark-mode .wiki-header,
         body.dark-mode .module-nav-bar,
         body.dark-mode .search-hub,
-        body.dark-mode .capacitacion-wrapper,
+        body.dark-mode .anuncios-modal-dialog,
         body.dark-mode .producto-card,
         body.dark-mode .empty-catalog-state,
         body.dark-mode .objections-list-panel,
@@ -1149,10 +1215,17 @@
         body.dark-mode .closing-quote,
         body.dark-mode .objection-item-btn,
         body.dark-mode .filter-chip,
-        body.dark-mode .copy-btn {
+        body.dark-mode .copy-btn,
+        body.dark-mode .anuncios-close-btn {
             background: #1e293b;
             border-color: #334155;
             color: #e2e8f0;
+        }
+
+        body.dark-mode .anuncios-close-btn:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: #ffffff;
         }
 
         body.dark-mode .filter-chip.active,
@@ -1188,23 +1261,35 @@
         }
 
         @media (max-width: 700px) {
-            .wiki-header { padding-right: 18px; }
-            .theme-toggle { top: 12px; right: 12px; padding: 8px 12px; font-size: 0.8rem; }
+            .header-controls { width: 100%; justify-content: flex-start; }
             .search-shortcuts-hint { display: none; }
             .smart-search-input { padding-right: 40px; }
             .clear-search-btn { right: 12px; }
-            .capacitacion-slider { height: 175px; }
+            .capacitacion-slider { aspect-ratio: 4 / 3; }
         }
     </style>
 </head>
 <body>
 
     <div class="wiki-container">
-        <!-- ENCABEZADO -->
+        <!-- ENCABEZADO CON BOTÓN DE ANUNCIOS Y MODO OSCURO -->
         <header class="wiki-header">
             <div class="logo-area">
                 <img src="img/logo.png" alt="Contacto Vital Logo">
                 <h1>TABLA DE REFERENCIA RÁPIDA: CATÁLOGO Y CIERRES 2026 - CONTACTO VITAL</h1>
+            </div>
+
+            <div class="header-controls">
+                <button id="open-anuncios-btn" class="anuncios-trigger-btn" type="button" aria-haspopup="dialog" aria-controls="anuncios-modal">
+                    <span class="anuncios-pulse-dot" aria-hidden="true"></span>
+                    <span>📢 Anuncios</span>
+                    <span class="anuncios-count-pill">7</span>
+                </button>
+
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
+                    <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                    <span class="theme-toggle-text">Modo oscuro</span>
+                </button>
             </div>
         </header>
 
@@ -1213,10 +1298,38 @@
             <span>Atajos rápidos: <strong>Ctrl+B</strong> o <strong>Ctrl+F</strong> Buscar | <strong>Alt+1</strong> Catálogo | <strong>Alt+2</strong> Objeciones y Cierres</span>
         </div>
 
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
-            <span class="theme-toggle-icon" aria-hidden="true">☾</span>
-            <span class="theme-toggle-text">Modo oscuro</span>
-        </button>
+        <!-- MODAL EMERGENTE DE ANUNCIOS DE CAPACITACIÓN -->
+        <div class="anuncios-modal-backdrop" id="anuncios-modal" role="dialog" aria-modal="true" aria-labelledby="anuncios-modal-title">
+            <div class="anuncios-modal-dialog">
+                <div class="anuncios-modal-header">
+                    <h2 class="anuncios-modal-title" id="anuncios-modal-title">📢 Anuncios de Capacitación y Novedades</h2>
+                    <button type="button" class="anuncios-close-btn" id="close-anuncios-btn" aria-label="Cerrar anuncios">✕ Cerrar (Esc)</button>
+                </div>
+
+                <div class="capacitacion-slider" id="capacitacion-slider">
+                    <div class="capacitacion-slide active"><img src="img/capacitacion-1.webp" alt="Capacitación 1"></div>
+                    <div class="capacitacion-slide"><img src="img/capacitacion-2.webp" alt="Capacitación 2"></div>
+                    <div class="capacitacion-slide"><img src="img/capacitacion-3.webp" alt="Capacitación 3"></div>
+                    <div class="capacitacion-slide"><img src="img/capacitacion-4.webp" alt="Capacitación 4"></div>
+                    <div class="capacitacion-slide"><img src="img/capacitacion-5.webp" alt="Capacitación 5"></div>
+                    <div class="capacitacion-slide"><img src="img/capacitacion-6.webp" alt="Capacitación 6"></div>
+                    <div class="capacitacion-slide"><img src="img/capacitacion-7.webp" alt="Capacitación 7"></div>
+
+                    <button class="capacitacion-arrow capacitacion-prev" type="button" aria-label="Anuncio anterior">❮</button>
+                    <button class="capacitacion-arrow capacitacion-next" type="button" aria-label="Siguiente anuncio">❯</button>
+
+                    <div class="capacitacion-dots" aria-label="Seleccionar anuncio">
+                        <button class="capacitacion-dot active" type="button" aria-label="Ver anuncio 1"></button>
+                        <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 2"></button>
+                        <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 3"></button>
+                        <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 4"></button>
+                        <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 5"></button>
+                        <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 6"></button>
+                        <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 7"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- NAVEGACIÓN DE MÓDULOS -->
         <nav class="module-nav-bar" aria-label="Selector de módulos">
@@ -1273,38 +1386,6 @@
                 <div class="precautions-protocol-banner" id="precautions-banner" role="alert">
                     <strong>⚠️ Protocolo Comercial de Precauciones Activo:</strong>
                     Verifica antes de recomendar: (1) Hipertensión arterial no controlada, cardiopatías o uso de nitratos/vasodilatadores; (2) No exceder la dosis máxima indicada en ficha; (3) En tópicos retardantes o con anestésicos locales, indicar lavado previo si habrá contacto oral; (4) En dispositivos de vacío o anillos, respetar tiempos máximos de sesión.
-                </div>
-            </section>
-
-            <!-- CARRUSEL DE ANUNCIOS COMPACTO Y COLAPSABLE -->
-            <section class="capacitacion-wrapper" id="capacitacion-wrapper" aria-label="Anuncios de capacitación">
-                <div class="capacitacion-topbar">
-                    <span class="capacitacion-badge-title">📢 Anuncios de Capacitación y Novedades (7)</span>
-                    <button type="button" class="toggle-banner-btn" id="toggle-banner-btn">Minimizar anuncios ▲</button>
-                </div>
-                <div class="capacitacion-banner">
-                    <div class="capacitacion-slider" id="capacitacion-slider">
-                        <div class="capacitacion-slide active"><img src="img/capacitacion-1.webp" alt="Capacitación 1"></div>
-                        <div class="capacitacion-slide"><img src="img/capacitacion-2.webp" alt="Capacitación 2"></div>
-                        <div class="capacitacion-slide"><img src="img/capacitacion-3.webp" alt="Capacitación 3"></div>
-                        <div class="capacitacion-slide"><img src="img/capacitacion-4.webp" alt="Capacitación 4"></div>
-                        <div class="capacitacion-slide"><img src="img/capacitacion-5.webp" alt="Capacitación 5"></div>
-                        <div class="capacitacion-slide"><img src="img/capacitacion-6.webp" alt="Capacitación 6"></div>
-                        <div class="capacitacion-slide"><img src="img/capacitacion-7.webp" alt="Capacitación 7"></div>
-
-                        <button class="capacitacion-arrow capacitacion-prev" type="button" aria-label="Anuncio anterior">❮</button>
-                        <button class="capacitacion-arrow capacitacion-next" type="button" aria-label="Siguiente anuncio">❯</button>
-
-                        <div class="capacitacion-dots" aria-label="Seleccionar anuncio">
-                            <button class="capacitacion-dot active" type="button" aria-label="Ver anuncio 1"></button>
-                            <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 2"></button>
-                            <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 3"></button>
-                            <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 4"></button>
-                            <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 5"></button>
-                            <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 6"></button>
-                            <button class="capacitacion-dot" type="button" aria-label="Ver anuncio 7"></button>
-                        </div>
-                    </div>
                 </div>
             </section>
 
@@ -2431,10 +2512,7 @@
             <!-- SECCIÓN A: BANCO DE OBJECIONES -->
             <div id="panel-objeciones" class="subpanel-view active">
                 <div class="objections-workspace">
-                    <!-- Listado lateral de acceso rápido -->
                     <aside class="objections-list-panel" id="objections-list" aria-label="Listado rápido de objeciones"></aside>
-
-                    <!-- Visualización completa de respuesta (Argumento y Cierre diferenciados) -->
                     <section class="objection-detail-card" id="objection-detail" aria-live="polite"></section>
                 </div>
             </div>
@@ -2628,11 +2706,15 @@
         }
 
         /* =====================================================================
-           NAVEGACIÓN ENTRE MÓDULO 1 Y MÓDULO 2 + ATAJOS DE TECLADO
+           MODAL DE ANUNCIOS + CARRUSEL + NAVEGACIÓN ENTRE MÓDULOS
            ===================================================================== */
         document.addEventListener('DOMContentLoaded', function () {
             const moduleButtons = Array.from(document.querySelectorAll('.module-tab-btn'));
             const moduleViews = Array.from(document.querySelectorAll('.module-view'));
+
+            const anunciosModal = document.getElementById('anuncios-modal');
+            const openAnunciosBtn = document.getElementById('open-anuncios-btn');
+            const closeAnunciosBtn = document.getElementById('close-anuncios-btn');
 
             function switchModule(targetId) {
                 moduleButtons.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-module') === targetId));
@@ -2645,8 +2727,59 @@
                 });
             });
 
-            // Atajos globales: Ctrl+B / Ctrl+F enfocan el buscador del módulo activo; Alt+1 y Alt+2 cambian módulo
+            function openAnuncios() {
+                anunciosModal.classList.add('open');
+                closeAnunciosBtn.focus();
+            }
+
+            function closeAnuncios() {
+                anunciosModal.classList.remove('open');
+                openAnunciosBtn.focus();
+            }
+
+            openAnunciosBtn.addEventListener('click', openAnuncios);
+            closeAnunciosBtn.addEventListener('click', closeAnuncios);
+
+            // Cerrar al hacer clic fuera del cuadro del carrusel
+            anunciosModal.addEventListener('click', function (event) {
+                if (event.target === anunciosModal) {
+                    closeAnuncios();
+                }
+            });
+
+            // Carrusel de anuncios dentro del modal
+            const slider = document.getElementById('capacitacion-slider');
+            const slides = Array.from(slider.querySelectorAll('.capacitacion-slide'));
+            const dots = Array.from(slider.querySelectorAll('.capacitacion-dot'));
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                currentIndex = (index + slides.length) % slides.length;
+                slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+                dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+            }
+
+            slider.querySelector('.capacitacion-prev').addEventListener('click', () => showSlide(currentIndex - 1));
+            slider.querySelector('.capacitacion-next').addEventListener('click', () => showSlide(currentIndex + 1));
+            dots.forEach((dot, idx) => dot.addEventListener('click', () => showSlide(idx)));
+            showSlide(0);
+
+            // Atajos globales de teclado
             document.addEventListener('keydown', function (event) {
+                const isModalOpen = anunciosModal.classList.contains('open');
+
+                if (isModalOpen) {
+                    if (event.key === 'Escape') {
+                        event.preventDefault();
+                        closeAnuncios();
+                    } else if (event.key === 'ArrowLeft') {
+                        showSlide(currentIndex - 1);
+                    } else if (event.key === 'ArrowRight') {
+                        showSlide(currentIndex + 1);
+                    }
+                    return;
+                }
+
                 if (event.altKey && event.key === '1') {
                     event.preventDefault();
                     switchModule('module-1');
@@ -2667,7 +2800,7 @@
         });
 
         /* =====================================================================
-           MÓDULO 1: LÓGICA DE BÚSQUEDA INTELIGENTE Y CARRUSEL COLAPSABLE
+           MÓDULO 1: LÓGICA DE BÚSQUEDA INTELIGENTE Y FILTROS
            ===================================================================== */
         document.addEventListener('DOMContentLoaded', function () {
             const searchInput = document.getElementById('product-search');
@@ -2681,24 +2814,6 @@
             const filterChips = Array.from(document.querySelectorAll('#module-1 .filter-chip'));
             const sections = Array.from(document.querySelectorAll('#module-1 .wiki-section'));
             const cards = Array.from(document.querySelectorAll('#module-1 .producto-card'));
-
-            // Control del banner colapsable con memoria
-            const bannerWrapper = document.getElementById('capacitacion-wrapper');
-            const toggleBannerBtn = document.getElementById('toggle-banner-btn');
-            let userCollapsedBanner = localStorage.getItem('cv-banner-collapsed') === 'true';
-
-            function setBannerCollapsed(collapsed) {
-                bannerWrapper.classList.toggle('collapsed', collapsed);
-                toggleBannerBtn.textContent = collapsed ? 'Mostrar anuncios ▼' : 'Minimizar anuncios ▲';
-            }
-
-            setBannerCollapsed(userCollapsedBanner);
-
-            toggleBannerBtn.addEventListener('click', function () {
-                userCollapsedBanner = !bannerWrapper.classList.contains('collapsed');
-                localStorage.setItem('cv-banner-collapsed', String(userCollapsedBanner));
-                setBannerCollapsed(userCollapsedBanner);
-            });
 
             let activeFilter = null;
 
@@ -2736,13 +2851,6 @@
                 clearSearchBtn.classList.toggle('visible', rawQuery.length > 0);
                 resetFiltersBtn.classList.toggle('visible', hasActiveControls);
                 precautionsBanner.classList.toggle('visible', activeFilter === 'precauciones');
-
-                // Auto-minimizar anuncios mientras se filtra/busca para priorizar resultados
-                if (hasActiveControls) {
-                    setBannerCollapsed(true);
-                } else if (!userCollapsedBanner) {
-                    setBannerCollapsed(false);
-                }
 
                 indexedCards.forEach(function (item) {
                     const matchesCategory = !activeFilter || item.categories.includes(activeFilter);
@@ -2820,7 +2928,6 @@
             let selectedObjectionId = 1;
             let activeClosingType = 'todos';
 
-            // Cambio entre Sección A (Objeciones) y Sección B (Cierres)
             subnavPills.forEach(function (pill) {
                 pill.addEventListener('click', function () {
                     const target = pill.getAttribute('data-subpanel');
@@ -2918,7 +3025,6 @@
                     return 0;
                 }
 
-                // Si la objeción activa no está en el filtro actual, seleccionar la primera disponible
                 if (!filtered.some(item => item.id === selectedObjectionId)) {
                     selectedObjectionId = filtered[0].id;
                 }
@@ -3017,7 +3123,7 @@
         });
 
         /* =====================================================================
-           MODO OSCURO Y CARRUSEL DE IMÁGENES
+           CONTROL DE MODO OSCURO
            ===================================================================== */
         document.addEventListener('DOMContentLoaded', function () {
             const themeToggle = document.getElementById('theme-toggle');
@@ -3039,24 +3145,6 @@
             });
 
             updateThemeToggle();
-
-            // Carrusel
-            const slider = document.getElementById('capacitacion-slider');
-            if (!slider) return;
-            const slides = Array.from(slider.querySelectorAll('.capacitacion-slide'));
-            const dots = Array.from(slider.querySelectorAll('.capacitacion-dot'));
-            let currentIndex = 0;
-
-            function showSlide(index) {
-                currentIndex = (index + slides.length) % slides.length;
-                slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
-                dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
-            }
-
-            slider.querySelector('.capacitacion-prev').addEventListener('click', () => showSlide(currentIndex - 1));
-            slider.querySelector('.capacitacion-next').addEventListener('click', () => showSlide(currentIndex + 1));
-            dots.forEach((dot, idx) => dot.addEventListener('click', () => showSlide(idx)));
-            showSlide(0);
         });
     </script>
 
