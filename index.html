@@ -49,7 +49,7 @@
         }
 
         /* ==========================================
-           ENCABEZADO Y CONTROLES SUPERIORES
+           ENCABEZADO Y BOTÓN DE ANUNCIOS
            ========================================== */
         .wiki-header {
             display: flex;
@@ -111,7 +111,6 @@
             z-index: 2;
         }
 
-        /* Botón de Anuncios de Capacitación */
         .anuncios-trigger-btn {
             position: relative;
             display: inline-flex;
@@ -119,13 +118,13 @@
             gap: 9px;
             border: 1.5px solid rgba(29, 120, 242, 0.25);
             border-radius: 999px;
-            padding: 10px 18px;
+            padding: 11px 20px;
             background: linear-gradient(135deg, #1d78f2, #1e40af);
             color: #ffffff;
             box-shadow: 0 8px 20px rgba(29, 120, 242, 0.28);
             cursor: pointer;
             font: inherit;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 700;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -156,29 +155,6 @@
             border-radius: 999px;
             font-size: 0.76rem;
             font-weight: 800;
-        }
-
-        /* Botón de Modo Oscuro integrado en Header */
-        .theme-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 999px;
-            padding: 10px 16px;
-            background: linear-gradient(135deg, #0b1329, #1e3a8a);
-            color: #ffffff;
-            box-shadow: 0 8px 20px rgba(11, 19, 41, 0.2);
-            cursor: pointer;
-            font: inherit;
-            font-size: 0.86rem;
-            font-weight: 700;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .theme-toggle:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 26px rgba(11, 19, 41, 0.3);
         }
 
         .it-credit {
@@ -1157,103 +1133,6 @@
             margin: 0;
         }
 
-        /* ==========================================
-           MODO OSCURO
-           ========================================== */
-        body.dark-mode {
-            --primary: #e2e8f0;
-            --primary-soft: #93c5fd;
-            --accent: #60a5fa;
-            --accent-soft: rgba(96, 165, 250, 0.16);
-            --bg-color: #0f172a;
-            --surface: #111827;
-            --surface-soft: #1e293b;
-            --text-main: #e5e7eb;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-            --warning-bg: rgba(245, 158, 11, 0.14);
-            --warning-text: #fde68a;
-        }
-
-        body.dark-mode .theme-toggle {
-            background: linear-gradient(135deg, #2563eb, #0f172a);
-        }
-
-        body.dark-mode .wiki-header,
-        body.dark-mode .module-nav-bar,
-        body.dark-mode .search-hub,
-        body.dark-mode .anuncios-modal-dialog,
-        body.dark-mode .producto-card,
-        body.dark-mode .empty-catalog-state,
-        body.dark-mode .objections-list-panel,
-        body.dark-mode .objection-detail-card,
-        body.dark-mode .closing-card,
-        body.dark-mode .subnav-pill {
-            background: #111827;
-            border-color: #334155;
-        }
-
-        body.dark-mode .subnav-pill.active {
-            background: rgba(37, 99, 235, 0.22);
-            border-color: #60a5fa;
-            color: #93c5fd;
-        }
-
-        body.dark-mode .section-title { background: #1e293b; color: #f8fafc; }
-        body.dark-mode .section-counter { background: #0f172a; color: #60a5fa; }
-        body.dark-mode .producto-img-container,
-        body.dark-mode .capacitacion-slider,
-        body.dark-mode .smart-search-input {
-            background: #0f172a;
-            border-color: #475569;
-            color: #f8fafc;
-        }
-
-        body.dark-mode .wiki-specs,
-        body.dark-mode .argumento-container,
-        body.dark-mode .arg-step,
-        body.dark-mode .closing-quote,
-        body.dark-mode .objection-item-btn,
-        body.dark-mode .filter-chip,
-        body.dark-mode .copy-btn,
-        body.dark-mode .anuncios-close-btn {
-            background: #1e293b;
-            border-color: #334155;
-            color: #e2e8f0;
-        }
-
-        body.dark-mode .anuncios-close-btn:hover {
-            background: #ef4444;
-            border-color: #ef4444;
-            color: #ffffff;
-        }
-
-        body.dark-mode .filter-chip.active,
-        body.dark-mode .objection-item-btn.active {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #ffffff;
-        }
-
-        body.dark-mode .cierre-container {
-            background: rgba(6, 78, 59, 0.38);
-            border-color: #10b981;
-        }
-        body.dark-mode .cierre-header-label { color: #6ee7b7; }
-        body.dark-mode .cierre-script-text { color: #ecfdf5; }
-
-        body.dark-mode .uso-inmediato { background: rgba(99, 102, 241, 0.2); color: #c7d2fe; border-color: rgba(99, 102, 241, 0.4); }
-        body.dark-mode .uso-diario { background: rgba(16, 185, 129, 0.18); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.35); }
-        body.dark-mode .uso-precaucion { background: rgba(245, 158, 11, 0.2); color: #fde68a; border-color: rgba(245, 158, 11, 0.4); }
-        body.dark-mode .precaucion-box,
-        body.dark-mode .pending-notice-box {
-            background: rgba(245, 158, 11, 0.12);
-            border-color: rgba(245, 158, 11, 0.35);
-            color: #fde68a;
-        }
-        body.dark-mode .precaucion-box .spec-label { color: #fbbf24; }
-        body.dark-mode .precaucion-box .spec-value { color: #fde68a; }
-
         @media (max-width: 860px) {
             .objections-workspace { grid-template-columns: 1fr; }
             .objections-list-panel { max-height: 290px; }
@@ -1272,7 +1151,7 @@
 <body>
 
     <div class="wiki-container">
-        <!-- ENCABEZADO CON BOTÓN DE ANUNCIOS Y MODO OSCURO -->
+        <!-- ENCABEZADO CON BOTÓN DE ANUNCIOS -->
         <header class="wiki-header">
             <div class="logo-area">
                 <img src="img/logo.png" alt="Contacto Vital Logo">
@@ -1284,11 +1163,6 @@
                     <span class="anuncios-pulse-dot" aria-hidden="true"></span>
                     <span>📢 Anuncios</span>
                     <span class="anuncios-count-pill">7</span>
-                </button>
-
-                <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
-                    <span class="theme-toggle-icon" aria-hidden="true">☾</span>
-                    <span class="theme-toggle-text">Modo oscuro</span>
                 </button>
             </div>
         </header>
@@ -2538,7 +2412,7 @@
 
     <script>
         /* =====================================================================
-           DATOS APROBADOS DE FORMACIÓN COMERCIAL (FÁCIL ACTUALIZACIÓN POR TI)
+           DATOS APROBADOS DE FORMACIÓN COMERCIAL
            ===================================================================== */
         const BANCO_OBJECIONES = [
             {
@@ -2740,14 +2614,12 @@
             openAnunciosBtn.addEventListener('click', openAnuncios);
             closeAnunciosBtn.addEventListener('click', closeAnuncios);
 
-            // Cerrar al hacer clic fuera del cuadro del carrusel
             anunciosModal.addEventListener('click', function (event) {
                 if (event.target === anunciosModal) {
                     closeAnuncios();
                 }
             });
 
-            // Carrusel de anuncios dentro del modal
             const slider = document.getElementById('capacitacion-slider');
             const slides = Array.from(slider.querySelectorAll('.capacitacion-slide'));
             const dots = Array.from(slider.querySelectorAll('.capacitacion-dot'));
@@ -2764,7 +2636,6 @@
             dots.forEach((dot, idx) => dot.addEventListener('click', () => showSlide(idx)));
             showSlide(0);
 
-            // Atajos globales de teclado
             document.addEventListener('keydown', function (event) {
                 const isModalOpen = anunciosModal.classList.contains('open');
 
@@ -3120,31 +2991,6 @@
             });
 
             updateModule2Counter();
-        });
-
-        /* =====================================================================
-           CONTROL DE MODO OSCURO
-           ===================================================================== */
-        document.addEventListener('DOMContentLoaded', function () {
-            const themeToggle = document.getElementById('theme-toggle');
-            const savedTheme = localStorage.getItem('contacto-vital-theme');
-
-            if (savedTheme === 'dark') document.body.classList.add('dark-mode');
-
-            function updateThemeToggle() {
-                const isDarkMode = document.body.classList.contains('dark-mode');
-                themeToggle.setAttribute('aria-pressed', String(isDarkMode));
-                themeToggle.querySelector('.theme-toggle-icon').textContent = isDarkMode ? '☀' : '☾';
-                themeToggle.querySelector('.theme-toggle-text').textContent = isDarkMode ? 'Modo claro' : 'Modo oscuro';
-            }
-
-            themeToggle.addEventListener('click', function () {
-                const isDarkMode = document.body.classList.toggle('dark-mode');
-                localStorage.setItem('contacto-vital-theme', isDarkMode ? 'dark' : 'light');
-                updateThemeToggle();
-            });
-
-            updateThemeToggle();
         });
     </script>
 
