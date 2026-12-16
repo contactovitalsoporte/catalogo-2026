@@ -325,7 +325,7 @@
         }
 
         /* ==========================================
-           NAVEGACIÓN MÓDULO 1 / MÓDULO 2
+           NAVEGACIÓN MÓDULO 1 / MÓDULO 2 / MÓDULO 3
            ========================================== */
         .module-nav-bar {
             display: flex;
@@ -342,18 +342,18 @@
 
         .module-tab-btn {
             flex: 1;
-            min-width: 240px;
+            min-width: 220px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 13px 20px;
+            padding: 13px 18px;
             border-radius: 12px;
             border: 1px solid transparent;
             background: transparent;
             color: var(--text-muted);
             font: inherit;
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -392,7 +392,7 @@
         }
 
         /* ==========================================
-           MÓDULO 1: BÚSQUEDA Y FILTROS INTELIGENTES
+           BÚSQUEDA Y FILTROS INTELIGENTES COMPARTIDOS
            ========================================== */
         .search-hub {
             background: rgba(255, 255, 255, 0.96);
@@ -599,7 +599,7 @@
         .precautions-protocol-banner.visible { display: block; }
 
         /* ==========================================
-           FICHAS DE PRODUCTOS
+           FICHAS DE PRODUCTOS (MÓDULO 1)
            ========================================== */
         .wiki-section { margin-bottom: 42px; }
 
@@ -772,14 +772,13 @@
         .empty-catalog-state p { margin: 0 0 16px; color: var(--text-muted); }
 
         /* ==========================================
-           MÓDULO 2: BANCO DE OBJECIONES Y CIERRES
+           SUBNAVEGACIÓN Y WORKSPACE (MÓDULOS 2 Y 3)
            ========================================== */
         .module2-subnav {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 20px;
             flex-wrap: wrap;
         }
 
@@ -1133,6 +1132,306 @@
             margin: 0;
         }
 
+        /* ==========================================
+           MÓDULO 3: APRENDE A VENDER
+           ========================================== */
+        .m3-hero-banner {
+            background: linear-gradient(135deg, #10233f 0%, #1d78f2 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: clamp(20px, 3vw, 28px);
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .m3-hero-content {
+            flex: 1 1 540px;
+        }
+
+        .m3-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .m3-hero-title {
+            margin: 0 0 8px;
+            font-size: clamp(1.22rem, 2.2vw, 1.65rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .m3-hero-desc {
+            margin: 0;
+            font-size: 0.94rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .m3-hero-quote {
+            flex: 1 1 320px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-left: 4px solid #34d399;
+            border-radius: 14px;
+            padding: 15px 18px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .m3-hero-quote strong {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #6ee7b7;
+            margin-bottom: 4px;
+        }
+
+        .m3-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+            gap: 20px;
+        }
+
+        .m3-card {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .m3-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .m3-card-tag {
+            display: inline-flex;
+            align-self: flex-start;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .m3-card-title {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .m3-card-subtitle {
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .m3-bullet-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .m3-bullet-list li {
+            background: var(--surface-soft);
+            border: 1px solid #e5edf6;
+            border-radius: 11px;
+            padding: 10px 13px;
+            font-size: 0.91rem;
+            line-height: 1.48;
+            color: var(--text-main);
+        }
+
+        .m3-bullet-list li strong {
+            color: var(--primary);
+        }
+
+        .m3-quote-callout {
+            background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+            border: 1px solid #a7f3d0;
+            border-left: 4px solid #059669;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #064e3b;
+            line-height: 1.45;
+            margin-top: auto;
+        }
+
+        .m3-warning-callout {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #f59e0b;
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 0.88rem;
+            color: #78350f;
+            line-height: 1.48;
+        }
+
+        /* Checklist interactivo post-llamada */
+        .m3-checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+            gap: 10px;
+        }
+
+        .m3-check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface-soft);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+
+        .m3-check-item:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .m3-check-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #059669;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .m3-check-item.checked {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .m3-score-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+        }
+
+        /* Tablas de adaptación / herramientas en Módulo 3 */
+        .m3-table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .m3-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.89rem;
+            text-align: left;
+        }
+
+        .m3-data-table th {
+            background: var(--accent-soft);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .m3-data-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            line-height: 1.42;
+            vertical-align: top;
+        }
+
+        .m3-data-table tr:last-child td { border-bottom: none; }
+        .m3-data-table tr:nth-child(even) td { background: var(--surface-soft); }
+
+        .m3-dialogue-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-soft);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .m3-dialogue-line {
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .m3-role-client {
+            font-weight: 800;
+            color: #b45309;
+        }
+
+        .m3-role-advisor {
+            font-weight: 800;
+            color: #047857;
+        }
+
+        .mentor-focus-pill {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .objection-item-btn.active .mentor-focus-pill {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
         @media (max-width: 860px) {
             .objections-workspace { grid-template-columns: 1fr; }
             .objections-list-panel { max-height: 290px; }
@@ -1169,7 +1468,7 @@
 
         <div class="it-credit">
             <span>Desarrollado por IT y Formación Corporativa.</span>
-            <span>Atajos rápidos: <strong>Ctrl+B</strong> o <strong>Ctrl+F</strong> Buscar | <strong>Alt+1</strong> Catálogo | <strong>Alt+2</strong> Objeciones y Cierres</span>
+            <span>Atajos rápidos: <strong>Ctrl+B</strong> / <strong>Ctrl+F</strong> Buscar | <strong>Alt+1</strong> Catálogo | <strong>Alt+2</strong> Objeciones y Cierres | <strong>Alt+3</strong> Aprende a Vender</span>
         </div>
 
         <!-- MODAL EMERGENTE DE ANUNCIOS DE CAPACITACIÓN -->
@@ -1214,6 +1513,10 @@
             <button type="button" class="module-tab-btn" data-module="module-2">
                 <span>🎯 Módulo 2: Banco de Objeciones y Cierres</span>
                 <span class="tab-kbd">Alt+2</span>
+            </button>
+            <button type="button" class="module-tab-btn" data-module="module-3">
+                <span>🎓 Módulo 3: Aprende a Vender</span>
+                <span class="tab-kbd">Alt+3</span>
             </button>
         </nav>
 
@@ -2408,11 +2711,122 @@
 
         </div>
 
+        <!-- ============================================================ -->
+        <!-- MÓDULO 3: APRENDE A VENDER (ENTRENAMIENTO COMERCIAL)         -->
+        <!-- ============================================================ -->
+        <div id="module-3" class="module-view">
+
+            <!-- ENCABEZADO PEDAGÓGICO DEL MÓDULO 3 -->
+            <section class="m3-hero-banner" aria-label="Introducción al Módulo 3">
+                <div class="m3-hero-content">
+                    <span class="m3-hero-badge">🎓 Escuela Comercial Contacto Vital</span>
+                    <h2 class="m3-hero-title">Módulo 3: Aprende a Vender</h2>
+                    <p class="m3-hero-desc">
+                        Desarrolla y fortalece tus competencias comerciales para conectar con el cliente, identificar oportunidades reales, comunicar valor antes de hablar de precio y concretar cierres efectivos en cada llamada.
+                    </p>
+                </div>
+                <div class="m3-hero-quote">
+                    <strong>💡 Frase Clave del Módulo</strong>
+                    “Un vendedor promedio espera que le compren. Un vendedor de alto rendimiento sabe construir el camino para que el cliente tome una decisión.”
+                </div>
+            </section>
+
+            <!-- BUSCADOR Y NAVEGACIÓN POR CATEGORÍAS DEL MÓDULO 3 -->
+            <section class="search-hub" aria-label="Buscador de técnicas, mentalidad y referentes de venta">
+                <div class="catalog-toolbar" role="search">
+                    <label class="search-label" for="m3-search">
+                        🧠 Buscar estrategia o referente:
+                    </label>
+                    <div class="search-input-wrapper">
+                        <input id="m3-search" class="smart-search-input" type="search" placeholder="Busca por tema o mentor (ej. Jordan Belfort, voz, SPIN, precio, Klaric, cierre, emociones)..." autocomplete="off">
+                        <button type="button" class="clear-search-btn" id="clear-m3-search-btn" aria-label="Limpiar búsqueda">×</button>
+                        <div class="search-shortcuts-hint" aria-hidden="true">
+                            <span class="kbd-badge">Ctrl+B</span>
+                            <span class="kbd-badge">Ctrl+F</span>
+                        </div>
+                    </div>
+                    <span class="search-count" id="m3-search-count">6 bloques</span>
+                </div>
+
+                <div class="module2-subnav">
+                    <div class="subnav-buttons" id="m3-category-tabs">
+                        <button type="button" class="subnav-pill active" data-m3panel="m3-mentalidad">
+                            🚀 1. Mentalidad Comercial
+                        </button>
+                        <button type="button" class="subnav-pill" data-m3panel="m3-referentes">
+                            🏆 2. Grandes Vendedores (14)
+                        </button>
+                        <button type="button" class="subnav-pill" data-m3panel="m3-tecnicas">
+                            🎯 3. Técnicas de Venta
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATEGORÍA 1: MENTALIDAD COMERCIAL -->
+            <div id="m3-mentalidad" class="subpanel-view active">
+                <div class="m3-cards-grid" id="m3-mentalidad-grid"></div>
+
+                <!-- Ejercicio Práctico Interactivo: Evalúa tu Potencia Comercial -->
+                <article class="m3-card" style="margin-top: 22px; border-top-color: #059669;" id="m3-checklist-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <span class="m3-card-tag" style="background:#ecfdf5; color:#047857;">✅ Ejercicio Práctico Post-Llamada</span>
+                            <h3 class="m3-card-title" style="margin-top:6px;">Evalúa tu Potencia Comercial</h3>
+                        </div>
+                        <button type="button" class="copy-btn" id="m3-reset-checklist">↺ Reiniciar evaluación</button>
+                    </div>
+                    <p class="m3-card-subtitle">Antes de finalizar o pasar a la siguiente llamada, marca los 6 estándares clave de tu gestión:</p>
+
+                    <div class="m3-checklist-grid" id="m3-checklist-items">
+                        <label class="m3-check-item"><input type="checkbox" class="m3-power-check"> <span>1. ¿Mi voz transmitió energía y seguridad?</span></label>
+                        <label class="m3-check-item"><input type="checkbox" class="m3-power-check"> <span>2. ¿Dirigí la conversación o dejé que el cliente la controlara?</span></label>
+                        <label class="m3-check-item"><input type="checkbox" class="m3-power-check"> <span>3. ¿Profundicé en sus necesidades?</span></label>
+                        <label class="m3-check-item"><input type="checkbox" class="m3-power-check"> <span>4. ¿Trabajé las objeciones con argumentos diferentes?</span></label>
+                        <label class="m3-check-item"><input type="checkbox" class="m3-power-check"> <span>5. ¿Construí valor antes de negociar?</span></label>
+                        <label class="m3-check-item"><input type="checkbox" class="m3-power-check"> <span>6. ¿Busqué concretar la venta?</span></label>
+                    </div>
+
+                    <div class="m3-score-bar">
+                        <span id="m3-score-label" style="font-weight:800; color:var(--primary);">Puntaje de gestión: 0 / 6 criterios cumplidos</span>
+                        <span id="m3-score-feedback" style="font-size:0.86rem; color:var(--text-muted);">Marca cada punto para autoevaluar tu llamada.</span>
+                    </div>
+
+                    <div class="m3-quote-callout">
+                        “No basta con atender bien una llamada. Hay que saber conducirla, despertar interés, defender el valor de la propuesta y buscar el cierre.”
+                    </div>
+                </article>
+            </div>
+
+            <!-- CATEGORÍA 2: APRENDE DE LOS GRANDES VENDEDORES (14 REFERENTES) -->
+            <div id="m3-referentes" class="subpanel-view">
+                <div class="objections-workspace">
+                    <aside class="objections-list-panel" id="mentors-list" aria-label="Listado de 14 grandes vendedores"></aside>
+                    <section class="objection-detail-card" id="mentor-detail" aria-live="polite"></section>
+                </div>
+            </div>
+
+            <!-- CATEGORÍA 3: TÉCNICAS DE VENTA -->
+            <div id="m3-tecnicas" class="subpanel-view">
+                <div class="quick-filters-bar" style="border-top:none; padding-top:0; margin-bottom:18px;" id="m3-tech-filters">
+                    <span class="filters-title">Pilar técnico:</span>
+                    <button type="button" class="filter-chip active" data-tech-cat="todos">Todos los pilares (4)</button>
+                    <button type="button" class="filter-chip" data-tech-cat="Persuasión">🎯 Persuasión</button>
+                    <button type="button" class="filter-chip" data-tech-cat="Venta Consultiva">🩺 Venta Consultiva</button>
+                    <button type="button" class="filter-chip" data-tech-cat="Psicología del Consumidor">🧠 Psicología del Consumidor</button>
+                    <button type="button" class="filter-chip" data-tech-cat="Técnicas de Negociación">🤝 Técnicas de Negociación</button>
+                </div>
+
+                <div id="m3-tecnicas-container" style="display:flex; flex-direction:column; gap:22px;"></div>
+            </div>
+
+        </div>
+
     </div>
 
     <script>
         /* =====================================================================
-           DATOS APROBADOS DE FORMACIÓN COMERCIAL
+           MÓDULO 2: DATOS APROBADOS DE FORMACIÓN COMERCIAL
            ===================================================================== */
         const BANCO_OBJECIONES = [
             {
@@ -2537,6 +2951,599 @@
         ];
 
         /* =====================================================================
+           MÓDULO 3: DATOS ESTRUCTURADOS DE FORMACIÓN COMERCIAL
+           (Fácil de ampliar o editar sin tocar el diseño general)
+           ===================================================================== */
+        const M3_MENTALIDAD_BLOQUES = [
+            {
+                tag: "Fundamentos de Alto Rendimiento",
+                titulo: "Los 5 Principios del Vendedor de Alto Rendimiento",
+                subtitulo: "Vender no es solo ofrecer un producto: es identificar oportunidades, transmitir confianza y guiar hacia una decisión.",
+                items: [
+                    "<strong>1. No espera oportunidades, las identifica:</strong> Cada llamada es una oportunidad para conocer una necesidad y encontrar una solución adecuada.",
+                    "<strong>2. No vende productos, comunica valor:</strong> No se limita a describir lo que ofrece; explica por qué es relevante para la necesidad del cliente.",
+                    "<strong>3. No teme al rechazo:</strong> Entiende que un «no» es parte del proceso comercial y no lo toma como algo personal.",
+                    "<strong>4. No improvisa, se prepara:</strong> Conoce sus productos, domina el proceso de venta y sabe responder ante diferentes situaciones.",
+                    "<strong>5. No se conforma con atender, busca resultados:</strong> Cada llamada debe tener una intención comercial clara: avanzar y concretar la venta cuando existe oportunidad real."
+                ],
+                frase: "“Un vendedor promedio espera que le compren. Un vendedor de alto rendimiento sabe construir el camino para que el cliente tome una decisión.”"
+            },
+            {
+                tag: "Actitud Diaria",
+                titulo: "Reto Comercial Antes de Iniciar tu Jornada",
+                subtitulo: "Alinea tu enfoque mental antes de tomar la primera llamada del día:",
+                items: [
+                    "<strong>Mentalidad de cierre:</strong> Mi objetivo no es solamente contestar llamadas, es generar ventas.",
+                    "<strong>Detección activa:</strong> Cada cliente representa una oportunidad que debo saber identificar.",
+                    "<strong>Proyección de seguridad:</strong> Mi seguridad influye directamente en la confianza que transmito.",
+                    "<strong>Enfoque en lo controlable:</strong> No controlo la decisión del cliente, pero sí la calidad de mi gestión."
+                ],
+                frase: "“Tu seguridad al hablar es el primer argumento de compra que escucha el cliente.”"
+            },
+            {
+                tag: "Herramienta Comercial",
+                titulo: "Una Voz que Venda",
+                subtitulo: "No basta con un buen saludo: hay que proyectar energía y convicción durante toda la llamada.",
+                items: [
+                    "<strong>Volumen:</strong> Proyectar la voz con fuerza y claridad.",
+                    "<strong>Potencia:</strong> Hablar con intención, energía y determinación.",
+                    "<strong>Tono:</strong> Transmitir entusiasmo y seguridad genuina.",
+                    "<strong>Velocidad:</strong> Mantener un ritmo ágil, sin atropellar las palabras.",
+                    "<strong>Vocalización:</strong> Pronunciar claramente para que el cliente comprenda cada argumento."
+                ],
+                frase: "“La falta de convicción se nota primero en el tono de voz que en las palabras.”"
+            },
+            {
+                tag: "Liderazgo en Llamada",
+                titulo: "Toma el Control de la Llamada",
+                subtitulo: "Tú tienes el conocimiento, la solución, el producto y los descuentos. Dirige la conversación con seguridad:",
+                items: [
+                    "<strong>Inicia el sondeo sin pedir permiso:</strong> No esperes autorización para comenzar el perfilamiento después del saludo.",
+                    "<strong>Evita preguntas de salida fácil:</strong> No hagas preguntas cerradas que permitan cortar la conversación.",
+                    "<strong>Usa preguntas estratégicas:</strong> Ofrece alternativas de respuesta sin convertir el sondeo en un interrogatorio.",
+                    "<strong>Objetivo por etapa:</strong> Mantén siempre una intención comercial clara en saludo, sondeo, integración y cierre."
+                ],
+                frase: "“Quien hace las preguntas controla el rumbo de la conversación.”"
+            },
+            {
+                tag: "Persistencia Estratégica",
+                titulo: "Insistencia Comercial Inteligente",
+                subtitulo: "Un cliente con resistencia no siempre perdió el interés; muchas veces necesita comprender mejor el valor.",
+                items: [
+                    "<strong>No aceptes la primera negativa:</strong> Profundiza en la objeción mediante preguntas estratégicas.",
+                    "<strong>Argumenta desde distintos ángulos:</strong> Recupera la necesidad identificada durante el sondeo recordando su dolor.",
+                    "<strong>Retoma el control:</strong> Busca siempre dar el siguiente paso hacia el cierre.",
+                    "<strong>Insistir, insistir y nunca desistir:</strong> Sin abandonar una oportunidad legítima antes de resolver sus dudas."
+                ],
+                alerta: "⚠️ <strong>Importante:</strong> Insistir no significa discutir, presionar ni ignorar una negativa definitiva. Significa no abandonar una oportunidad legítima sin haber trabajado adecuadamente las dudas del cliente."
+            },
+            {
+                tag: "Construcción de Valor y Cierre",
+                titulo: "Enamora al Cliente Antes de Negociar + Mentalidad de Cierre",
+                subtitulo: "Nunca hables de precios antes de construir suficiente valor en la mente del cliente:",
+                items: [
+                    "<strong>1. Qué necesidad atiende:</strong> Conecta con el problema real que expresó en el sondeo.",
+                    "<strong>2. Por qué es relevante:</strong> Explica por qué esta propuesta se ajusta a su caso.",
+                    "<strong>3. Beneficios y modo de uso:</strong> Detalla qué resultados puede esperar y cómo utilizar el tratamiento.",
+                    "<strong>4. Prioridad al cierre hoy:</strong> Identifica señales de compra, presenta opciones de pago concretas y prioriza el cierre en línea hoy para no perder el descuento."
+                ],
+                frase: "“Si hablas de precio antes de construir valor, cualquier cifra parecerá alta.”"
+            }
+        ];
+
+        const M3_GRANDES_VENDEDORES = [
+            {
+                id: 1,
+                nombre: "Joe Girard",
+                enfoque: "La venta se gana construyendo confianza",
+                quienEs: "Vendedor estadounidense reconocido por Guinness World Records por sus resultados extraordinarios en la venta de automóviles. Su filosofía se centraba en la relación con el cliente, la confianza y el seguimiento.",
+                ensenanzas: [
+                    "<strong>Atención individual:</strong> El cliente debe sentir que es importante, no una venta más.",
+                    "<strong>La confianza facilita la decisión:</strong> Cuando hay cercanía genuina, baja la resistencia.",
+                    "<strong>El seguimiento multiplica ventas:</strong> Vender no termina en el cierre; el seguimiento logra reórdenes y pagos al recibir con cobranza.",
+                    "<strong>Actitud comercial:</strong> La energía y disposición del vendedor definen la experiencia del cliente.",
+                    "<strong>Recomendaciones:</strong> Una gran experiencia convierte al comprador en promotor."
+                ],
+                tablaTitulo: ["Etapa", "Aplicación en Contacto Vital"],
+                tablaFilas: [
+                    ["Saludo", "Generar una primera impresión con energía y seguridad."],
+                    ["Sondeo", "Interesarse genuinamente por la situación del cliente."],
+                    ["Integración", "Conectar la necesidad con una propuesta relevante."],
+                    ["Negociación", "Construir confianza antes de hablar de inversión."],
+                    ["Cierre", "No arruinar una oportunidad real por forzar la decisión, dejar preguntas al aire o rendirse antes de tiempo."],
+                    ["Seguimiento", "Mantener contacto cuando el cliente necesita continuar el proceso."]
+                ],
+                ejemploCliente: "No estoy seguro de comprar.",
+                ejemploAsesor: "Lo entiendo. Precisamente quiero que tenga claridad antes de tomar una decisión. Por eso, permítame explicarle cómo funciona la opción que estamos revisando y qué debe tener en cuenta. Así podrá decidir con toda la información.",
+                reto: "Identifica un detalle importante de cada cliente en tus próximas llamadas y utilízalo para personalizar tu argumentación. No recites el mismo discurso para todos.",
+                frase: "“Las personas no quieren sentirse como una venta más; quieren sentir que alguien entiende lo que necesitan.”"
+            },
+            {
+                id: 2,
+                nombre: "Joe Gandolfo",
+                enfoque: "Disciplina, preparación y convicción comercial",
+                quienEs: "Reconocido vendedor estadounidense de seguros de vida, célebre por sus extraordinarios resultados y métodos basados en preparación, disciplina y comprensión del comprador.",
+                ensenanzas: [
+                    "<strong>Cree en lo que vendes:</strong> La falta de convicción se refleja en la voz y en la forma de presentar.",
+                    "<strong>La preparación determina resultados:</strong> No improvises; prepárate para responder dudas y objeciones.",
+                    "<strong>Administra tu tiempo:</strong> Evita marcaciones desperdiciadas, llamadas sin seguimiento y oportunidades abandonadas.",
+                    "<strong>Comprende al comprador:</strong> El cliente compra cuando entiende cómo el producto resuelve su necesidad propia.",
+                    "<strong>Trabaja con metas ambiciosas:</strong> Establece objetivos, mide resultados y crea hábitos diarios."
+                ],
+                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                tablaFilas: [
+                    ["Convicción", "Argumentar con seguridad y conocimiento."],
+                    ["Preparación", "Dominar el guion, la tabla de referencia y las objeciones."],
+                    ["Tiempo", "Realizar marcaciones frecuentes y aprovechar cada contacto."],
+                    ["Comprensión", "Personalizar la integración según el sondeo."],
+                    ["Objetivos", "Trabajar enfocado en ventas efectivas, no solo llamadas realizadas."]
+                ],
+                ejemploCliente: "No sé si realmente necesito ese tratamiento.",
+                ejemploAsesor: "Precisamente por eso quiero que revisemos lo que me comentó durante el sondeo. Usted me indicó que quería mejorar [necesidad identificada]. Esta alternativa está orientada a [beneficio respaldado por la información del producto]. Revisemos cómo funciona y si se ajusta a lo que está buscando.",
+                reto: "Conoce profundamente el catálogo, no improvises argumentos, fija tu meta diaria de ventas y no abandones ante la primera objeción.",
+                frase: "“La confianza nace de la preparación, y los resultados llegan cuando conviertes esa preparación en acción.”"
+            },
+            {
+                id: 3,
+                nombre: "Dale Carnegie",
+                enfoque: "El arte de conectar e influir en las personas",
+                quienEs: "Escritor, conferencista y formador estadounidense, autor de 'Cómo ganar amigos e influir sobre las personas' (1936). Referente mundial en comunicación, empatía e influencia.",
+                ensenanzas: [
+                    "<strong>Interésate genuinamente:</strong> Descubre qué le importa al cliente y qué espera conseguir.",
+                    "<strong>Escucha más y habla con intención:</strong> Usa las respuestas del cliente para construir tu argumento.",
+                    "<strong>Habla desde sus intereses:</strong> Presenta el producto desde lo que él necesita resolver, no desde lo que quieres vender.",
+                    "<strong>Haz que se sienta comprendido:</strong> Reconoce sus preocupaciones sin discutir ni minimizar.",
+                    "<strong>Despierta el deseo:</strong> Ayuda al cliente a visualizar lo que gana al tomar una decisión informada."
+                ],
+                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                tablaFilas: [
+                    ["Interés genuino", "Realizar un sondeo conversacional."],
+                    ["Escucha activa", "Identificar necesidades y preocupaciones."],
+                    ["Hablar de sus intereses", "Personalizar la integración."],
+                    ["Empatía", "Aplicar el desarme mental en las objeciones."],
+                    ["Despertar deseo", "Argumentar beneficios relevantes y avanzar al cierre."]
+                ],
+                ejemploCliente: "Yo estoy bien, no necesito nada. (Tras preguntar: 'Bueno, la energía sí me gustaría mejorarla').",
+                ejemploAsesor: "¡Qué bueno que se encuentre bien! Cuénteme, ¿hay algo que le gustaría mantener o mejorar en su bienestar: energía, vitalidad o desempeño? ... Perfecto, entonces enfoquémonos en eso. Quiero conocer un poco más sobre su situación para explicarle qué alternativa podría ajustarse a lo que está buscando.",
+                reto: "Haz preguntas que despierten conversación, escucha sin interrumpir y utiliza las propias palabras del cliente al presentar la solución.",
+                frase: "“Deja de hablar de lo que quieres vender y comienza a hablar de lo que el cliente quiere conseguir.”"
+            },
+            {
+                id: 4,
+                nombre: "Zig Ziglar",
+                enfoque: "Vender es ayudar a las personas a tomar decisiones",
+                quienEs: "Uno de los formadores y autores de ventas más influyentes de Estados Unidos ('Secretos para cerrar la venta'), referente en persuasión ética y cierre.",
+                ensenanzas: [
+                    "<strong>Vende soluciones, no productos:</strong> Explica por qué tiene valor para su situación, más allá de listar características.",
+                    "<strong>Dale una razón para comprar:</strong> Conecta su necesidad con argumentos claros.",
+                    "<strong>Combina lógica y emoción:</strong> La emoción despierta interés; los datos verificables respaldan la decisión.",
+                    "<strong>Aprende a cerrar:</strong> Solicita la decisión en el momento oportuno.",
+                    "<strong>Confirma la decisión post-venta:</strong> Refuerza datos del pedido, pago y envío para dar tranquilidad."
+                ],
+                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                tablaFilas: [
+                    ["Vender soluciones", "Integrar el tratamiento con la necesidad identificada."],
+                    ["Dar razones para comprar", "Construir valor antes de presentar el precio."],
+                    ["Lógica y emoción", "Conectar con el cliente sin exagerar beneficios."],
+                    ["Dominar el cierre", "Utilizar cierres asumidos y de doble opción."],
+                    ["Reafirmar la compra", "Confirmar pago, pedido y envío."]
+                ],
+                ejemploCliente: "Lo voy a pensar.",
+                ejemploAsesor: "Claro, es importante que tome una decisión con seguridad. Pero antes de dejarlo para después, revisemos algo: usted me comentó que quería mejorar [necesidad identificada]. Ya conocemos la alternativa que puede ajustarse a lo que busca. Podemos completar el pedido hoy y dejar su envío gestionado. ¿Realizamos el pago con tarjeta o Zelle?",
+                reto: "No describas productos aislados de una necesidad, combina emoción con lógica y nunca cierres una llamada sin pedir la decisión.",
+                frase: "“No se trata de convencer a cualquiera de comprar; se trata de ayudar al cliente a reconocer el valor de una solución y facilitarle la decisión.”"
+            },
+            {
+                id: 5,
+                nombre: "Jordan Belfort",
+                enfoque: "Venta en Línea Recta y los 3 niveles de certeza",
+                quienEs: "Empresario y formador estadounidense creador del sistema 'Venta en Línea Recta', diseñado para estructurar conversaciones comerciales y llevarlas hacia el cierre.",
+                ensenanzas: [
+                    "<strong>Dirige la conversación:</strong> Mantén una ruta clara; cada pregunta y argumento tiene un propósito.",
+                    "<strong>Certeza en el producto:</strong> El cliente entiende qué ofrece, cómo funciona y por qué es adecuado para él.",
+                    "<strong>Certeza en el asesor:</strong> Percibe conocimiento, seguridad y profesionalismo en quien lo atiende.",
+                    "<strong>Certeza en la empresa:</strong> Confía en Contacto Vital, los medios de pago y el proceso de envío.",
+                    "<strong>Domina tu comunicación:</strong> Tono, ritmo y energía determinan cómo se recibe el mensaje."
+                ],
+                tablaTitulo: ["Enseñanza", "Aplicación en Contacto Vital"],
+                tablaFilas: [
+                    ["Dirigir la conversación", "Mantener el control de cada etapa de la llamada."],
+                    ["Construir certeza", "Dar valor al tratamiento con información verificable."],
+                    ["Transmitir seguridad", "Trabajar potencia, tono y convicción en la voz."],
+                    ["Identificar incertidumbre", "Descubrir qué nivel de certeza (producto, asesor o empresa) frena la compra."],
+                    ["Recuperar la conversación", "Retomar el argumento y volver a solicitar la decisión."]
+                ],
+                ejemploCliente: "No confío en comprar por teléfono.",
+                ejemploAsesor: "Lo comprendo. Es importante que tenga seguridad antes de realizar cualquier compra. Permítame explicarle cómo funciona nuestro proceso, cuáles son los medios de pago disponibles y cómo se gestiona el envío. Así tendrá claridad sobre cada paso antes de decidir.",
+                reto: "Genera una impresión fuerte desde el saludo e identifica cuál de los tres niveles de certeza necesita reforzar el cliente.",
+                frase: "“Una venta no se construye solamente con un buen producto. También necesita confianza en quien lo ofrece y en la empresa que lo respalda.”"
+            },
+            {
+                id: 6,
+                nombre: "Erica Feidner",
+                enfoque: "El arte de encontrar la solución adecuada",
+                quienEs: "Reconocida vendedora estadounidense de pianos Steinway & Sons (más de 40 millones de dólares vendidos), destacada por la revista Inc. por su enfoque consultivo.",
+                ensenanzas: [
+                    "<strong>Conoce profundamente lo que vendes:</strong> Domina diferencias entre opciones para explicar cuál responde mejor.",
+                    "<strong>Conoce al cliente antes de recomendar:</strong> Descubre expectativas, experiencia y motivaciones.",
+                    "<strong>Personaliza la experiencia:</strong> Adapta la presentación a lo que cada persona busca.",
+                    "<strong>Reputación de experta:</strong> La honestidad y dominio técnico fortalecen tu credibilidad.",
+                    "<strong>No fuerces ventas equivocadas:</strong> Relaciona cliente + producto antes de presentar."
+                ],
+                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                tablaFilas: [
+                    ["Conocimiento profundo", "Dominar la tabla de referencia y el catálogo."],
+                    ["Conocer al cliente", "Realizar un sondeo completo y conversacional."],
+                    ["Personalización", "Adaptar la integración a la necesidad identificada."],
+                    ["Autoridad comercial", "Argumentar con seguridad y claridad."],
+                    ["Recomendación adecuada", "Ofrecer alternativas pertinentes, sin prometer resultados garantizados."]
+                ],
+                ejemploCliente: "Quiero algo para mejorar mi energía, pero también me interesa mi desempeño sexual.",
+                ejemploAsesor: "Perfecto. Son dos aspectos que podemos revisar. Quiero conocer un poco más sobre lo que está buscando para identificar qué alternativa se ajusta mejor a sus necesidades y explicarle sus características.",
+                reto: "Domina las diferencias entre productos del catálogo y personaliza cada recomendación según el sondeo.",
+                frase: "“No se trata de encontrar un cliente para tu producto, sino de encontrar el producto adecuado para la necesidad del cliente.”"
+            },
+            {
+                id: 7,
+                nombre: "Tom Hopkins",
+                enfoque: "Preguntas estratégicas y dominio del cierre",
+                quienEs: "Fundador de Tom Hopkins International y autor de 'Cómo dominar el arte de vender', formador de millones de profesionales comerciales desde 1976.",
+                ensenanzas: [
+                    "<strong>Las preguntas son herramientas de venta:</strong> Cada pregunta descubre necesidades, aclara dudas o acerca al cierre.",
+                    "<strong>Vende lo que el cliente necesita:</strong> Descubre primero qué beneficios busca.",
+                    "<strong>Investiga el NO:</strong> Averigua qué hay detrás de una negativa antes de rendirte.",
+                    "<strong>El cierre se trabaja toda la llamada:</strong> No esperes al último minuto para construir valor.",
+                    "<strong>Practica tus guiones:</strong> Ensaya objeciones y cierres para no improvisar."
+                ],
+                tablaTitulo: ["Enseñanza", "Aplicación en Contacto Vital"],
+                tablaFilas: [
+                    ["Preguntar estratégicamente", "Profundizar en el sondeo."],
+                    ["Identificar beneficios", "Personalizar la integración."],
+                    ["Investigar el NO", "Aplicar desarme mental y ABC."],
+                    ["Preparar el cierre", "No esperar al final para construir valor."],
+                    ["Practicar", "Dominar el banco de objeciones y cierres."]
+                ],
+                ejemploCliente: "Está muy caro.",
+                ejemploAsesor: "Lo entiendo. Pero quiero revisar algo con usted: ¿su principal preocupación es el valor de la inversión o todavía no tiene claridad sobre los beneficios que ofrece el tratamiento?",
+                reto: "No respondas ninguna objeción sin identificar primero su origen real mediante una pregunta estratégica.",
+                frase: "“El vendedor profesional no depende de la improvisación: se prepara para cada pregunta, cada objeción y cada cierre.”"
+            },
+            {
+                id: 8,
+                nombre: "Brian Tracy",
+                enfoque: "Psicología de la venta y los 4 requisitos para cerrar",
+                quienEs: "Autor y conferencista internacional, creador de 'La psicología de las ventas' y 'El arte de cerrar la venta'.",
+                ensenanzas: [
+                    "<strong>Comprende por qué compra el cliente:</strong> Descubre sus motivaciones internas.",
+                    "<strong>Vende beneficios, no características:</strong> Conecta el efecto del producto con su necesidad.",
+                    "<strong>Identifica la resistencia:</strong> Averigua si lo frena precio, confianza, necesidad o falta de información.",
+                    "<strong>Pierde el miedo a pedir la venta:</strong> Solicita la decisión en el momento oportuno.",
+                    "<strong>4 Requisitos para cerrar:</strong> (1) Necesidad reconocida, (2) Comprensión del producto, (3) Confianza en asesor/empresa, (4) Capacidad de decisión."
+                ],
+                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                tablaFilas: [
+                    ["Comprender motivaciones", "Profundizar en el sondeo."],
+                    ["Vender beneficios", "Fortalecer la integración."],
+                    ["Identificar resistencia", "Trabajar objeciones con ABC."],
+                    ["Solicitar la venta", "No terminar sin intentar el cierre."],
+                    ["Dominar cierres", "Utilizar doble opción y cierre asumido."]
+                ],
+                ejemploCliente: "Lo voy a pensar.",
+                ejemploAsesor: "Entiendo. Antes de dejar pendiente su pedido, quiero aclarar algo: ¿lo que le genera duda es la inversión o todavía necesita conocer mejor cómo funciona el tratamiento?",
+                reto: "Verifica los 4 requisitos (Necesidad, Producto, Confianza, Decisión) antes de lanzar el cierre.",
+                frase: "“Una presentación comercial no está completa hasta que el vendedor solicita una decisión.”"
+            },
+            {
+                id: 9,
+                nombre: "Jeffrey Gitomer",
+                enfoque: "Descubre el motivo real por el que compra el cliente",
+                quienEs: "Experto en ventas y fidelización, autor de 'El pequeño libro rojo de las ventas' y 'La Biblia de las Ventas'.",
+                ensenanzas: [
+                    "<strong>Descubre por qué compra la gente:</strong> Explora Necesidad, Motivación, Expectativa, Prioridad y Decisión.",
+                    "<strong>Vende valor, no precio:</strong> Que evalúe la propuesta completa más allá de la cifra.",
+                    "<strong>Diferénciate como asesor:</strong> Tu preparación y calidad de atención marcan la diferencia.",
+                    "<strong>Construye confianza previa:</strong> Información clara, cumplimiento y coherencia.",
+                    "<strong>Anticipa las dudas:</strong> Ten listas respuestas sobre producto, pago y envío."
+                ],
+                tablaTitulo: ["Enseñanza", "Aplicación en Contacto Vital"],
+                tablaFilas: [
+                    ["Descubrir motivaciones", "Profundizar en el sondeo (Qué, Por qué, Expectativa, Prioridad)."],
+                    ["Vender valor", "Dar fuerza a la integración."],
+                    ["Diferenciarse", "Destacar la calidad de la asesoría."],
+                    ["Construir confianza", "Explicar claramente el proceso de compra."],
+                    ["Anticipar dudas", "Preparar argumentos para las objeciones frecuentes."]
+                ],
+                ejemploCliente: "Está muy caro.",
+                ejemploAsesor: "Entiendo que quiera evaluar bien su inversión. Pero quiero retomar algo que usted me comentó: lleva tiempo buscando mejorar [necesidad identificada]. Revisemos qué incluye esta alternativa, cómo funciona y qué beneficios puede ofrecerle, para que pueda valorar la propuesta completa y no solamente el precio.",
+                reto: "Descubre el motivo real detrás de cada llamada y diferencia tu asesoría frente a una venta genérica.",
+                frase: "“Deja de preguntarte cómo venderle al cliente y empieza a descubrir por qué quiere comprar.”"
+            },
+            {
+                id: 10,
+                nombre: "Grant Cardone",
+                enfoque: "Filosofía 10X, acción comercial y manejo de objeciones",
+                quienEs: "Empresario y formador comercial estadounidense, creador de la filosofía 10X y especialista en negociación y cierres de alto impacto.",
+                ensenanzas: [
+                    "<strong>Siempre intenta cerrar:</strong> Explicar no basta; hay que pedir la compra.",
+                    "<strong>Acepta antes de responder:</strong> Reconoce la postura del cliente para evitar discusiones.",
+                    "<strong>Encuentra la verdadera objeción:</strong> Detrás de una excusa suele haber otra preocupación real.",
+                    "<strong>Construye valor:</strong> Demuestra por qué la solución vale lo que cuesta.",
+                    "<strong>Haz seguimiento:</strong> Da continuidad comercial a oportunidades abiertas."
+                ],
+                tablaTitulo: ["Situación en Llamada", "Acción Comercial (Cardone)"],
+                tablaFilas: [
+                    ["El cliente objeta", "No discutir; reconocer y escuchar."],
+                    ["Da una excusa general", "Identificar qué lo detiene realmente."],
+                    ["Duda del precio", "Reforzar el valor antes de hablar de descuentos."],
+                    ["Está interesado", "Solicitar la compra directamente."],
+                    ["No decide", "Volver a presentar una alternativa de cierre."]
+                ],
+                ejemploCliente: "Lo quiero para el otro mes.",
+                ejemploAsesor: "Te entiendo, y precisamente por eso quiero revisar algo contigo: ¿lo que te hace esperar es el presupuesto o todavía no tienes claro el beneficio que puedes obtener? ... Perfecto, entonces vamos a dejar tu pedido listo hoy. ¿Realizamos el pago con tarjeta o prefieres Zelle?",
+                reto: "Identifica la objeción real detrás de cada excusa y practica dos cierres diferentes antes de abandonar una oportunidad.",
+                frase: "“Si no intentas cerrar, estás dejando que el cliente tome solo una decisión que tú nunca le pediste que tomara.”"
+            },
+            {
+                id: 11,
+                nombre: "Jürgen Klarić",
+                enfoque: "Neuroventas y técnica Laddering (escalonamiento)",
+                quienEs: "Autor y conferencista especializado en neuroventas y comportamiento del consumidor ('Véndele a la mente, no a la gente').",
+                ensenanzas: [
+                    "<strong>Vende emociones, no características:</strong> Conecta con el impacto emocional en su vida.",
+                    "<strong>Descubre motivaciones reales:</strong> Usa el Laddering (preguntas para pasar de lo superficial a lo profundo).",
+                    "<strong>Haz preguntas estratégicas:</strong> Profundiza en cómo el problema afecta su día a día.",
+                    "<strong>Habla menos y comunica mejor:</strong> Evita saturar con tecnicismos innecesarios.",
+                    "<strong>Usa historias y ejemplos:</strong> Situaciones identificables sin prometer resultados médicos."
+                ],
+                tablaTitulo: ["Enseñanza", "Acción del Asesor"],
+                tablaFilas: [
+                    ["Conectar emocionalmente", "Identificar cómo afecta el problema al cliente."],
+                    ["Descubrir motivaciones", "Profundizar con preguntas (Laddering)."],
+                    ["Personalizar", "Argumentar según lo que contó el cliente."],
+                    ["Simplificar", "Evitar explicaciones innecesarias."],
+                    ["Contar historias", "Usar ejemplos reales y verificables, sin prometer resultados."]
+                ],
+                ejemploCliente: "Quiero mejorar mi rendimiento. -> (Asesor pregunta dónde afecta más) -> En mi relación de pareja.",
+                ejemploAsesor: "¿En qué momento sientes que esta situación está afectando más tu vida? ... Entiendo. Entonces, además de mejorar tu rendimiento, buscas recuperar la tranquilidad y confianza en ese aspecto de tu vida, ¿verdad que sí?",
+                reto: "En tus próximas cinco llamadas, no te quedes con la primera respuesta: haz al menos una pregunta de profundización emocional.",
+                frase: "“No se trata de hablarle más al cliente, sino de entender mejor qué lo mueve a comprar.”"
+            },
+            {
+                id: 12,
+                nombre: "Alex Dey",
+                enfoque: "La ecuación del cierre y técnicas de precierre",
+                quienEs: "Conferencista y autor mexicano ('La Biblia del Vendedor'), referente hispano en técnicas de cierre y negociación.",
+                ensenanzas: [
+                    "<strong>El cierre empieza desde la presentación:</strong> No esperes al final para construir el sí.",
+                    "<strong>Ecuación del cierre:</strong> Prospectar/Sondear + Presentar/Integrar + Cerrar.",
+                    "<strong>Técnicas clave:</strong> Doble alternativa, Cierre por conclusión, Cierre por amarre, Benjamin Franklin y Cierre directo.",
+                    "<strong>Practica tus palabras:</strong> Domina respuestas preparadas para no improvisar.",
+                    "<strong>Pide la venta con seguridad:</strong> Conduce el diálogo hacia una decisión concreta."
+                ],
+                tablaTitulo: ["Técnica de Cierre", "Aplicación en Llamada"],
+                tablaFilas: [
+                    ["Doble alternativa", "Ofrecer dos opciones concretas para avanzar con la compra."],
+                    ["Cierre por conclusión", "Confirmar los puntos que el cliente ya aceptó."],
+                    ["Cierre por amarre", "Utilizar preguntas de confirmación durante la argumentación ('¿verdad que sí?')."],
+                    ["Cierre de Benjamin Franklin", "Ayudar al cliente indeciso a comparar ventajas frente a sus dudas."],
+                    ["Cierre directo", "Solicitar claramente la decisión de compra."]
+                ],
+                ejemploCliente: "Lo voy a pensar.",
+                ejemploAsesor: "Claro, es importante tomar una buena decisión. Ya identificamos lo que necesitas y cómo podemos ayudarte. Lo que quiero evitar es que sigas aplazando algo que ya sabes que necesitas. ¿Cómo haces tus pagos por internet: con tarjeta Visa o Mastercard?",
+                reto: "Identifica cuántas veces presentas sin hacer precierres y practica tres cierres distintos hasta que fluyan naturalmente.",
+                frase: "“No basta con presentar y convencer; hay que saber cerrar.”"
+            },
+            {
+                id: 13,
+                nombre: "Margarita Pasos",
+                enfoque: "Inteligencia emocional y vocación de servicio",
+                quienEs: "Entrenadora corporativa y mentora colombiana especializada en ventas, liderazgo e inteligencia emocional, colaboradora de Brian Tracy.",
+                ensenanzas: [
+                    "<strong>Vender es servir:</strong> Estás ayudando al cliente a resolver una necesidad real.",
+                    "<strong>Desarrolla inteligencia emocional:</strong> Regula tus emociones para no transmitir inseguridad ni frustración.",
+                    "<strong>Trabaja tus creencias:</strong> Tu mentalidad sobre el dinero y el éxito se refleja en tu gestión.",
+                    "<strong>Conecta con empatía:</strong> Escucha, comprende y construye confianza.",
+                    "<strong>Asume responsabilidad:</strong> Analiza tus llamadas, corrige y mejora cada día."
+                ],
+                tablaTitulo: ["Enseñanza", "Acción del Asesor"],
+                tablaFilas: [
+                    ["Servicio", "Entender qué necesita resolver el cliente."],
+                    ["Autocontrol", "Mantener calma y seguridad ante clientes cortantes u objeciones."],
+                    ["Empatía", "Escuchar sin interrumpir ni discutir."],
+                    ["Mentalidad", "No rendirse ante el primer rechazo."],
+                    ["Responsabilidad", "Revisar resultados y corregir hábitos."]
+                ],
+                ejemploCliente: "(Cliente responde de manera cortante o apresurada)",
+                ejemploAsesor: "Reacción inteligente: Mantener la calma, conservar un tono seguro y pausado, adaptar la comunicación sin tomarlo personal y reconducir hacia su necesidad.",
+                reto: "Evalúa en tus últimas cinco llamadas si mantuviste tu serenidad y liderazgo cuando el cliente dudó o fue cortante.",
+                frase: "“Un vendedor inteligente emocionalmente debe tener claro que lo que hace es resolver problemas a cambio de una ganancia.”"
+            },
+            {
+                id: 14,
+                nombre: "Marta Marcilla",
+                enfoque: "Entrenamiento diario y mentalidad inquebrantable",
+                quienEs: "Empresaria española, fundadora de Tsalach Real Estate y Marcilla Academy, referente en mentalidad comercial y disciplina de alto rendimiento.",
+                ensenanzas: [
+                    "<strong>La venta es una habilidad entrenable:</strong> Se aprende, se practica y se perfecciona todos los días.",
+                    "<strong>Mentalidad inquebrantable:</strong> No arrastres un rechazo de una llamada a la siguiente.",
+                    "<strong>Sal de tu zona de comodidad:</strong> Toma la iniciativa y busca oportunidades activamente.",
+                    "<strong>Seguridad comercial:</strong> Conoce lo que vendes y comunícalo con convicción.",
+                    "<strong>Exigencia personal:</strong> Fija metas altas y trabaja con disciplina."
+                ],
+                tablaTitulo: ["Enseñanza", "Acción del Asesor"],
+                tablaFilas: [
+                    ["Entrenamiento", "Practicar objeciones y cierres diariamente."],
+                    ["Mentalidad", "No trasladar un rechazo a la siguiente llamada."],
+                    ["Iniciativa", "Buscar oportunidades durante la conversación."],
+                    ["Seguridad", "Argumentar con claridad y convicción."],
+                    ["Disciplina", "Medir resultados y corregir errores."]
+                ],
+                ejemploCliente: "(Tras varias llamadas sin cierre en el turno)",
+                ejemploAsesor: "Mentalidad comercial: Revisar qué etapa falló (sondeo, valor o cierre), ajustar el argumento, recargar energía y encarar la siguiente llamada al 100%.",
+                reto: "Identifica hoy tu principal área de mejora comercial, enfócate en corregirla durante todo el turno y mide tu avance.",
+                frase: "“La venta es una habilidad que te da libertad.”"
+            }
+        ];
+
+        const M3_TECNICAS_VENTA = [
+            {
+                categoria: "Persuasión",
+                tag: "Pilar 1 • Influencia Ética",
+                titulo: "Persuasión Comercial",
+                descripcion: "Capacidad de influir positivamente en la decisión del cliente mediante argumentos claros, empatía y comprensión de sus necesidades, sin obligarlo ni hacer promesas engañosas.",
+                principios: [
+                    "<strong>Conocer antes de convencer:</strong> Identificar qué necesita, qué le preocupa y qué espera conseguir.",
+                    "<strong>Vender beneficios, no características:</strong> Explicar cómo responde a su necesidad.",
+                    "<strong>Conectar emocionalmente:</strong> Comprender el impacto del problema en su vida.",
+                    "<strong>Transmitir seguridad y confianza:</strong> Hablar con dominio y sin exageraciones.",
+                    "<strong>Conducir la decisión:</strong> Orientar siempre hacia el siguiente paso."
+                ],
+                herramientas: [
+                    ["Reciprocidad", "Aportar información útil y orientación valiosa antes de pedir la compra."],
+                    ["Prueba social", "Utilizar casos de éxito o experiencias reales para generar confianza."],
+                    ["Autoridad", "Demostrar dominio técnico del catálogo y recomendaciones de uso."],
+                    ["Contraste", "Ayudar a comparar alternativas y diferencias de valor."],
+                    ["Conexión emocional", "Relacionar la solución con una necesidad expresada por el cliente."],
+                    ["Escasez real", "Comunicar promociones o descuentos válidos en esta llamada."],
+                    ["Preguntas persuasivas", "Guiar al cliente para que reconozca su necesidad y evalúe opciones."]
+                ],
+                ejemplos: [
+                    {
+                        situacion: "El cliente minimiza su necesidad",
+                        cliente: "Eso no es tan importante, puedo seguir así.",
+                        asesor: "Te entiendo. Sin embargo, quiero que tengas presente algo: cuando una situación empieza a afectar tu bienestar y tu tranquilidad, vale la pena prestarle atención. Por eso quiero que revisemos una alternativa que responda a lo que me acabas de contar."
+                    },
+                    {
+                        situacion: "El cliente se enfoca solo en el precio",
+                        cliente: "Está muy caro.",
+                        asesor: "Comprendo que quieras cuidar tu dinero. Por eso no quiero que te fijes únicamente en el precio, sino en lo que te está costando no resolver esta situación hoy."
+                    },
+                    {
+                        situacion: "El cliente tiene dudas antes de comprar",
+                        cliente: "No estoy seguro de comprarlo.",
+                        asesor: "Es normal que quieras estar seguro. Vamos a resolver las dudas juntos y tomar la decisión correcta para ti y tu salud."
+                    }
+                ]
+            },
+            {
+                categoria: "Venta Consultiva",
+                tag: "Pilar 2 • Diagnóstico y Método SPIN",
+                titulo: "Venta Consultiva",
+                descripcion: "Enfoque en el que el asesor actúa como un orientador profesional: primero escucha e investiga la situación del cliente y luego diseña una recomendación personalizada.",
+                principios: [
+                    "<strong>Escuchar antes de ofrecer:</strong> Comprender el contexto completo antes de mencionar productos.",
+                    "<strong>Investigar necesidades:</strong> Detectar problemas, expectativas y prioridades.",
+                    "<strong>Preguntas estratégicas:</strong> Profundizar en lo que el cliente aún no ha expresado.",
+                    "<strong>Personalizar y aportar valor:</strong> Conectar cada beneficio con lo descubierto en el sondeo.",
+                    "<strong>Guiar la decisión:</strong> Acompañar desde el diagnóstico hasta el cierre."
+                ],
+                herramientas: [
+                    ["Preguntas abiertas", "Obtener información amplia sobre la situación actual del cliente."],
+                    ["Preguntas de profundización", "Descubrir causas, expectativas e impacto del problema."],
+                    ["Escucha activa", "Identificar datos clave sin interrumpir al cliente."],
+                    ["Método SPIN", "Explorar Situación, Problema, Implicaciones y Necesidad de solución."],
+                    ["Personalización", "Adaptar la argumentación exclusivamente a su caso."],
+                    ["Resumen de necesidades", "Confirmar que se comprendió correctamente lo que busca."],
+                    ["Recomendación consultiva", "Presentar una opción coherente con sus necesidades."]
+                ],
+                ejemplos: [
+                    {
+                        situacion: "Necesidad general (Indagación de frecuencia y tiempo)",
+                        cliente: "Quiero mejorar mi energía. -> (Tardes)",
+                        asesor: "Claro. Cuéntame, ¿en qué momentos del día sientes más esa falta de energía? ... Entiendo. ¿Desde hace cuánto tiempo vienes experimentando esa situación?"
+                    },
+                    {
+                        situacion: "Implicaciones del problema (SPIN)",
+                        cliente: "Últimamente no descanso bien.",
+                        asesor: "¿Y cómo está afectando eso tu rutina durante el día? ¿Sientes cansancio, falta de concentración o dificultad para realizar tus actividades?"
+                    },
+                    {
+                        situacion: "Presentación personalizada tras el sondeo",
+                        cliente: "(Tras confirmar que desea recuperar su energía diaria)",
+                        asesor: "Por lo que me has contado, entiendo que tu principal preocupación es recuperar tu energía durante el día. Voy a explicarte qué alternativas tenemos, cómo funcionan y cuál podría ajustarse mejor a tus necesidades."
+                    }
+                ]
+            },
+            {
+                categoria: "Psicología del Consumidor",
+                tag: "Pilar 3 • Comportamiento de Compra",
+                titulo: "Psicología del Consumidor",
+                descripcion: "Comprender cómo piensa, siente y decide el comprador permite anticipar miedos, reducir la incertidumbre y construir una percepción de valor superior.",
+                principios: [
+                    "<strong>Motivaciones de compra:</strong> Compran para resolver problemas, satisfacer necesidades o lograr objetivos.",
+                    "<strong>Emoción y razón:</strong> Las emociones impulsan el deseo; los argumentos lógicos justifican la compra.",
+                    "<strong>Percepción de valor:</strong> Evalúan si los beneficios superan el dinero invertido.",
+                    "<strong>Confianza y miedo a equivocarse:</strong> Experiencias previas negativas generan cautela y postergación.",
+                    "<strong>Percepción de urgencia:</strong> Las prioridades personales definen cuándo actúan."
+                ],
+                herramientas: [
+                    ["Identificación de motivaciones", "Descubrir qué resultado espera conseguir el cliente."],
+                    ["Detección de barreras", "Identificar miedos, dudas o malas experiencias previas."],
+                    ["Anclaje de valor", "Presentar primero el valor completo antes de mencionar el precio."],
+                    ["Prueba social", "Compartir experiencias positivas de otros compradores para dar seguridad."],
+                    ["Reducción de incertidumbre", "Explicar con claridad producto, proceso de compra, pago y envío."],
+                    ["Personalización emocional", "Conectar la propuesta con sus prioridades personales."],
+                    ["Contraste de alternativas", "Comparar opciones disponibles (tratamiento inicial vs. tratamiento completo)."]
+                ],
+                ejemplos: [
+                    {
+                        situacion: "Miedo a perder dinero por mala experiencia previa",
+                        cliente: "Ya compré algo parecido y no me funcionó.",
+                        asesor: "Comprendo tu desconfianza, especialmente después de esa experiencia. Antes de recomendarte una alternativa, quiero entender qué utilizaste y qué resultados esperabas obtener."
+                    },
+                    {
+                        situacion: "Postergación de la compra",
+                        cliente: "Lo quiero para el otro mes.",
+                        asesor: "Te entiendo. Quiero comprender algo: ¿qué te hace pensar que el próximo mes será un mejor momento para comenzar?"
+                    },
+                    {
+                        situacion: "Comparación enfocada solo en precio",
+                        cliente: "En otro lugar lo consigo más barato.",
+                        asesor: "Es válido comparar precios. Sin embargo, también es importante revisar qué estás adquiriendo, qué incluye la compra y que realmente empecemos a solucionar esta situación."
+                    }
+                ]
+            },
+            {
+                categoria: "Técnicas de Negociación",
+                tag: "Pilar 4 • Acuerdos y Cierre Rentable",
+                titulo: "Técnicas de Negociación",
+                descripcion: "Proceso para alcanzar un acuerdo de compra que resuelva la necesidad del cliente y respete las condiciones comerciales de Contacto Vital sin ceder margen innecesariamente.",
+                principios: [
+                    "<strong>Defender el valor antes de dar descuentos:</strong> No ceder precio antes de entender la objeción.",
+                    "<strong>Escuchar antes de negociar:</strong> Identificar la barrera real de avance.",
+                    "<strong>Centrarse en soluciones:</strong> Buscar alternativas viables manteniendo el control.",
+                    "<strong>Acuerdos claros y cierre inmediato:</strong> Confirmar producto, precio, pago y envío apenas acepte."
+                ],
+                herramientas: [
+                    ["Negociación por valor", "Defender los beneficios y alcance del tratamiento antes de discutir cifras."],
+                    ["Intercambio de condiciones", "Si se ofrece una alternativa autorizada, dejar claro qué implica."],
+                    ["Doble alternativa", "Presentar dos opciones válidas para facilitar la decisión."],
+                    ["Cierre asumido", "Una vez aceptada la propuesta, avanzar directo al registro de datos."],
+                    ["Manejo de concesiones", "Usar únicamente beneficios autorizados bajo condiciones claras."],
+                    ["Reencuadre de objeciones", "Cambiar el enfoque hacia la verdadera preocupación del cliente."],
+                    ["Acuerdo progresivo", "Confirmar puntos ya aceptados y avanzar hacia los pendientes."]
+                ],
+                ejemplos: [
+                    {
+                        situacion: "El cliente solicita descuento inmediato",
+                        cliente: "Si me baja el precio, se lo compro.",
+                        asesor: "Te entiendo, quieres aprovechar al máximo tu inversión. Antes de revisar las opciones disponibles, quiero que tengas claro qué incluye tu compra y cómo responde a lo que necesitas."
+                    },
+                    {
+                        situacion: "Negociación por disponibilidad de efectivo",
+                        cliente: "No tengo todo ese dinero.",
+                        asesor: "Comprendo. Revisemos: ¿cuánto te hace falta para llegar a los 400 USD? Podemos revisar la opción de que me pagues el 50% hoy y 50% el día que recibas el tratamiento."
+                    },
+                    {
+                        situacion: "Cliente interesado que duda en dar el sí final",
+                        cliente: "Bueno, déjeme pensarlo.",
+                        asesor: "Claro. Ya revisamos lo que necesitas y la alternativa que te propuse. Podemos completar el pedido ahora y dejar de aplazar una situación que con el tiempo se puede ir agravando. ¿Realizamos el pago con tarjeta o Zelle?"
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
            UTILIDADES GENERALES (NORMALIZACIÓN Y COPIADO AL PORTAPAPELES)
            ===================================================================== */
         function normalize(value) {
@@ -2657,10 +3664,15 @@
                 } else if (event.altKey && event.key === '2') {
                     event.preventDefault();
                     switchModule('module-2');
+                } else if (event.altKey && event.key === '3') {
+                    event.preventDefault();
+                    switchModule('module-3');
                 } else if ((event.ctrlKey || event.metaKey) && (event.key.toLowerCase() === 'b' || event.key.toLowerCase() === 'f')) {
                     event.preventDefault();
-                    const isMod1 = document.getElementById('module-1').classList.contains('active');
-                    const activeSearch = document.getElementById(isMod1 ? 'product-search' : 'objection-search');
+                    let activeSearchId = 'product-search';
+                    if (document.getElementById('module-2').classList.contains('active')) activeSearchId = 'objection-search';
+                    if (document.getElementById('module-3').classList.contains('active')) activeSearchId = 'm3-search';
+                    const activeSearch = document.getElementById(activeSearchId);
                     if (activeSearch) {
                         activeSearch.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         activeSearch.focus();
@@ -2792,8 +3804,8 @@
             const objectionsListEl = document.getElementById('objections-list');
             const objectionDetailEl = document.getElementById('objection-detail');
             const closingsGridEl = document.getElementById('closings-grid');
-            const subnavPills = Array.from(document.querySelectorAll('.subnav-pill'));
-            const subpanels = Array.from(document.querySelectorAll('.subpanel-view'));
+            const subnavPills = Array.from(document.querySelectorAll('#module-2 .subnav-pill'));
+            const subpanels = Array.from(document.querySelectorAll('#module-2 .subpanel-view'));
             const closingFilterBtns = Array.from(document.querySelectorAll('#closing-type-filters .filter-chip'));
 
             let selectedObjectionId = 1;
@@ -2991,6 +4003,346 @@
             });
 
             updateModule2Counter();
+        });
+
+        /* =====================================================================
+           MÓDULO 3: LÓGICA DE APRENDE A VENDER
+           ===================================================================== */
+        document.addEventListener('DOMContentLoaded', function () {
+            const m3SearchInput = document.getElementById('m3-search');
+            const clearM3SearchBtn = document.getElementById('clear-m3-search-btn');
+            const m3CountBadge = document.getElementById('m3-search-count');
+            const m3CategoryTabs = Array.from(document.querySelectorAll('#m3-category-tabs .subnav-pill'));
+            const m3Subpanels = Array.from(document.querySelectorAll('#module-3 .subpanel-view'));
+
+            const mentalidadGrid = document.getElementById('m3-mentalidad-grid');
+            const mentorsListEl = document.getElementById('mentors-list');
+            const mentorDetailEl = document.getElementById('mentor-detail');
+            const tecnicasContainer = document.getElementById('m3-tecnicas-container');
+            const techFilterBtns = Array.from(document.querySelectorAll('#m3-tech-filters .filter-chip'));
+
+            let selectedMentorId = 1;
+            let activeTechCat = 'todos';
+
+            // Cambio entre subcategorías del Módulo 3
+            m3CategoryTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    const target = tab.getAttribute('data-m3panel');
+                    m3CategoryTabs.forEach(t => t.classList.toggle('active', t === tab));
+                    m3Subpanels.forEach(p => p.classList.toggle('active', p.id === target));
+                    updateModule3();
+                });
+            });
+
+            // 1. Renderizar Mentalidad Comercial
+            function renderMentalidad(query) {
+                const q = normalize(query);
+                const tokens = q ? q.split(' ') : [];
+
+                const filtered = M3_MENTALIDAD_BLOQUES.filter(function (b) {
+                    if (tokens.length === 0) return true;
+                    const text = normalize(`${b.tag} ${b.titulo} ${b.subtitulo} ${b.items.join(' ')} ${b.frase || ''} ${b.alerta || ''}`);
+                    return tokens.every(t => text.includes(t));
+                });
+
+                mentalidadGrid.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    mentalidadGrid.innerHTML = `<div class="empty-catalog-state visible" style="grid-column: 1 / -1;"><h3>Sin coincidencias en Mentalidad Comercial</h3><p>Prueba con otro término como "voz", "control", "insistencia" o "precio".</p></div>`;
+                    return 0;
+                }
+
+                filtered.forEach(function (b) {
+                    const card = document.createElement('article');
+                    card.className = 'm3-card';
+                    card.innerHTML = `
+                        <span class="m3-card-tag">${b.tag}</span>
+                        <h3 class="m3-card-title">${b.titulo}</h3>
+                        <p class="m3-card-subtitle">${b.subtitulo}</p>
+                        <ul class="m3-bullet-list">
+                            ${b.items.map(li => `<li>${li}</li>`).join('')}
+                        </ul>
+                        ${b.alerta ? `<div class="m3-warning-callout">${b.alerta}</div>` : ''}
+                        ${b.frase ? `<div class="m3-quote-callout">${b.frase}</div>` : ''}
+                    `;
+                    mentalidadGrid.appendChild(card);
+                });
+
+                return filtered.length;
+            }
+
+            // Checklist interactivo de potencia comercial
+            const powerChecks = Array.from(document.querySelectorAll('.m3-power-check'));
+            const scoreLabel = document.getElementById('m3-score-label');
+            const scoreFeedback = document.getElementById('m3-score-feedback');
+            const resetChecklistBtn = document.getElementById('m3-reset-checklist');
+
+            function updateChecklistScore() {
+                let checkedCount = 0;
+                powerChecks.forEach(cb => {
+                    const parent = cb.closest('.m3-check-item');
+                    if (cb.checked) {
+                        checkedCount++;
+                        parent.classList.add('checked');
+                    } else {
+                        parent.classList.remove('checked');
+                    }
+                });
+                scoreLabel.textContent = `Puntaje de gestión: ${checkedCount} / 6 criterios cumplidos`;
+                if (checkedCount === 0) {
+                    scoreFeedback.textContent = "Marca cada punto para autoevaluar tu llamada.";
+                } else if (checkedCount <= 3) {
+                    scoreFeedback.textContent = "⚠️ Refuerza el sondeo, la construcción de valor y el cierre en tu próxima llamada.";
+                } else if (checkedCount <= 5) {
+                    scoreFeedback.textContent = "👍 ¡Buena gestión! Ajusta el punto pendiente para alcanzar el 100%.";
+                } else {
+                    scoreFeedback.textContent = "🏆 ¡Llamada de Alto Rendimiento! Condujiste con seguridad y enfoque de cierre.";
+                }
+            }
+
+            powerChecks.forEach(cb => cb.addEventListener('change', updateChecklistScore));
+            resetChecklistBtn.addEventListener('click', function () {
+                powerChecks.forEach(cb => { cb.checked = false; });
+                updateChecklistScore();
+            });
+
+            // 2. Renderizar Grandes Vendedores (14 Referentes)
+            function renderMentorDetail(mentor) {
+                if (!mentor) {
+                    mentorDetailEl.innerHTML = `<p style="color:var(--text-muted); margin:0;">Selecciona un referente comercial de la lista para estudiar sus principios y aplicación en Contacto Vital.</p>`;
+                    return;
+                }
+
+                mentorDetailEl.innerHTML = `
+                    <div class="obj-detail-header">
+                        <div>
+                            <span class="obj-detail-tag">Referente #${mentor.id} • ${mentor.enfoque}</span>
+                            <h2 class="obj-detail-title">${mentor.nombre}</h2>
+                        </div>
+                        <div class="copy-actions-row">
+                            <button type="button" class="copy-btn" id="btn-copy-mentor-script">📋 Copiar ejemplo de respuesta</button>
+                        </div>
+                    </div>
+
+                    <div class="arg-step">
+                        <span class="arg-step-title">👤 ¿Quién es y cuál es su filosofía?</span>
+                        <p class="arg-step-text">${mentor.quienEs}</p>
+                    </div>
+
+                    <div class="argumento-container">
+                        <div class="argumento-header-label">
+                            <span>📌 Sus 5 Grandes Enseñanzas</span>
+                        </div>
+                        <ul class="m3-bullet-list">
+                            ${mentor.ensenanzas.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div>
+                        <span class="arg-step-title" style="margin-bottom:8px;">🔄 Adaptación Práctica a Contacto Vital</span>
+                        <div class="m3-table-wrapper">
+                            <table class="m3-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>${mentor.tablaTitulo[0]}</th>
+                                        <th>${mentor.tablaTitulo[1]}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${mentor.tablaFilas.map(row => `<tr><td><strong>${row[0]}</strong></td><td>${row[1]}</td></tr>`).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="m3-dialogue-box">
+                        <span class="arg-step-title">💬 Ejemplo Práctico en Llamada</span>
+                        <p class="m3-dialogue-line"><span class="m3-role-client">Cliente:</span> "${mentor.ejemploCliente}"</p>
+                        <p class="m3-dialogue-line"><span class="m3-role-advisor">Asesor:</span> "${mentor.ejemploAsesor}"</p>
+                    </div>
+
+                    <div class="m3-warning-callout">
+                        <strong>🎯 Reto Comercial:</strong> ${mentor.reto}
+                    </div>
+
+                    <div class="cierre-container">
+                        <div class="cierre-header-label"><span>💡 Frase para Recordar</span></div>
+                        <p class="cierre-script-text">${mentor.frase}</p>
+                    </div>
+                `;
+
+                document.getElementById('btn-copy-mentor-script').addEventListener('click', function () {
+                    copyTextWithFeedback(mentor.ejemploAsesor, this);
+                });
+            }
+
+            function renderMentorsList(query) {
+                const q = normalize(query);
+                const tokens = q ? q.split(' ') : [];
+
+                const filtered = M3_GRANDES_VENDEDORES.filter(function (m) {
+                    if (tokens.length === 0) return true;
+                    const text = normalize(`${m.nombre} ${m.enfoque} ${m.quienEs} ${m.ensenanzas.join(' ')} ${m.tablaFilas.flat().join(' ')} ${m.ejemploCliente} ${m.ejemploAsesor}`);
+                    return tokens.every(t => text.includes(t));
+                });
+
+                mentorsListEl.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    mentorsListEl.innerHTML = `<p style="padding:12px; color:var(--text-muted); font-size:0.9rem; margin:0;">No encontramos referentes con "${query}".</p>`;
+                    renderMentorDetail(null);
+                    return 0;
+                }
+
+                if (!filtered.some(m => m.id === selectedMentorId)) {
+                    selectedMentorId = filtered[0].id;
+                }
+
+                filtered.forEach(function (m) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'objection-item-btn' + (m.id === selectedMentorId ? ' active' : '');
+                    btn.innerHTML = `
+                        <span class="obj-left-label">
+                            <span class="obj-num-badge">${m.id}</span>
+                            <span>
+                                <strong>${m.nombre}</strong>
+                                <span class="mentor-focus-pill">${m.enfoque}</span>
+                            </span>
+                        </span>
+                    `;
+                    btn.addEventListener('click', function () {
+                        selectedMentorId = m.id;
+                        renderMentorsList(m3SearchInput.value);
+                    });
+                    mentorsListEl.appendChild(btn);
+                });
+
+                const currentMentor = filtered.find(m => m.id === selectedMentorId) || filtered[0];
+                renderMentorDetail(currentMentor);
+                return filtered.length;
+            }
+
+            // 3. Renderizar Técnicas de Venta
+            function renderTecnicas(query) {
+                const q = normalize(query);
+                const tokens = q ? q.split(' ') : [];
+
+                const filtered = M3_TECNICAS_VENTA.filter(function (t) {
+                    const matchesCat = activeTechCat === 'todos' || t.categoria === activeTechCat;
+                    if (!matchesCat) return false;
+                    if (tokens.length === 0) return true;
+                    const text = normalize(`${t.categoria} ${t.titulo} ${t.descripcion} ${t.principios.join(' ')} ${t.herramientas.flat().join(' ')} ${t.ejemplos.map(e => e.situacion + ' ' + e.cliente + ' ' + e.asesor).join(' ')}`);
+                    return tokens.every(tok => text.includes(tok));
+                });
+
+                tecnicasContainer.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    tecnicasContainer.innerHTML = `<div class="empty-catalog-state visible"><h3>Sin técnicas que coincidan con la búsqueda</h3><p>Prueba otra palabra clave o selecciona "Todos los pilares".</p></div>`;
+                    return 0;
+                }
+
+                filtered.forEach(function (t) {
+                    const sectionCard = document.createElement('article');
+                    sectionCard.className = 'm3-card';
+                    sectionCard.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+                            <div>
+                                <span class="m3-card-tag">${t.tag}</span>
+                                <h3 class="m3-card-title" style="font-size:1.3rem; margin-top:6px;">${t.titulo}</h3>
+                            </div>
+                        </div>
+                        <p class="m3-card-subtitle">${t.descripcion}</p>
+
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:18px;">
+                            <div>
+                                <span class="arg-step-title" style="margin-bottom:8px;">📌 Principios Fundamentales</span>
+                                <ul class="m3-bullet-list">
+                                    ${t.principios.map(p => `<li>${p}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div>
+                                <span class="arg-step-title" style="margin-bottom:8px;">🛠️ Técnicas y Herramientas Aplicables</span>
+                                <div class="m3-table-wrapper">
+                                    <table class="m3-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Técnica</th>
+                                                <th>¿Cómo funciona / Aplicación?</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${t.herramientas.map(h => `<tr><td><strong>${h[0]}</strong></td><td>${h[1]}</td></tr>`).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="arg-step-title" style="margin-bottom:10px;">📞 Ejemplos de Aplicación en Llamadas</span>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap:14px;">
+                                ${t.ejemplos.map((ej, idx) => `
+                                    <div class="m3-dialogue-box" style="justify-content:space-between;">
+                                        <div>
+                                            <span class="uso-badge uso-inmediato" style="margin-bottom:8px;">${ej.situacion}</span>
+                                            <p class="m3-dialogue-line" style="margin-bottom:6px;"><span class="m3-role-client">Cliente:</span> "${ej.cliente}"</p>
+                                            <p class="m3-dialogue-line"><span class="m3-role-advisor">Asesor:</span> "${ej.asesor}"</p>
+                                        </div>
+                                        <button type="button" class="copy-btn m3-copy-ex-btn" data-script="${ej.asesor.replace(/"/g, '"')}" style="align-self:flex-end; margin-top:6px;">📋 Copiar respuesta</button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+
+                    sectionCard.querySelectorAll('.m3-copy-ex-btn').forEach(btn => {
+                        btn.addEventListener('click', function () {
+                            copyTextWithFeedback(this.getAttribute('data-script'), this);
+                        });
+                    });
+
+                    tecnicasContainer.appendChild(sectionCard);
+                });
+
+                return filtered.length;
+            }
+
+            function updateModule3() {
+                const rawQuery = m3SearchInput.value;
+                clearM3SearchBtn.classList.toggle('visible', rawQuery.length > 0);
+
+                const countMent = renderMentalidad(rawQuery);
+                const countMentors = renderMentorsList(rawQuery);
+                const countTech = renderTecnicas(rawQuery);
+
+                if (document.getElementById('m3-mentalidad').classList.contains('active')) {
+                    m3CountBadge.textContent = `${countMent} bloque${countMent === 1 ? '' : 's'}`;
+                } else if (document.getElementById('m3-referentes').classList.contains('active')) {
+                    m3CountBadge.textContent = `${countMentors} referente${countMentors === 1 ? '' : 's'}`;
+                } else {
+                    m3CountBadge.textContent = `${countTech} pilar${countTech === 1 ? '' : 'es'}`;
+                }
+            }
+
+            m3SearchInput.addEventListener('input', updateModule3);
+            clearM3SearchBtn.addEventListener('click', function () {
+                m3SearchInput.value = '';
+                updateModule3();
+                m3SearchInput.focus();
+            });
+
+            techFilterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    activeTechCat = btn.getAttribute('data-tech-cat');
+                    techFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+                    updateModule3();
+                });
+            });
+
+            updateModule3();
         });
     </script>
 
