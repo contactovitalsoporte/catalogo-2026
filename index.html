@@ -1133,7 +1133,7 @@
         }
 
         /* ==========================================
-           MÓDULO 3: APRENDE A VENDER
+           MÓDULO 3: APRENDE A VENDER Y FOTOS DE AUTORES
            ========================================== */
         .m3-hero-banner {
             background: linear-gradient(135deg, #10233f 0%, #1d78f2 100%);
@@ -1303,6 +1303,115 @@
             line-height: 1.48;
         }
 
+        /* Estilos del espacio fotográfico de los 14 autores */
+        .mentor-bio-top {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .mentor-photo-slot {
+            width: 115px;
+            height: 135px;
+            border-radius: 12px;
+            border: 2px dashed rgba(29, 120, 242, 0.35);
+            background: linear-gradient(145deg, #e8f1ff, #f8fbff);
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mentor-photo-slot.has-photo {
+            border: 2px solid var(--border-color);
+            background: #ffffff;
+        }
+
+        .mentor-photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mentor-photo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+            color: var(--primary-soft);
+            gap: 4px;
+        }
+
+        .mentor-initials {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mentor-photo-hint {
+            font-size: 0.64rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        .mentor-list-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(29, 120, 242, 0.25);
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .mentor-list-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .objection-item-btn.active .mentor-list-avatar {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .mentor-extra-block {
+            background: #f0f7ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
         /* Checklist interactivo post-llamada */
         .m3-checklist-grid {
             display: grid;
@@ -1444,6 +1553,7 @@
             .smart-search-input { padding-right: 40px; }
             .clear-search-btn { right: 12px; }
             .capacitacion-slider { aspect-ratio: 4 / 3; }
+            .mentor-bio-top { flex-direction: column; align-items: center; text-align: center; }
         }
     </style>
 </head>
@@ -1593,7 +1703,7 @@
                             <h3 class="producto-titulo">POTENZIA HONEY</h3>
                             <div class="wiki-specs">
                                 <div class="spec-row"><span class="spec-label">¿Cuáles son los beneficios?</span><span class="spec-value">Mejora del rendimiento sexual y la erección, aumento de libido, apoyo hormonal, energía, rendimiento y “pump” físico.</span></div>
-                                <div class="spec-row"><span class="spec-label">Modo de consumo</span><span class="spec-value">Toma directa: Abrir el sachet o sobre por la parte superior e ingerir el contenido directamente poco a poco.<br>Disuelto en bebidas: Diluir en un vaso de agua tibia o mezclar con infusión o té.</span></div>
+                                <div class="spec-row"><span class="spec-label">Modo de consumo</span><span class="spec-value">Toma directa: Abrir el sachet o sobre por la parte superior e ingerir el contenido directamente poco a poco.<br>Disuelto en bebidas: Diluir en un vaso de agua tibia o mezclarlo con alguna infusión o té.</span></div>
                                 <div class="spec-row"><span class="spec-label">Sugerencia</span><span class="spec-value">Sugerir consumirlo por la mañana o entre 30 y 60 minutos antes de realizar la actividad física o íntima.</span></div>
                                 <div class="spec-row precaucion-box"><span class="spec-label">⚠️ Precaución</span><span class="spec-value">Consultar antecedentes de hipertensión o cardiopatías. No exceder 1 sobre cada 48 horas.</span></div>
                             </div>
@@ -2720,14 +2830,14 @@
             <section class="m3-hero-banner" aria-label="Introducción al Módulo 3">
                 <div class="m3-hero-content">
                     <span class="m3-hero-badge">🎓 Escuela Comercial Contacto Vital</span>
-                    <h2 class="m3-hero-title">Módulo 3: Aprende a Vender</h2>
+                    <h2 class="m3-hero-title">Módulo 3 - APRENDE A VENDER</h2>
                     <p class="m3-hero-desc">
-                        Desarrolla y fortalece tus competencias comerciales para conectar con el cliente, identificar oportunidades reales, comunicar valor antes de hablar de precio y concretar cierres efectivos en cada llamada.
+                        Espacio de aprendizaje comercial diseñado para fortalecer las habilidades de venta de los asesores de Contacto Vital mediante consejos prácticos, técnicas de persuasión, estrategias de comunicación y herramientas que les permitan mejorar su desempeño durante las llamadas.
                     </p>
                 </div>
                 <div class="m3-hero-quote">
-                    <strong>💡 Frase Clave del Módulo</strong>
-                    “Un vendedor promedio espera que le compren. Un vendedor de alto rendimiento sabe construir el camino para que el cliente tome una decisión.”
+                    <strong>🎯 Objetivo general</strong>
+                    Desarrollar y fortalecer las competencias comerciales de los asesores, brindándoles conocimientos y herramientas prácticas para conectar con los clientes, identificar oportunidades de venta, comunicar valor, manejar objeciones y concretar cierres efectivos.
                 </div>
             </section>
 
@@ -2754,7 +2864,7 @@
                             🚀 1. Mentalidad Comercial
                         </button>
                         <button type="button" class="subnav-pill" data-m3panel="m3-referentes">
-                            🏆 2. Grandes Vendedores (14)
+                            🏆 2. Aprende de los Grandes Vendedores (14)
                         </button>
                         <button type="button" class="subnav-pill" data-m3panel="m3-tecnicas">
                             🎯 3. Técnicas de Venta
@@ -2771,12 +2881,12 @@
                 <article class="m3-card" style="margin-top: 22px; border-top-color: #059669;" id="m3-checklist-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                         <div>
-                            <span class="m3-card-tag" style="background:#ecfdf5; color:#047857;">✅ Ejercicio Práctico Post-Llamada</span>
-                            <h3 class="m3-card-title" style="margin-top:6px;">Evalúa tu Potencia Comercial</h3>
+                            <span class="m3-card-tag" style="background:#ecfdf5; color:#047857;">✅ Ejercicio Práctico</span>
+                            <h3 class="m3-card-title" style="margin-top:6px;">Evalúa tu potencia comercial</h3>
                         </div>
                         <button type="button" class="copy-btn" id="m3-reset-checklist">↺ Reiniciar evaluación</button>
                     </div>
-                    <p class="m3-card-subtitle">Antes de finalizar o pasar a la siguiente llamada, marca los 6 estándares clave de tu gestión:</p>
+                    <p class="m3-card-subtitle">Antes de finalizar una llamada, pregúntate:</p>
 
                     <div class="m3-checklist-grid" id="m3-checklist-items">
                         <label class="m3-check-item"><input type="checkbox" class="m3-power-check"> <span>1. ¿Mi voz transmitió energía y seguridad?</span></label>
@@ -2793,7 +2903,7 @@
                     </div>
 
                     <div class="m3-quote-callout">
-                        “No basta con atender bien una llamada. Hay que saber conducirla, despertar interés, defender el valor de la propuesta y buscar el cierre.”
+                        Frase para recordar: No basta con atender bien una llamada. Hay que saber conducirla, despertar interés, defender el valor de la propuesta y buscar el cierre.
                     </div>
                 </article>
             </div>
@@ -2951,151 +3061,180 @@
         ];
 
         /* =====================================================================
-           MÓDULO 3: DATOS ESTRUCTURADOS DE FORMACIÓN COMERCIAL
-           (Fácil de ampliar o editar sin tocar el diseño general)
+           MÓDULO 3: DATOS ESTRUCTURADOS DE FORMACIÓN COMERCIAL (TEXTO ÍNTEGRO DEL PDF)
            ===================================================================== */
         const M3_MENTALIDAD_BLOQUES = [
             {
-                tag: "Fundamentos de Alto Rendimiento",
-                titulo: "Los 5 Principios del Vendedor de Alto Rendimiento",
-                subtitulo: "Vender no es solo ofrecer un producto: es identificar oportunidades, transmitir confianza y guiar hacia una decisión.",
+                tag: "1. La Mentalidad de un Vendedor de Alto Rendimiento",
+                titulo: "5 principios del vendedor de alto rendimiento",
+                subtitulo: "Objetivo: Comprender que vender no consiste únicamente en ofrecer un producto, sino en desarrollar la capacidad de identificar oportunidades, transmitir confianza y orientar al cliente hacia una decisión de compra.",
                 items: [
-                    "<strong>1. No espera oportunidades, las identifica:</strong> Cada llamada es una oportunidad para conocer una necesidad y encontrar una solución adecuada.",
-                    "<strong>2. No vende productos, comunica valor:</strong> No se limita a describir lo que ofrece; explica por qué es relevante para la necesidad del cliente.",
-                    "<strong>3. No teme al rechazo:</strong> Entiende que un «no» es parte del proceso comercial y no lo toma como algo personal.",
-                    "<strong>4. No improvisa, se prepara:</strong> Conoce sus productos, domina el proceso de venta y sabe responder ante diferentes situaciones.",
-                    "<strong>5. No se conforma con atender, busca resultados:</strong> Cada llamada debe tener una intención comercial clara: avanzar y concretar la venta cuando existe oportunidad real."
+                    "<strong>1. No espera oportunidades, las identifica.</strong> Cada llamada es una oportunidad para conocer una necesidad y encontrar una solución adecuada.",
+                    "<strong>2. No vende productos, comunica valor.</strong> No se limita a describir lo que ofrece. Explica por qué puede ser relevante para la necesidad del cliente.",
+                    "<strong>3. No teme al rechazo.</strong> Entiende que un «no» es parte del proceso comercial y no lo toma como algo personal.",
+                    "<strong>4. No improvisa, se prepara.</strong> Conoce sus productos, domina el proceso de venta y sabe cómo responder ante diferentes situaciones.",
+                    "<strong>5. No se conforma con atender, busca resultados.</strong> Cada llamada debe tener una intención comercial: avanzar en el proceso y concretar la venta cuando existe una oportunidad real."
                 ],
-                frase: "“Un vendedor promedio espera que le compren. Un vendedor de alto rendimiento sabe construir el camino para que el cliente tome una decisión.”"
+                frase: "Frase para recordar: Un vendedor promedio espera que le compren. Un vendedor de alto rendimiento sabe construir el camino para que el cliente tome una decisión."
             },
             {
-                tag: "Actitud Diaria",
-                titulo: "Reto Comercial Antes de Iniciar tu Jornada",
-                subtitulo: "Alinea tu enfoque mental antes de tomar la primera llamada del día:",
+                tag: "Actitud y Enfoque Diario",
+                titulo: "Reto comercial",
+                subtitulo: "Antes de iniciar tu jornada, recuerda:",
                 items: [
-                    "<strong>Mentalidad de cierre:</strong> Mi objetivo no es solamente contestar llamadas, es generar ventas.",
-                    "<strong>Detección activa:</strong> Cada cliente representa una oportunidad que debo saber identificar.",
-                    "<strong>Proyección de seguridad:</strong> Mi seguridad influye directamente en la confianza que transmito.",
-                    "<strong>Enfoque en lo controlable:</strong> No controlo la decisión del cliente, pero sí la calidad de mi gestión."
+                    "Mi objetivo no es solamente contestar llamadas, es generar ventas.",
+                    "Cada cliente representa una oportunidad que debo saber identificar.",
+                    "Mi seguridad influye en la confianza que transmito.",
+                    "No controlo la decisión del cliente, pero sí la calidad de mi gestión."
                 ],
-                frase: "“Tu seguridad al hablar es el primer argumento de compra que escucha el cliente.”"
+                frase: "Frase para recordar: Un vendedor promedio espera que le compren. Un vendedor de alto rendimiento sabe construir el camino para que el cliente tome una decisión."
             },
             {
-                tag: "Herramienta Comercial",
-                titulo: "Una Voz que Venda",
-                subtitulo: "No basta con un buen saludo: hay que proyectar energía y convicción durante toda la llamada.",
+                tag: "Seguridad y Confianza al Vender",
+                titulo: "Una voz que venda",
+                subtitulo: "La voz es una herramienta comercial. No basta con tener un buen saludo: hay que transmitir energía durante toda la llamada.",
                 items: [
-                    "<strong>Volumen:</strong> Proyectar la voz con fuerza y claridad.",
-                    "<strong>Potencia:</strong> Hablar con intención, energía y determinación.",
-                    "<strong>Tono:</strong> Transmitir entusiasmo y seguridad genuina.",
-                    "<strong>Velocidad:</strong> Mantener un ritmo ágil, sin atropellar las palabras.",
-                    "<strong>Vocalización:</strong> Pronunciar claramente para que el cliente comprenda cada argumento."
+                    "<strong>Volumen:</strong> proyectar la voz con fuerza y claridad.",
+                    "<strong>Potencia:</strong> hablar con intención, energía y determinación.",
+                    "<strong>Tono:</strong> transmitir entusiasmo y seguridad.",
+                    "<strong>Velocidad:</strong> mantener un ritmo ágil, sin atropellar las palabras.",
+                    "<strong>Vocalización:</strong> pronunciar claramente para que el cliente comprenda cada argumento."
                 ],
-                frase: "“La falta de convicción se nota primero en el tono de voz que en las palabras.”"
+                frase: "No basta con atender bien una llamada. Hay que saber conducirla, despertar interés, defender el valor de la propuesta y buscar el cierre."
             },
             {
-                tag: "Liderazgo en Llamada",
-                titulo: "Toma el Control de la Llamada",
-                subtitulo: "Tú tienes el conocimiento, la solución, el producto y los descuentos. Dirige la conversación con seguridad:",
+                tag: "Seguridad y Confianza al Vender",
+                titulo: "Toma el control de la llamada",
+                subtitulo: "Tú debes dirigir la conversación, no esperar a que el cliente te dé permiso, ni dejar que el cliente lidere la llamada; recuerda que tú tienes el conocimiento, tú tienes la solución, el producto y los descuentos.",
                 items: [
-                    "<strong>Inicia el sondeo sin pedir permiso:</strong> No esperes autorización para comenzar el perfilamiento después del saludo.",
-                    "<strong>Evita preguntas de salida fácil:</strong> No hagas preguntas cerradas que permitan cortar la conversación.",
-                    "<strong>Usa preguntas estratégicas:</strong> Ofrece alternativas de respuesta sin convertir el sondeo en un interrogatorio.",
-                    "<strong>Objetivo por etapa:</strong> Mantén siempre una intención comercial clara en saludo, sondeo, integración y cierre."
+                    "No esperes autorización para comenzar el perfilamiento después del saludo.",
+                    "Evita preguntas que permitan cortar fácilmente la conversación.",
+                    "Utiliza preguntas estratégicas y ofrece alternativas de respuesta.",
+                    "No conviertas el sondeo en un interrogatorio.",
+                    "Mantén siempre un objetivo comercial en cada etapa de la llamada."
                 ],
-                frase: "“Quien hace las preguntas controla el rumbo de la conversación.”"
+                frase: "No basta con atender bien una llamada. Hay que saber conducirla, despertar interés, defender el valor de la propuesta y buscar el cierre."
             },
             {
-                tag: "Persistencia Estratégica",
-                titulo: "Insistencia Comercial Inteligente",
-                subtitulo: "Un cliente con resistencia no siempre perdió el interés; muchas veces necesita comprender mejor el valor.",
+                tag: "Seguridad y Confianza al Vender",
+                titulo: "Insistencia comercial inteligente",
+                subtitulo: "Un cliente que presenta resistencia no necesariamente ha perdido el interés. Muchas veces necesita comprender mejor el valor de lo que se le ofrece.",
                 items: [
-                    "<strong>No aceptes la primera negativa:</strong> Profundiza en la objeción mediante preguntas estratégicas.",
-                    "<strong>Argumenta desde distintos ángulos:</strong> Recupera la necesidad identificada durante el sondeo recordando su dolor.",
-                    "<strong>Retoma el control:</strong> Busca siempre dar el siguiente paso hacia el cierre.",
-                    "<strong>Insistir, insistir y nunca desistir:</strong> Sin abandonar una oportunidad legítima antes de resolver sus dudas."
+                    "No aceptes la primera negativa como respuesta definitiva.",
+                    "Profundiza en la objeción a través de preguntas.",
+                    "Argumenta desde diferentes ángulos.",
+                    "Recupera la necesidad identificada durante el sondeo, recordando su dolor.",
+                    "Retoma el control y busca avanzar en la conversación.",
+                    "Insistir, insistir y nunca desistir."
                 ],
-                alerta: "⚠️ <strong>Importante:</strong> Insistir no significa discutir, presionar ni ignorar una negativa definitiva. Significa no abandonar una oportunidad legítima sin haber trabajado adecuadamente las dudas del cliente."
+                alerta: "<strong>Importante:</strong> insistir no significa discutir, presionar ni ignorar una negativa definitiva. Significa no abandonar una oportunidad legítima sin haber trabajado adecuadamente las dudas del cliente."
             },
             {
                 tag: "Construcción de Valor y Cierre",
-                titulo: "Enamora al Cliente Antes de Negociar + Mentalidad de Cierre",
-                subtitulo: "Nunca hables de precios antes de construir suficiente valor en la mente del cliente:",
+                titulo: "Enamora al cliente antes de negociar + Mentalidad de cierre",
+                subtitulo: "Uno de los errores comerciales más frecuentes es hablar de precios antes de haber construido suficiente valor. Debes lograr que el cliente comprenda:",
                 items: [
-                    "<strong>1. Qué necesidad atiende:</strong> Conecta con el problema real que expresó en el sondeo.",
-                    "<strong>2. Por qué es relevante:</strong> Explica por qué esta propuesta se ajusta a su caso.",
-                    "<strong>3. Beneficios y modo de uso:</strong> Detalla qué resultados puede esperar y cómo utilizar el tratamiento.",
-                    "<strong>4. Prioridad al cierre hoy:</strong> Identifica señales de compra, presenta opciones de pago concretas y prioriza el cierre en línea hoy para no perder el descuento."
+                    "<strong>Enamora antes de negociar:</strong> Qué necesidad busca atender. / Por qué la solución presentada es relevante. / Qué beneficios y resultados puede esperar. / Cómo utilizar el tratamiento y qué recomendaciones debe considerar. La integración debe despertar interés y justificar el valor de la propuesta antes de pasar a la negociación.",
+                    "<strong>Mentalidad de cierre:</strong> Mantén el enfoque comercial durante toda la llamada.",
+                    "No te conformes con manejar una objeción: busca avanzar.",
+                    "No dejes que el cliente dirija toda la negociación.",
+                    "Identifica señales de compra.",
+                    "Presenta opciones concretas de pago disponibles y dale prioridad al en línea hoy, en esta llamada porque puede perder el descuento si lo deja para después."
                 ],
-                frase: "“Si hablas de precio antes de construir valor, cualquier cifra parecerá alta.”"
+                frase: "Frase para recordar: No basta con atender bien una llamada. Hay que saber conducirla, despertar interés, defender el valor de la propuesta y buscar el cierre."
             }
         ];
 
         const M3_GRANDES_VENDEDORES = [
             {
                 id: 1,
-                nombre: "Joe Girard",
+                nombre: "JOE GIRARD",
+                initials: "JG",
+                foto: "img/autor-joe-girard.jpg",
                 enfoque: "La venta se gana construyendo confianza",
+                quienPregunta: "¿Quién fue?",
                 quienEs: "Vendedor estadounidense reconocido por Guinness World Records por sus resultados extraordinarios en la venta de automóviles. Su filosofía se centraba en la relación con el cliente, la confianza y el seguimiento.",
-                ensenanzas: [
-                    "<strong>Atención individual:</strong> El cliente debe sentir que es importante, no una venta más.",
-                    "<strong>La confianza facilita la decisión:</strong> Cuando hay cercanía genuina, baja la resistencia.",
-                    "<strong>El seguimiento multiplica ventas:</strong> Vender no termina en el cierre; el seguimiento logra reórdenes y pagos al recibir con cobranza.",
-                    "<strong>Actitud comercial:</strong> La energía y disposición del vendedor definen la experiencia del cliente.",
-                    "<strong>Recomendaciones:</strong> Una gran experiencia convierte al comprador en promotor."
+                subBloques: [
+                    {
+                        titulo: "Su mejor enseñanza",
+                        parrafos: [
+                            "El cliente debe sentir que es importante, no que es una venta más.",
+                            "Girard entendía que vender no terminaba cuando el cliente compraba. La relación, la atención y el seguimiento eran fundamentales para generar nuevas oportunidades, como una reorden o pagar el tratamiento al llegar con el área de cobranza."
+                        ]
+                    }
                 ],
-                tablaTitulo: ["Etapa", "Aplicación en Contacto Vital"],
+                tituloEnsenanzas: "Principios que podemos aplicar",
+                ensenanzas: [
+                    "Cada cliente merece atención individual y personalizada.",
+                    "La confianza facilita la decisión de compra.",
+                    "El seguimiento mantiene viva la relación comercial.",
+                    "La actitud del vendedor influye en la experiencia del cliente.",
+                    "Una buena experiencia puede generar recomendaciones y nuevas compras."
+                ],
+                tituloTablaSeccion: "Aplicación",
+                tablaTitulo: ["Etapa", "Aplicación"],
                 tablaFilas: [
                     ["Saludo", "Generar una primera impresión con energía y seguridad."],
                     ["Sondeo", "Interesarse genuinamente por la situación del cliente."],
                     ["Integración", "Conectar la necesidad con una propuesta relevante."],
                     ["Negociación", "Construir confianza antes de hablar de inversión."],
-                    ["Cierre", "No arruinar una oportunidad real por forzar la decisión, dejar preguntas al aire o rendirse antes de tiempo."],
+                    ["Cierre", "Consiste en no arruinar una oportunidad real por forzar la decisión, dejar preguntas en el aire o rendirse antes de tiempo cuando el cliente todavía está analizando la opción."],
                     ["Seguimiento", "Mantener contacto cuando el cliente necesita continuar el proceso."]
                 ],
                 ejemploCliente: "No estoy seguro de comprar.",
                 ejemploAsesor: "Lo entiendo. Precisamente quiero que tenga claridad antes de tomar una decisión. Por eso, permítame explicarle cómo funciona la opción que estamos revisando y qué debe tener en cuenta. Así podrá decidir con toda la información.",
-                reto: "Identifica un detalle importante de cada cliente en tus próximas llamadas y utilízalo para personalizar tu argumentación. No recites el mismo discurso para todos.",
-                frase: "“Las personas no quieren sentirse como una venta más; quieren sentir que alguien entiende lo que necesitan.”"
+                leccion: "No trates al cliente como una llamada más. Haz que sienta que estás escuchando su situación y que tienes una propuesta relevante para él.",
+                reto: "En tus próximas llamadas, identifica un detalle importante de cada cliente y utilízalo para personalizar tu argumentación. No recites el mismo discurso para todos.",
+                frase: "Frase para recordar: Las personas no quieren sentirse como una venta más; quieren sentir que alguien entiende lo que necesitan."
             },
             {
                 id: 2,
-                nombre: "Joe Gandolfo",
+                nombre: "JOE GANDOLFO",
+                initials: "JG",
+                foto: "img/autor-joe-gandolfo.jpg",
                 enfoque: "Disciplina, preparación y convicción comercial",
-                quienEs: "Reconocido vendedor estadounidense de seguros de vida, célebre por sus extraordinarios resultados y métodos basados en preparación, disciplina y comprensión del comprador.",
+                quienPregunta: "¿Quién fue?",
+                quienEs: "Fue un reconocido vendedor estadounidense de seguros de vida. Su trayectoria destacó por sus extraordinarios resultados comerciales y por desarrollar métodos de venta basados en preparación, disciplina y comprensión del cliente.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Cree en lo que vendes:</strong> La falta de convicción se refleja en la voz y en la forma de presentar.",
-                    "<strong>La preparación determina resultados:</strong> No improvises; prepárate para responder dudas y objeciones.",
-                    "<strong>Administra tu tiempo:</strong> Evita marcaciones desperdiciadas, llamadas sin seguimiento y oportunidades abandonadas.",
-                    "<strong>Comprende al comprador:</strong> El cliente compra cuando entiende cómo el producto resuelve su necesidad propia.",
-                    "<strong>Trabaja con metas ambiciosas:</strong> Establece objetivos, mide resultados y crea hábitos diarios."
+                    "<strong>Cree en lo que vendes.</strong> El asesor debe conocer y dominar aquello que ofrece. La falta de convicción se refleja en la voz, los argumentos y la manera de presentar la propuesta.",
+                    "<strong>La preparación determina los resultados.</strong> No improvises las llamadas. Prepárate para responder preguntas, resolver objeciones y conducir la conversación.",
+                    "<strong>Administra tu tiempo como un vendedor profesional.</strong> Cada minuto de gestión debe tener un propósito. Evita marcaciones desperdiciadas, llamadas sin seguimiento y oportunidades abandonadas.",
+                    "<strong>Comprende al comprador.</strong> El cliente no compra porque el producto sea bueno para el vendedor; compra cuando entiende cómo responde a una necesidad propia.",
+                    "<strong>Trabaja con objetivos ambiciosos.</strong> Establece metas, mide tus resultados y desarrolla hábitos que te acerquen a ellas."
                 ],
-                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                tituloTablaSeccion: "Adaptación a Contacto Vital",
+                tablaTitulo: ["Enseñanza", "Aplicación comercial"],
                 tablaFilas: [
                     ["Convicción", "Argumentar con seguridad y conocimiento."],
-                    ["Preparación", "Dominar el guion, la tabla de referencia y las objeciones."],
+                    ["Preparación", "Dominar el guión, la tabla de referencia y las objeciones."],
                     ["Tiempo", "Realizar marcaciones frecuentes y aprovechar cada contacto."],
                     ["Comprensión", "Personalizar la integración según el sondeo."],
-                    ["Objetivos", "Trabajar enfocado en ventas efectivas, no solo llamadas realizadas."]
+                    ["Objetivos", "Trabajar enfocado en ventas efectivas, no solamente llamadas realizadas."]
                 ],
                 ejemploCliente: "No sé si realmente necesito ese tratamiento.",
                 ejemploAsesor: "Precisamente por eso quiero que revisemos lo que me comentó durante el sondeo. Usted me indicó que quería mejorar [necesidad identificada]. Esta alternativa está orientada a [beneficio respaldado por la información del producto]. Revisemos cómo funciona y si se ajusta a lo que está buscando.",
-                reto: "Conoce profundamente el catálogo, no improvises argumentos, fija tu meta diaria de ventas y no abandones ante la primera objeción.",
-                frase: "“La confianza nace de la preparación, y los resultados llegan cuando conviertes esa preparación en acción.”"
+                reto: "Durante tu jornada: Conoce profundamente lo que ofreces. No improvises tus argumentos. Establece una meta personal de ventas. No abandones una oportunidad ante la primera objeción. Evalúa tus resultados al finalizar el día.",
+                frase: "FRASE PARA RECORDAR: La confianza nace de la preparación, y los resultados llegan cuando conviertes esa preparación en acción."
             },
             {
                 id: 3,
-                nombre: "Dale Carnegie",
+                nombre: "DALE CARNEGIE",
+                initials: "DC",
+                foto: "img/autor-dale-carnegie.jpg",
                 enfoque: "El arte de conectar e influir en las personas",
-                quienEs: "Escritor, conferencista y formador estadounidense, autor de 'Cómo ganar amigos e influir sobre las personas' (1936). Referente mundial en comunicación, empatía e influencia.",
+                quienPregunta: "¿Quién fue?",
+                quienEs: "Escritor, conferencista y formador estadounidense. Su libro más conocido es Cómo ganar amigos e influir sobre las personas, publicado en 1936. Sus enseñanzas siguen siendo referentes en comunicación, relaciones humanas e influencia.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Interésate genuinamente:</strong> Descubre qué le importa al cliente y qué espera conseguir.",
-                    "<strong>Escucha más y habla con intención:</strong> Usa las respuestas del cliente para construir tu argumento.",
-                    "<strong>Habla desde sus intereses:</strong> Presenta el producto desde lo que él necesita resolver, no desde lo que quieres vender.",
-                    "<strong>Haz que se sienta comprendido:</strong> Reconoce sus preocupaciones sin discutir ni minimizar.",
-                    "<strong>Despierta el deseo:</strong> Ayuda al cliente a visualizar lo que gana al tomar una decisión informada."
+                    "<strong>Interésate genuinamente por las personas.</strong> No te concentres únicamente en vender. Descubre qué le importa al cliente, qué quiere mejorar y qué espera conseguir.",
+                    "<strong>Escucha más y habla con intención.</strong> El buen vendedor no monopoliza la conversación. Escucha, identifica información importante y utiliza las respuestas del cliente para construir su argumentación.",
+                    "<strong>Habla desde los intereses del cliente.</strong> No presentes el producto desde lo que tú quieres vender, sino desde lo que el cliente necesita resolver.",
+                    "<strong>Haz que el cliente se sienta comprendido.</strong> Reconoce sus preocupaciones sin discutir ni minimizar sus experiencias. La empatía permite construir confianza.",
+                    "<strong>Despierta el deseo de conseguir un resultado.</strong> No basta con explicar características. Ayuda al cliente a comprender el valor de atender su necesidad y lo que puede ganar al tomar una decisión informada."
                 ],
-                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                tituloTablaSeccion: "Adaptación a Contacto Vital",
+                tablaTitulo: ["Enseñanza", "Aplicación comercial"],
                 tablaFilas: [
                     ["Interés genuino", "Realizar un sondeo conversacional."],
                     ["Escucha activa", "Identificar necesidades y preocupaciones."],
@@ -3103,24 +3242,29 @@
                     ["Empatía", "Aplicar el desarme mental en las objeciones."],
                     ["Despertar deseo", "Argumentar beneficios relevantes y avanzar al cierre."]
                 ],
-                ejemploCliente: "Yo estoy bien, no necesito nada. (Tras preguntar: 'Bueno, la energía sí me gustaría mejorarla').",
+                ejemploCliente: "Yo estoy bien, no necesito nada. / (Cliente: Bueno, la energía sí me gustaría mejorarla).",
                 ejemploAsesor: "¡Qué bueno que se encuentre bien! Cuénteme, ¿hay algo que le gustaría mantener o mejorar en su bienestar: energía, vitalidad o desempeño? ... Perfecto, entonces enfoquémonos en eso. Quiero conocer un poco más sobre su situación para explicarle qué alternativa podría ajustarse a lo que está buscando.",
-                reto: "Haz preguntas que despierten conversación, escucha sin interrumpir y utiliza las propias palabras del cliente al presentar la solución.",
-                frase: "“Deja de hablar de lo que quieres vender y comienza a hablar de lo que el cliente quiere conseguir.”"
+                reto: "En tus próximas llamadas: Haz preguntas que despierten conversación. Escucha sin interrumpir. No presentes el mismo argumento a todos. Utiliza las palabras del cliente para personalizar tu integración. Haz que cada argumento tenga relación con una necesidad identificada.",
+                frase: "FRASE PARA RECORDAR: Deja de hablar de lo que quieres vender y comienza a hablar de lo que el cliente quiere conseguir."
             },
             {
                 id: 4,
-                nombre: "Zig Ziglar",
+                nombre: "ZIG ZIGLAR",
+                initials: "ZZ",
+                foto: "img/autor-zig-ziglar.jpg",
                 enfoque: "Vender es ayudar a las personas a tomar decisiones",
-                quienEs: "Uno de los formadores y autores de ventas más influyentes de Estados Unidos ('Secretos para cerrar la venta'), referente en persuasión ética y cierre.",
+                quienPregunta: "¿Quién fue?",
+                quienEs: "Fue uno de los formadores y autores de ventas más reconocidos de Estados Unidos. Escribió libros como Secretos para cerrar la venta y desarrolló métodos sobre motivación, persuasión, confianza y cierre comercial.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Vende soluciones, no productos:</strong> Explica por qué tiene valor para su situación, más allá de listar características.",
-                    "<strong>Dale una razón para comprar:</strong> Conecta su necesidad con argumentos claros.",
-                    "<strong>Combina lógica y emoción:</strong> La emoción despierta interés; los datos verificables respaldan la decisión.",
-                    "<strong>Aprende a cerrar:</strong> Solicita la decisión en el momento oportuno.",
-                    "<strong>Confirma la decisión post-venta:</strong> Refuerza datos del pedido, pago y envío para dar tranquilidad."
+                    "<strong>Vende soluciones, no productos.</strong> El cliente necesita entender por qué lo que ofreces tiene valor para su situación. No basta con enumerar características.",
+                    "<strong>Dale al cliente una razón para comprar.</strong> Identifica su necesidad y construye argumentos que expliquen por qué la propuesta puede ser adecuada para él.",
+                    "<strong>Combina lógica y emoción.</strong> La emoción despierta interés, pero la información clara y verificable permite tomar una decisión fundamentada.",
+                    "<strong>Aprende a cerrar.</strong> No esperes que el cliente siempre tome la iniciativa. El vendedor debe saber cuándo presentar una alternativa y solicitar la decisión.",
+                    "<strong>Confirma la decisión después de vender.</strong> Una vez concretada la compra, refuerza la información del pedido, las condiciones y los siguientes pasos para que el cliente tenga claridad y confianza."
                 ],
-                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                tituloTablaSeccion: "Adaptación a Contacto Vital",
+                tablaTitulo: ["Enseñanza", "Aplicación comercial"],
                 tablaFilas: [
                     ["Vender soluciones", "Integrar el tratamiento con la necesidad identificada."],
                     ["Dar razones para comprar", "Construir valor antes de presentar el precio."],
@@ -3130,47 +3274,80 @@
                 ],
                 ejemploCliente: "Lo voy a pensar.",
                 ejemploAsesor: "Claro, es importante que tome una decisión con seguridad. Pero antes de dejarlo para después, revisemos algo: usted me comentó que quería mejorar [necesidad identificada]. Ya conocemos la alternativa que puede ajustarse a lo que busca. Podemos completar el pedido hoy y dejar su envío gestionado. ¿Realizamos el pago con tarjeta o Zelle?",
-                reto: "No describas productos aislados de una necesidad, combina emoción con lógica y nunca cierres una llamada sin pedir la decisión.",
-                frase: "“No se trata de convencer a cualquiera de comprar; se trata de ayudar al cliente a reconocer el valor de una solución y facilitarle la decisión.”"
+                reto: "En tus próximas llamadas: No describas productos sin relacionarlos con una necesidad. Construye razones concretas para comprar. Combina argumentos racionales y emocionales. No termines una llamada sin intentar avanzar hacia una decisión, insiste. Confirma correctamente cada venta.",
+                frase: "FRASE PARA RECORDAR: No se trata de convencer a cualquiera de comprar; se trata de ayudar al cliente a reconocer el valor de una solución y facilitarle la decisión."
             },
             {
                 id: 5,
-                nombre: "Jordan Belfort",
-                enfoque: "Venta en Línea Recta y los 3 niveles de certeza",
-                quienEs: "Empresario y formador estadounidense creador del sistema 'Venta en Línea Recta', diseñado para estructurar conversaciones comerciales y llevarlas hacia el cierre.",
+                nombre: "JORDAN BELFORT",
+                initials: "JB",
+                foto: "img/autor-jordan-belfort.jpg",
+                enfoque: "El método de venta y la persuasión",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Empresario, conferencista y formador estadounidense, conocido por desarrollar el método Venta en Línea Recta, enfocado en estructurar conversaciones comerciales y conducirlas hacia una decisión.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Dirige la conversación:</strong> Mantén una ruta clara; cada pregunta y argumento tiene un propósito.",
-                    "<strong>Certeza en el producto:</strong> El cliente entiende qué ofrece, cómo funciona y por qué es adecuado para él.",
-                    "<strong>Certeza en el asesor:</strong> Percibe conocimiento, seguridad y profesionalismo en quien lo atiende.",
-                    "<strong>Certeza en la empresa:</strong> Confía en Contacto Vital, los medios de pago y el proceso de envío.",
-                    "<strong>Domina tu comunicación:</strong> Tono, ritmo y energía determinan cómo se recibe el mensaje."
+                    "<strong>Dirige la conversación.</strong> El vendedor debe mantener una ruta clara. Cada pregunta y argumento debe tener un propósito dentro del proceso de venta.",
+                    "<strong>Construye certeza.</strong> Belfort plantea tres dimensiones de certeza: Certeza en el producto. Certeza en el vendedor. Certeza en la empresa.",
+                    "<strong>Domina tu comunicación.</strong> El tono, el ritmo, la energía y la seguridad influyen en cómo el cliente recibe el mensaje.",
+                    "<strong>Identifica el interés del comprador.</strong> Escucha las señales verbales y comprende qué necesita el cliente para sentirse seguro al decidir.",
+                    "<strong>Aprende a manejar las objeciones.</strong> No abandones la conversación ante la primera resistencia. Identifica qué está impidiendo la decisión y responde a esa preocupación con argumentos pertinentes."
                 ],
-                tablaTitulo: ["Enseñanza", "Aplicación en Contacto Vital"],
+                subBloques: [
+                    {
+                        titulo: "La técnica de los tres niveles de certeza",
+                        parrafos: ["Belfort plantea que el cliente necesita desarrollar confianza en tres aspectos antes de comprar:"],
+                        lista: [
+                            "<strong>1. Certeza en el producto:</strong> ¿Entiende qué ofrece, cómo funciona y por qué puede ser adecuado para su necesidad?",
+                            "<strong>2. Certeza en el asesor:</strong> ¿Confía en quien lo está atendiendo? ¿Percibe conocimiento, seguridad y profesionalismo?",
+                            "<strong>3. Certeza en la empresa:</strong> ¿Confía en la empresa, en el proceso de compra, el pago y el envío?"
+                        ]
+                    }
+                ],
+                tituloTablaSeccion: "Adaptación a Contacto Vital",
+                tablaTitulo: ["Enseñanza", "Aplicación"],
                 tablaFilas: [
                     ["Dirigir la conversación", "Mantener el control de cada etapa de la llamada."],
                     ["Construir certeza", "Dar valor al tratamiento con información verificable."],
                     ["Transmitir seguridad", "Trabajar potencia, tono y convicción en la voz."],
-                    ["Identificar incertidumbre", "Descubrir qué nivel de certeza (producto, asesor o empresa) frena la compra."],
-                    ["Recuperar la conversación", "Retomar el argumento y volver a solicitar la decisión."]
+                    ["Identificar incertidumbre", "Descubrir qué aspecto está frenando la compra."],
+                    ["Recuperar la conversación", "Retomar el argumento relacionado con la objeción y volver a solicitar la decisión."]
                 ],
                 ejemploCliente: "No confío en comprar por teléfono.",
                 ejemploAsesor: "Lo comprendo. Es importante que tenga seguridad antes de realizar cualquier compra. Permítame explicarle cómo funciona nuestro proceso, cuáles son los medios de pago disponibles y cómo se gestiona el envío. Así tendrá claridad sobre cada paso antes de decidir.",
-                reto: "Genera una impresión fuerte desde el saludo e identifica cuál de los tres niveles de certeza necesita reforzar el cliente.",
-                frase: "“Una venta no se construye solamente con un buen producto. También necesita confianza en quien lo ofrece y en la empresa que lo respalda.”"
+                reto: "En tus próximas llamadas: Genera una primera impresión fuerte desde el saludo. Identifica qué necesita conocer el cliente para confiar. No confundas una objeción con falta de interés. Refuerza el argumento cuando detectes dudas. Solicita la decisión cuando hayas resuelto sus inquietudes.",
+                frase: "FRASE PARA RECORDAR: Una venta no se construye solamente con un buen producto. También necesita confianza en quien lo ofrece y en la empresa que lo respalda."
             },
             {
                 id: 6,
-                nombre: "Erica Feidner",
-                enfoque: "El arte de encontrar la solución adecuada",
-                quienEs: "Reconocida vendedora estadounidense de pianos Steinway & Sons (más de 40 millones de dólares vendidos), destacada por la revista Inc. por su enfoque consultivo.",
+                nombre: "ERICA FEIDNER",
+                initials: "EF",
+                foto: "img/autor-erica-feidner.jpg",
+                enfoque: "El arte de encontrar la solución adecuada para cada cliente",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Reconocida vendedora estadounidense de pianos Steinway & Sons. Vendió más de 40 millones de dólares en instrumentos y fue destacada por la revista Inc. entre los grandes vendedores.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Conoce profundamente lo que vendes:</strong> Domina diferencias entre opciones para explicar cuál responde mejor.",
-                    "<strong>Conoce al cliente antes de recomendar:</strong> Descubre expectativas, experiencia y motivaciones.",
-                    "<strong>Personaliza la experiencia:</strong> Adapta la presentación a lo que cada persona busca.",
-                    "<strong>Reputación de experta:</strong> La honestidad y dominio técnico fortalecen tu credibilidad.",
-                    "<strong>No fuerces ventas equivocadas:</strong> Relaciona cliente + producto antes de presentar."
+                    "<strong>Conoce profundamente lo que vendes.</strong> No basta con memorizar características. Debes conocer las diferencias entre las opciones y saber explicar cuál responde mejor a cada necesidad.",
+                    "<strong>Conoce al cliente antes de recomendar.</strong> Erica dedicaba tiempo a descubrir los gustos, expectativas, experiencia y motivaciones de cada comprador.",
+                    "<strong>Personaliza la experiencia.</strong> No todos los clientes necesitan escuchar el mismo argumento. La presentación debe adaptarse a lo que cada persona está buscando.",
+                    "<strong>Construye una reputación de experta.</strong> La preparación, la honestidad y el dominio del producto fortalecen la credibilidad del vendedor.",
+                    "<strong>No fuerces una venta equivocada.</strong> Su filosofía consistía en encontrar la opción adecuada."
                 ],
-                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                subBloques: [
+                    {
+                        titulo: "Su método de venta: encontrar la combinación perfecta",
+                        lista: [
+                            "<strong>1. Conocer al cliente:</strong> Identificar sus gustos, necesidades y expectativas.",
+                            "<strong>2. Conocer el producto:</strong> Dominar las características y diferencias entre las opciones.",
+                            "<strong>3. Relacionar ambas cosas:</strong> Encontrar la alternativa que mejor se ajusta a lo que busca.",
+                            "<strong>4. Presentar la propuesta:</strong> Explicar por qué esa opción tiene sentido para el cliente.",
+                            "<strong>5. Generar confianza:</strong> Acompañar la decisión con honestidad y conocimiento."
+                        ]
+                    }
+                ],
+                tituloTablaSeccion: "Adaptación a Contacto Vital",
+                tablaTitulo: ["Enseñanza", "Aplicación"],
                 tablaFilas: [
                     ["Conocimiento profundo", "Dominar la tabla de referencia y el catálogo."],
                     ["Conocer al cliente", "Realizar un sondeo completo y conversacional."],
@@ -3180,22 +3357,41 @@
                 ],
                 ejemploCliente: "Quiero algo para mejorar mi energía, pero también me interesa mi desempeño sexual.",
                 ejemploAsesor: "Perfecto. Son dos aspectos que podemos revisar. Quiero conocer un poco más sobre lo que está buscando para identificar qué alternativa se ajusta mejor a sus necesidades y explicarle sus características.",
-                reto: "Domina las diferencias entre productos del catálogo y personaliza cada recomendación según el sondeo.",
-                frase: "“No se trata de encontrar un cliente para tu producto, sino de encontrar el producto adecuado para la necesidad del cliente.”"
+                reto: "En tus próximas llamadas: No presentes el mismo discurso a todos. Escucha qué quiere conseguir cada cliente. Domina las diferencias entre los productos. Personaliza tu argumentación. Recomienda con conocimiento y honestidad.",
+                frase: "FRASE PARA RECORDAR: No se trata de encontrar un cliente para tu producto, sino de encontrar el producto adecuado para la necesidad del cliente."
             },
             {
                 id: 7,
-                nombre: "Tom Hopkins",
-                enfoque: "Preguntas estratégicas y dominio del cierre",
-                quienEs: "Fundador de Tom Hopkins International y autor de 'Cómo dominar el arte de vender', formador de millones de profesionales comerciales desde 1976.",
+                nombre: "TOM HOPKINS",
+                initials: "TH",
+                foto: "img/autor-tom-hopkins.jpg",
+                enfoque: "Domina las técnicas de venta y el arte del cierre",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Reconocido formador estadounidense de ventas, fundador de Tom Hopkins International y autor de Cómo dominar el arte de vender. Ha formado a millones de profesionales comerciales desde 1976.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Las preguntas son herramientas de venta:</strong> Cada pregunta descubre necesidades, aclara dudas o acerca al cierre.",
-                    "<strong>Vende lo que el cliente necesita:</strong> Descubre primero qué beneficios busca.",
-                    "<strong>Investiga el NO:</strong> Averigua qué hay detrás de una negativa antes de rendirte.",
-                    "<strong>El cierre se trabaja toda la llamada:</strong> No esperes al último minuto para construir valor.",
-                    "<strong>Practica tus guiones:</strong> Ensaya objeciones y cierres para no improvisar."
+                    "<strong>Las preguntas son herramientas de venta.</strong> No preguntes por preguntar. Cada pregunta debe ayudarte a descubrir necesidades, identificar motivaciones, aclarar dudas o avanzar hacia el cierre.",
+                    "<strong>No vendas lo que tú quieres vender, vende lo que el cliente necesita.</strong> Primero descubre qué beneficios busca el comprador y después construye tu presentación alrededor de ellos.",
+                    "<strong>Aprende a manejar el NO.</strong> Una negativa puede tener diferentes significados. Investiga qué hay detrás de ella antes de abandonar la oportunidad.",
+                    "<strong>El cierre se trabaja durante toda la llamada.</strong> No esperes hasta el último momento para intentar vender. Cada etapa debe preparar el camino hacia la decisión.",
+                    "<strong>Practica tus técnicas hasta dominarlas.</strong> Prepara preguntas, respuestas y cierres. Ensaya las situaciones difíciles para no improvisar frente al cliente."
                 ],
-                tablaTitulo: ["Enseñanza", "Aplicación en Contacto Vital"],
+                subBloques: [
+                    {
+                        titulo: "Técnica: las preguntas estratégicas",
+                        parrafos: ["Hopkins plantea que las preguntas pueden utilizarse para:"],
+                        lista: [
+                            "Obtener información específica.",
+                            "Identificar qué beneficios busca el cliente.",
+                            "Descubrir y aclarar objeciones.",
+                            "Mantener la conversación enfocada.",
+                            "Confirmar avances hacia la decisión.",
+                            "Facilitar el cierre."
+                        ]
+                    }
+                ],
+                tituloTablaSeccion: "Adaptación a Contacto Vital",
+                tablaTitulo: ["Enseñanza", "Aplicación"],
                 tablaFilas: [
                     ["Preguntar estratégicamente", "Profundizar en el sondeo."],
                     ["Identificar beneficios", "Personalizar la integración."],
@@ -3204,23 +3400,40 @@
                     ["Practicar", "Dominar el banco de objeciones y cierres."]
                 ],
                 ejemploCliente: "Está muy caro.",
-                ejemploAsesor: "Lo entiendo. Pero quiero revisar algo con usted: ¿su principal preocupación es el valor de la inversión o todavía no tiene claridad sobre los beneficios que ofrece el tratamiento?",
-                reto: "No respondas ninguna objeción sin identificar primero su origen real mediante una pregunta estratégica.",
-                frase: "“El vendedor profesional no depende de la improvisación: se prepara para cada pregunta, cada objeción y cada cierre.”"
+                ejemploAsesor: "Lo entiendo. Pero quiero revisar algo con usted: ¿su principal preocupación es el valor de la inversión o todavía no tiene claridad sobre los beneficios que ofrece el tratamiento? (Esta pregunta permite identificar qué está frenando realmente la decisión y orientar la respuesta).",
+                reto: "En tus próximas llamadas: Formula preguntas con intención. No respondas una objeción sin identificar primero su origen. Practica diferentes formas de argumentar. Aprende al menos dos cierres nuevos. No improvises cuando llegue el momento de solicitar la compra.",
+                frase: "FRASE PARA RECORDAR: El vendedor profesional no depende de la improvisación: se prepara para cada pregunta, cada objeción y cada cierre."
             },
             {
                 id: 8,
-                nombre: "Brian Tracy",
-                enfoque: "Psicología de la venta y los 4 requisitos para cerrar",
-                quienEs: "Autor y conferencista internacional, creador de 'La psicología de las ventas' y 'El arte de cerrar la venta'.",
+                nombre: "BRIAN TRACY",
+                initials: "BT",
+                foto: "img/autor-brian-tracy.jpg",
+                enfoque: "Psicología de la venta y dominio del cierre",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Autor, conferencista y formador internacional en ventas y desarrollo profesional. Entre sus obras más reconocidas están La psicología de las ventas y El arte de cerrar la venta.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Comprende por qué compra el cliente:</strong> Descubre sus motivaciones internas.",
-                    "<strong>Vende beneficios, no características:</strong> Conecta el efecto del producto con su necesidad.",
-                    "<strong>Identifica la resistencia:</strong> Averigua si lo frena precio, confianza, necesidad o falta de información.",
-                    "<strong>Pierde el miedo a pedir la venta:</strong> Solicita la decisión en el momento oportuno.",
-                    "<strong>4 Requisitos para cerrar:</strong> (1) Necesidad reconocida, (2) Comprensión del producto, (3) Confianza en asesor/empresa, (4) Capacidad de decisión."
+                    "<strong>Comprende por qué compra el cliente.</strong> Las personas compran por sus propias motivaciones, necesidades y expectativas. El vendedor debe descubrir qué es importante para cada comprador.",
+                    "<strong>Vende beneficios, no características.</strong> No te limites a explicar qué contiene un producto. Comunica qué beneficio relevante ofrece y cómo se relaciona con la necesidad identificada.",
+                    "<strong>Aprende a identificar la resistencia de compra.</strong> Cuando el cliente duda, investiga qué está impidiendo su decisión. Puede ser el precio, la confianza, la necesidad o la falta de información.",
+                    "<strong>Pierde el miedo a solicitar la venta.</strong> Uno de los errores del vendedor es realizar toda la presentación y no hacer el pedido. Hay que aprender a solicitar la decisión en el momento oportuno.",
+                    "<strong>Domina diferentes técnicas de cierre.</strong> No todos los clientes responden de la misma manera. Un vendedor profesional conoce diferentes cierres y sabe cuándo utilizarlos."
                 ],
-                tablaTitulo: ["Enseñanza", "Aplicación Comercial"],
+                subBloques: [
+                    {
+                        titulo: "Técnica: los cuatro requisitos para cerrar",
+                        parrafos: ["Antes de solicitar el pedido, el vendedor debe comprobar que existen cuatro condiciones:"],
+                        lista: [
+                            "<strong>1. Necesidad:</strong> el cliente reconoce una necesidad que la propuesta puede atender.",
+                            "<strong>2. Producto:</strong> comprende qué está comprando y qué ofrece.",
+                            "<strong>3. Confianza:</strong> tiene seguridad en el asesor y en la empresa.",
+                            "<strong>4. Capacidad de decisión:</strong> cuenta con las condiciones para realizar la compra."
+                        ]
+                    }
+                ],
+                tituloTablaSeccion: "Adaptación a Contacto Vital",
+                tablaTitulo: ["Enseñanza", "Aplicación"],
                 tablaFilas: [
                     ["Comprender motivaciones", "Profundizar en el sondeo."],
                     ["Vender beneficios", "Fortalecer la integración."],
@@ -3229,25 +3442,43 @@
                     ["Dominar cierres", "Utilizar doble opción y cierre asumido."]
                 ],
                 ejemploCliente: "Lo voy a pensar.",
-                ejemploAsesor: "Entiendo. Antes de dejar pendiente su pedido, quiero aclarar algo: ¿lo que le genera duda es la inversión o todavía necesita conocer mejor cómo funciona el tratamiento?",
-                reto: "Verifica los 4 requisitos (Necesidad, Producto, Confianza, Decisión) antes de lanzar el cierre.",
-                frase: "“Una presentación comercial no está completa hasta que el vendedor solicita una decisión.”"
+                ejemploAsesor: "Entiendo. Antes de dejar pendiente su pedido, quiero aclarar algo: ¿lo que le genera duda es la inversión o todavía necesita conocer mejor cómo funciona el tratamiento? (Una vez identificada la razón, se trabaja la objeción y se vuelve a solicitar la decisión).",
+                reto: "Identifica qué motiva la compra. Presenta beneficios relacionados con la necesidad. Descubre qué frena la decisión. No tengas miedo de solicitar el pedido. Practica diferentes técnicas de cierre.",
+                frase: "FRASE PARA RECORDAR: Una presentación comercial no está completa hasta que el vendedor solicita una decisión."
             },
             {
                 id: 9,
-                nombre: "Jeffrey Gitomer",
-                enfoque: "Descubre el motivo real por el que compra el cliente",
-                quienEs: "Experto en ventas y fidelización, autor de 'El pequeño libro rojo de las ventas' y 'La Biblia de las Ventas'.",
+                nombre: "JEFFREY GITOMER",
+                initials: "JG",
+                foto: "img/autor-jeffrey-gitomer.jpg",
+                enfoque: "Descubre por qué compra el cliente",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Autor, conferencista y experto en ventas y fidelización de clientes. Es reconocido por libros como El pequeño libro rojo de las ventas y La Biblia de las Ventas.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Descubre por qué compra la gente:</strong> Explora Necesidad, Motivación, Expectativa, Prioridad y Decisión.",
-                    "<strong>Vende valor, no precio:</strong> Que evalúe la propuesta completa más allá de la cifra.",
-                    "<strong>Diferénciate como asesor:</strong> Tu preparación y calidad de atención marcan la diferencia.",
-                    "<strong>Construye confianza previa:</strong> Información clara, cumplimiento y coherencia.",
-                    "<strong>Anticipa las dudas:</strong> Ten listas respuestas sobre producto, pago y envío."
+                    "<strong>Descubre por qué compra la gente.</strong> La pregunta más importante no es cómo vender, sino qué motiva al cliente a comprar. Identifica sus razones, expectativas y deseos.",
+                    "<strong>Vende valor, no precio.</strong> Cuando el cliente comprende el valor de una propuesta, puede evaluar la inversión más allá de comparar cifras.",
+                    "<strong>Diferénciate de otros vendedores.</strong> El conocimiento, la preparación, la comunicación y la calidad de la atención deben hacer que el cliente perciba una experiencia diferente.",
+                    "<strong>Construye confianza antes de solicitar la compra.</strong> La confianza no se exige ni se improvisa. Se gana mediante información clara, cumplimiento y coherencia.",
+                    "<strong>Prepárate para responder las dudas del comprador.</strong> Anticipa las preocupaciones sobre el producto, la empresa, el pago y el proceso de compra."
                 ],
-                tablaTitulo: ["Enseñanza", "Aplicación en Contacto Vital"],
+                subBloques: [
+                    {
+                        titulo: "Técnica: descubre el motivo real de compra",
+                        parrafos: ["Gitomer propone investigar las motivaciones que impulsan la decisión del comprador. Podemos trabajarlas mediante estas preguntas:"],
+                        lista: [
+                            "<strong>Necesidad:</strong> ¿Qué quiere mejorar?",
+                            "<strong>Motivación:</strong> ¿Por qué quiere conseguirlo?",
+                            "<strong>Expectativa:</strong> ¿Qué resultado espera?",
+                            "<strong>Prioridad:</strong> ¿Qué importancia tiene para él atender esa necesidad?",
+                            "<strong>Decisión:</strong> ¿Qué necesita aclarar para avanzar con la compra?"
+                        ]
+                    }
+                ],
+                tituloTablaSeccion: "Adaptación a Contacto Vital",
+                tablaTitulo: ["Enseñanza", "Aplicación"],
                 tablaFilas: [
-                    ["Descubrir motivaciones", "Profundizar en el sondeo (Qué, Por qué, Expectativa, Prioridad)."],
+                    ["Descubrir motivaciones", "Profundizar en el sondeo."],
                     ["Vender valor", "Dar fuerza a la integración."],
                     ["Diferenciarse", "Destacar la calidad de la asesoría."],
                     ["Construir confianza", "Explicar claramente el proceso de compra."],
@@ -3255,22 +3486,42 @@
                 ],
                 ejemploCliente: "Está muy caro.",
                 ejemploAsesor: "Entiendo que quiera evaluar bien su inversión. Pero quiero retomar algo que usted me comentó: lleva tiempo buscando mejorar [necesidad identificada]. Revisemos qué incluye esta alternativa, cómo funciona y qué beneficios puede ofrecerle, para que pueda valorar la propuesta completa y no solamente el precio.",
-                reto: "Descubre el motivo real detrás de cada llamada y diferencia tu asesoría frente a una venta genérica.",
-                frase: "“Deja de preguntarte cómo venderle al cliente y empieza a descubrir por qué quiere comprar.”"
+                reto: "Descubre el motivo real detrás de cada compra. No presentes argumentos genéricos. Construye valor antes de negociar. Aprende a diferenciar tu asesoría. Anticipa las dudas antes de solicitar el pedido.",
+                frase: "FRASE PARA RECORDAR: Deja de preguntarte cómo venderle al cliente y empieza a descubrir por qué quiere comprar."
             },
             {
                 id: 10,
                 nombre: "Grant Cardone",
-                enfoque: "Filosofía 10X, acción comercial y manejo de objeciones",
-                quienEs: "Empresario y formador comercial estadounidense, creador de la filosofía 10X y especialista en negociación y cierres de alto impacto.",
+                initials: "GC",
+                foto: "img/autor-grant-cardone.jpg",
+                enfoque: "Filosofía 10X, negociación y acción comercial",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Empresario, autor y formador comercial estadounidense. Es conocido por su filosofía 10X, su enfoque en la acción comercial y sus métodos para negociar y cerrar ventas.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Siempre intenta cerrar:</strong> Explicar no basta; hay que pedir la compra.",
-                    "<strong>Acepta antes de responder:</strong> Reconoce la postura del cliente para evitar discusiones.",
-                    "<strong>Encuentra la verdadera objeción:</strong> Detrás de una excusa suele haber otra preocupación real.",
-                    "<strong>Construye valor:</strong> Demuestra por qué la solución vale lo que cuesta.",
-                    "<strong>Haz seguimiento:</strong> Da continuidad comercial a oportunidades abiertas."
+                    "<strong>Siempre intenta cerrar:</strong> no basta con explicar y argumentar; hay que pedir la compra.",
+                    "<strong>Acepta antes de responder:</strong> reconoce la posición del cliente para evitar discusiones y mantener abierta la conversación.",
+                    "<strong>Encuentra la verdadera objeción:</strong> detrás de una excusa puede existir una preocupación diferente.",
+                    "<strong>Construye valor:</strong> el cliente debe comprender por qué la solución vale lo que cuesta.",
+                    "<strong>Haz seguimiento:</strong> una oportunidad que no se concreta hoy puede requerir continuidad comercial."
                 ],
-                tablaTitulo: ["Situación en Llamada", "Acción Comercial (Cardone)"],
+                subBloques: [
+                    {
+                        titulo: "Su método para manejar objeciones",
+                        parrafos: [
+                            "Cardone propone escuchar, reconocer la postura del comprador, identificar qué lo detiene, reforzar el valor y volver a cerrar.",
+                            "Ejemplo: \"Lo quiero para el otro mes\"."
+                        ],
+                        lista: [
+                            "<strong>Reconocer:</strong> \"Te entiendo, y precisamente por eso quiero revisar algo contigo\".",
+                            "<strong>Identificar:</strong> \"¿Lo que te hace esperar es el presupuesto o todavía no tienes claro el beneficio que puedes obtener?\"",
+                            "<strong>Argumentar:</strong> responder según la verdadera razón, conectando la solución con la necesidad expresada.",
+                            "<strong>Cerrar:</strong> \"Perfecto, entonces vamos a dejar tu pedido listo hoy. ¿Realizamos el pago con tarjeta o prefieres Zelle?\""
+                        ]
+                    }
+                ],
+                tituloTablaSeccion: "Aplicación práctica: sus ideas en una llamada",
+                tablaTitulo: ["Situación", "Acción comercial"],
                 tablaFilas: [
                     ["El cliente objeta", "No discutir; reconocer y escuchar."],
                     ["Da una excusa general", "Identificar qué lo detiene realmente."],
@@ -3280,97 +3531,147 @@
                 ],
                 ejemploCliente: "Lo quiero para el otro mes.",
                 ejemploAsesor: "Te entiendo, y precisamente por eso quiero revisar algo contigo: ¿lo que te hace esperar es el presupuesto o todavía no tienes claro el beneficio que puedes obtener? ... Perfecto, entonces vamos a dejar tu pedido listo hoy. ¿Realizamos el pago con tarjeta o prefieres Zelle?",
-                reto: "Identifica la objeción real detrás de cada excusa y practica dos cierres diferentes antes de abandonar una oportunidad.",
-                frase: "“Si no intentas cerrar, estás dejando que el cliente tome solo una decisión que tú nunca le pediste que tomara.”"
+                reto: "En tus próximas llamadas, identifica la objeción real detrás de cada respuesta del cliente y practica dos cierres diferentes antes de abandonar una oportunidad.",
+                frase: "Frase para recordar: \"Si no intentas cerrar, estás dejando que el cliente tome sólo una decisión que tú nunca le pediste que tomara\"."
             },
             {
                 id: 11,
                 nombre: "Jürgen Klarić",
-                enfoque: "Neuroventas y técnica Laddering (escalonamiento)",
-                quienEs: "Autor y conferencista especializado en neuroventas y comportamiento del consumidor ('Véndele a la mente, no a la gente').",
+                initials: "JK",
+                foto: "img/autor-jurgen-klaric.jpg",
+                enfoque: "Neuroventas y método Laddering (escalonamiento)",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Empresario, conferencista y autor especializado en marketing, comportamiento del consumidor y neuroventas. Es autor de Véndele a la mente, no a la gente y Estamos ciegos.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Vende emociones, no características:</strong> Conecta con el impacto emocional en su vida.",
-                    "<strong>Descubre motivaciones reales:</strong> Usa el Laddering (preguntas para pasar de lo superficial a lo profundo).",
-                    "<strong>Haz preguntas estratégicas:</strong> Profundiza en cómo el problema afecta su día a día.",
-                    "<strong>Habla menos y comunica mejor:</strong> Evita saturar con tecnicismos innecesarios.",
-                    "<strong>Usa historias y ejemplos:</strong> Situaciones identificables sin prometer resultados médicos."
+                    "<strong>Vende emociones, no características:</strong> el cliente necesita conectar con lo que la solución representa para él.",
+                    "<strong>Descubre las motivaciones reales:</strong> lo que el cliente dice no siempre explica completamente por qué compra o no compra.",
+                    "<strong>Haz preguntas estratégicas:</strong> profundiza hasta encontrar la necesidad que realmente impulsa la decisión.",
+                    "<strong>Habla menos y comunica mejor:</strong> evita saturar al cliente con información; selecciona los argumentos que tienen sentido para su situación.",
+                    "<strong>Utiliza historias y ejemplos:</strong> una situación con la que el cliente se identifica puede ayudarle a comprender mejor el valor de una solución."
                 ],
-                tablaTitulo: ["Enseñanza", "Acción del Asesor"],
+                subBloques: [
+                    {
+                        titulo: "Su método: neuroventas",
+                        parrafos: [
+                            "Su propuesta consiste en comprender cómo piensa, siente y decide el consumidor para construir mensajes comerciales más efectivos.",
+                            "Una herramienta importante es el laddering (escalonamiento): hacer preguntas que permitan pasar de una necesidad superficial a una motivación más profunda."
+                        ]
+                    }
+                ],
+                tituloTablaSeccion: "Aplicación práctica",
+                tablaTitulo: ["Enseñanza", "Acción del asesor"],
                 tablaFilas: [
                     ["Conectar emocionalmente", "Identificar cómo afecta el problema al cliente."],
-                    ["Descubrir motivaciones", "Profundizar con preguntas (Laddering)."],
+                    ["Descubrir motivaciones", "Profundizar con preguntas."],
                     ["Personalizar", "Argumentar según lo que contó el cliente."],
                     ["Simplificar", "Evitar explicaciones innecesarias."],
                     ["Contar historias", "Usar ejemplos reales y verificables, sin prometer resultados."]
                 ],
-                ejemploCliente: "Quiero mejorar mi rendimiento. -> (Asesor pregunta dónde afecta más) -> En mi relación de pareja.",
-                ejemploAsesor: "¿En qué momento sientes que esta situación está afectando más tu vida? ... Entiendo. Entonces, además de mejorar tu rendimiento, buscas recuperar la tranquilidad y confianza en ese aspecto de tu vida, ¿verdad que sí?",
-                reto: "En tus próximas cinco llamadas, no te quedes con la primera respuesta: haz al menos una pregunta de profundización emocional.",
-                frase: "“No se trata de hablarle más al cliente, sino de entender mejor qué lo mueve a comprar.”"
+                ejemploCliente: "\"Quiero mejorar mi rendimiento.\" -> (Asesor pregunta) -> \"En mi relación de pareja.\"",
+                ejemploAsesor: "\"¿En qué momento sientes que esta situación está afectando más tu vida?\" ... \"Entiendo. Entonces, además de mejorar tu rendimiento, buscas recuperar la tranquilidad y confianza en ese aspecto de tu vida, ¿Verdad que si?\".",
+                reto: "En cinco llamadas, evita quedarte con la primera respuesta del cliente. Haz preguntas adicionales para descubrir qué hay detrás de su necesidad y adapta tu argumento a esa motivación.",
+                frase: "Frase para recordar: \"No se trata de hablarle más al cliente, sino de entender mejor qué lo mueve a comprar\"."
             },
             {
                 id: 12,
-                nombre: "Alex Dey",
+                nombre: "ALEX DEY",
+                initials: "AD",
+                foto: "img/autor-alex-dey.jpg",
                 enfoque: "La ecuación del cierre y técnicas de precierre",
-                quienEs: "Conferencista y autor mexicano ('La Biblia del Vendedor'), referente hispano en técnicas de cierre y negociación.",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Conferencista y autor mexicano especializado en ventas, negociación y motivación. Es autor de La Biblia del Vendedor, una obra centrada en desarrollar habilidades comerciales y dominar el cierre de ventas.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>El cierre empieza desde la presentación:</strong> No esperes al final para construir el sí.",
-                    "<strong>Ecuación del cierre:</strong> Prospectar/Sondear + Presentar/Integrar + Cerrar.",
-                    "<strong>Técnicas clave:</strong> Doble alternativa, Cierre por conclusión, Cierre por amarre, Benjamin Franklin y Cierre directo.",
-                    "<strong>Practica tus palabras:</strong> Domina respuestas preparadas para no improvisar.",
-                    "<strong>Pide la venta con seguridad:</strong> Conduce el diálogo hacia una decisión concreta."
+                    "<strong>El cierre comienza desde la presentación:</strong> no esperes al final de la llamada para intentar vender.",
+                    "<strong>Domina diferentes técnicas de cierre:</strong> cada objeción y situación necesita una respuesta comercial adecuada.",
+                    "<strong>Vende beneficios, no características:</strong> explica cómo la solución responde a la necesidad del cliente.",
+                    "<strong>Practica hasta dominar las palabras:</strong> un vendedor debe tener respuestas y cierres preparados, no improvisar constantemente.",
+                    "<strong>Pide la venta con seguridad:</strong> explicar no es suficiente; hay que conducir la conversación hacia una decisión."
                 ],
-                tablaTitulo: ["Técnica de Cierre", "Aplicación en Llamada"],
+                subBloques: [
+                    {
+                        titulo: "Su método: la ecuación del cierre",
+                        parrafos: [
+                            "Alex Dey plantea que el vendedor debe dominar tres habilidades: Prospectar - Sondear / Presentar - Integrar / Cerrar - Cerrar.",
+                            "Una de sus enseñanzas centrales es que el cierre no debe separarse de la presentación: comienza desde el primer momento en que se construye el argumento comercial."
+                        ]
+                    }
+                ],
+                tituloTablaSeccion: "Técnicas de cierre que debemos estudiar",
+                tablaTitulo: ["Técnica", "Aplicación"],
                 tablaFilas: [
-                    ["Doble alternativa", "Ofrecer dos opciones concretas para avanzar con la compra."],
+                    ["Doble alternativa", "Ofrecer dos opciones para avanzar con la compra."],
                     ["Cierre por conclusión", "Confirmar los puntos que el cliente ya aceptó."],
-                    ["Cierre por amarre", "Utilizar preguntas de confirmación durante la argumentación ('¿verdad que sí?')."],
-                    ["Cierre de Benjamin Franklin", "Ayudar al cliente indeciso a comparar ventajas frente a sus dudas."],
+                    ["Cierre por amarre", "Utilizar preguntas de confirmación durante la argumentación."],
+                    ["Cierre de Benjamin Franklin", "Ayudar al cliente indeciso a comparar ventajas y dudas."],
                     ["Cierre directo", "Solicitar claramente la decisión de compra."]
                 ],
-                ejemploCliente: "Lo voy a pensar.",
-                ejemploAsesor: "Claro, es importante tomar una buena decisión. Ya identificamos lo que necesitas y cómo podemos ayudarte. Lo que quiero evitar es que sigas aplazando algo que ya sabes que necesitas. ¿Cómo haces tus pagos por internet: con tarjeta Visa o Mastercard?",
-                reto: "Identifica cuántas veces presentas sin hacer precierres y practica tres cierres distintos hasta que fluyan naturalmente.",
-                frase: "“No basta con presentar y convencer; hay que saber cerrar.”"
+                ejemploCliente: "\"Lo voy a pensar\".",
+                ejemploAsesor: "\"Claro, es importante tomar una buena decisión. Ya identificamos lo que necesitas y cómo podemos ayudarte. Lo que quiero evitar es que sigas aplazando algo que ya sabes que lo necesitas. ¿Cómo haces tus pagos por internet con tarjeta Visa o Mastercard?\"",
+                reto: "Durante tus próximas llamadas, identifica cuántas veces haces la integración sin hacer pre cierres o cierres. Practica tres cierres distintos hasta que cerrar la venta sea parte natural de la conversación.",
+                frase: "Frase para recordar: \"No basta con presentar y convencer; hay que saber cerrar\"."
             },
             {
                 id: 13,
                 nombre: "Margarita Pasos",
-                enfoque: "Inteligencia emocional y vocación de servicio",
-                quienEs: "Entrenadora corporativa y mentora colombiana especializada en ventas, liderazgo e inteligencia emocional, colaboradora de Brian Tracy.",
+                initials: "MP",
+                foto: "img/autor-margarita-pasos.jpg",
+                enfoque: "Inteligencia emocional aplicada a las ventas",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Conferencista, entrenadora corporativa y mentora colombiana especializada en ventas, liderazgo, productividad e inteligencia emocional. Ha trabajado formando equipos comerciales y colaborado con Brian Tracy.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>Vender es servir:</strong> Estás ayudando al cliente a resolver una necesidad real.",
-                    "<strong>Desarrolla inteligencia emocional:</strong> Regula tus emociones para no transmitir inseguridad ni frustración.",
-                    "<strong>Trabaja tus creencias:</strong> Tu mentalidad sobre el dinero y el éxito se refleja en tu gestión.",
-                    "<strong>Conecta con empatía:</strong> Escucha, comprende y construye confianza.",
-                    "<strong>Asume responsabilidad:</strong> Analiza tus llamadas, corrige y mejora cada día."
+                    "<strong>Vender es servir:</strong> no estás simplemente ofreciendo un producto; estás ayudando a resolver una necesidad.",
+                    "<strong>Desarrolla inteligencia emocional:</strong> controla tus emociones para no transmitir inseguridad, frustración o desesperación durante la llamada.",
+                    "<strong>Trabaja tus creencias:</strong> la manera en que piensas sobre el dinero, el éxito y las ventas influye en tu comportamiento comercial.",
+                    "<strong>Conecta con empatía:</strong> escucha, comprende y construye relaciones de confianza.",
+                    "<strong>Asume responsabilidad por tus resultados:</strong> analiza tus errores, corrige y mejora continuamente."
                 ],
-                tablaTitulo: ["Enseñanza", "Acción del Asesor"],
+                subBloques: [
+                    {
+                        titulo: "Su enfoque: inteligencia emocional aplicada a las ventas",
+                        parrafos: ["Margarita destaca la importancia de reconocer y regular las emociones propias para relacionarse mejor con los demás y desempeñarse comercialmente."]
+                    }
+                ],
+                tituloTablaSeccion: "Aplicación práctica",
+                tablaTitulo: ["Enseñanza", "Acción del asesor"],
                 tablaFilas: [
                     ["Servicio", "Entender qué necesita resolver el cliente."],
-                    ["Autocontrol", "Mantener calma y seguridad ante clientes cortantes u objeciones."],
+                    ["Autocontrol", "Mantener seguridad ante las objeciones."],
                     ["Empatía", "Escuchar sin interrumpir ni discutir."],
                     ["Mentalidad", "No rendirse ante el primer rechazo."],
-                    ["Responsabilidad", "Revisar resultados y corregir hábitos."]
+                    ["Responsabilidad", "Revisar sus resultados y corregir hábitos."]
                 ],
-                ejemploCliente: "(Cliente responde de manera cortante o apresurada)",
-                ejemploAsesor: "Reacción inteligente: Mantener la calma, conservar un tono seguro y pausado, adaptar la comunicación sin tomarlo personal y reconducir hacia su necesidad.",
-                reto: "Evalúa en tus últimas cinco llamadas si mantuviste tu serenidad y liderazgo cuando el cliente dudó o fue cortante.",
-                frase: "“Un vendedor inteligente emocionalmente debe tener claro que lo que hace es resolver problemas a cambio de una ganancia.”"
+                ejemploCliente: "Un cliente responde de manera cortante:",
+                ejemploAsesor: "Reacción equivocada: el asesor pierde seguridad, acelera la llamada o se desanima. / Reacción inteligente: mantiene la calma, conserva un tono seguro y adapta su comunicación sin tomar la respuesta como algo personal.",
+                reto: "Recuerda tus últimas cinco llamadas e identifica cómo cambias de actitud cuando el cliente objeta, duda o rechaza la propuesta. Evalúa si conservas tu seguridad y capacidad de conducir la conversación.",
+                frase: "Frase para recordar: \"Un vendedor inteligente emocionalmente debe tener claro que lo que hace es resolver problemas a cambio de una ganancia\"."
             },
             {
                 id: 14,
                 nombre: "Marta Marcilla",
-                enfoque: "Entrenamiento diario y mentalidad inquebrantable",
-                quienEs: "Empresaria española, fundadora de Tsalach Real Estate y Marcilla Academy, referente en mentalidad comercial y disciplina de alto rendimiento.",
+                initials: "MM",
+                foto: "img/autor-marta-marcilla.jpg",
+                enfoque: "Mentalidad inquebrantable y habilidad de venta",
+                quienPregunta: "¿Quién es?",
+                quienEs: "Empresaria española, fundadora y CEO de Tsalach Real Estate. Comenzó como vendedora puerta a puerta y desarrolló su trayectoria en ventas, negociación, liderazgo y expansión empresarial. También creó Marcilla Academy para formar vendedores y emprendedores.",
+                tituloEnsenanzas: "Sus 5 grandes enseñanzas",
                 ensenanzas: [
-                    "<strong>La venta es una habilidad entrenable:</strong> Se aprende, se practica y se perfecciona todos los días.",
-                    "<strong>Mentalidad inquebrantable:</strong> No arrastres un rechazo de una llamada a la siguiente.",
-                    "<strong>Sal de tu zona de comodidad:</strong> Toma la iniciativa y busca oportunidades activamente.",
-                    "<strong>Seguridad comercial:</strong> Conoce lo que vendes y comunícalo con convicción.",
-                    "<strong>Exigencia personal:</strong> Fija metas altas y trabaja con disciplina."
+                    "<strong>La venta es una habilidad que se entrena:</strong> no basta con tener facilidad para hablar; hay que aprender, practicar y perfeccionar.",
+                    "<strong>Ten una mentalidad inquebrantable:</strong> no permitas que un rechazo determine tu actitud en la siguiente llamada.",
+                    "<strong>Sal de tu zona de comodidad:</strong> busca oportunidades, toma iniciativa y no esperes a que las ventas lleguen solas.",
+                    "<strong>Desarrolla seguridad comercial:</strong> conoce lo que vendes y comunica tu propuesta con convicción.",
+                    "<strong>No te conformes con resultados mediocres:</strong> establece objetivos exigentes y trabaja con disciplina para alcanzarlos."
                 ],
-                tablaTitulo: ["Enseñanza", "Acción del Asesor"],
+                subBloques: [
+                    {
+                        titulo: "Su enfoque: mentalidad y habilidad de venta",
+                        parrafos: ["Marta destaca dos pilares para crecer comercialmente: una mentalidad fuerte y el dominio de la venta como habilidad profesional."]
+                    }
+                ],
+                tituloTablaSeccion: "Aplicación práctica",
+                tablaTitulo: ["Enseñanza", "Acción del asesor"],
                 tablaFilas: [
                     ["Entrenamiento", "Practicar objeciones y cierres diariamente."],
                     ["Mentalidad", "No trasladar un rechazo a la siguiente llamada."],
@@ -3378,166 +3679,174 @@
                     ["Seguridad", "Argumentar con claridad y convicción."],
                     ["Disciplina", "Medir resultados y corregir errores."]
                 ],
-                ejemploCliente: "(Tras varias llamadas sin cierre en el turno)",
-                ejemploAsesor: "Mentalidad comercial: Revisar qué etapa falló (sondeo, valor o cierre), ajustar el argumento, recargar energía y encarar la siguiente llamada al 100%.",
-                reto: "Identifica hoy tu principal área de mejora comercial, enfócate en corregirla durante todo el turno y mide tu avance.",
-                frase: "“La venta es una habilidad que te da libertad.”"
+                ejemploCliente: "Un asesor realiza varias llamadas sin conseguir ventas:",
+                ejemploAsesor: "Mentalidad débil: empieza a pensar que los clientes no compran y pierde energía. / Mentalidad comercial: revisa qué está fallando, ajusta su argumento, fortalece sus cierres y enfrenta la siguiente llamada con seguridad.",
+                reto: "Durante una jornada, establece una meta personal de mejora: identifica tu principal debilidad comercial, trabaja en ella y mide si logras corregirla en tus llamadas.",
+                frase: "Frase para recordar: \"La venta es una habilidad que te da libertad\"."
             }
         ];
 
         const M3_TECNICAS_VENTA = [
             {
                 categoria: "Persuasión",
-                tag: "Pilar 1 • Influencia Ética",
-                titulo: "Persuasión Comercial",
-                descripcion: "Capacidad de influir positivamente en la decisión del cliente mediante argumentos claros, empatía y comprensión de sus necesidades, sin obligarlo ni hacer promesas engañosas.",
+                tag: "Pilar 1 • Persuasión",
+                titulo: "PERSUASIÓN",
+                descripcion: "La persuasión es la capacidad de influir en la decisión de una persona mediante argumentos, comunicación y comprensión de sus necesidades. Un buen vendedor no obliga al cliente a comprar: le ayuda a reconocer el valor de una solución y tomar una decisión informada.",
                 principios: [
-                    "<strong>Conocer antes de convencer:</strong> Identificar qué necesita, qué le preocupa y qué espera conseguir.",
-                    "<strong>Vender beneficios, no características:</strong> Explicar cómo responde a su necesidad.",
-                    "<strong>Conectar emocionalmente:</strong> Comprender el impacto del problema en su vida.",
-                    "<strong>Transmitir seguridad y confianza:</strong> Hablar con dominio y sin exageraciones.",
-                    "<strong>Conducir la decisión:</strong> Orientar siempre hacia el siguiente paso."
+                    "<strong>Conocer antes de convencer:</strong> identificar qué necesita, qué le preocupa y qué espera conseguir el cliente.",
+                    "<strong>Vender beneficios, no características:</strong> comunicar cómo la solución responde a su necesidad.",
+                    "<strong>Conectar emocionalmente:</strong> comprender qué impacto tiene el problema en la vida del cliente.",
+                    "<strong>Transmitir seguridad:</strong> hablar con claridad, convicción y dominio de la información.",
+                    "<strong>Generar confianza:</strong> evitar exageraciones, falsas promesas o información engañosa.",
+                    "<strong>Conducir la decisión:</strong> no limitarse a presentar el producto; orientar la conversación hacia el siguiente paso."
                 ],
                 herramientas: [
-                    ["Reciprocidad", "Aportar información útil y orientación valiosa antes de pedir la compra."],
-                    ["Prueba social", "Utilizar casos de éxito o experiencias reales para generar confianza."],
-                    ["Autoridad", "Demostrar dominio técnico del catálogo y recomendaciones de uso."],
-                    ["Contraste", "Ayudar a comparar alternativas y diferencias de valor."],
+                    ["Reciprocidad", "Aportar información útil que ayude al cliente a tomar una decisión."],
+                    ["Prueba social", "Utilizar testimonios, casos de éxito o tu propia historia para conectar."],
+                    ["Autoridad", "Demostrar conocimiento y dominio de la información."],
+                    ["Contraste", "Ayudar a comparar alternativas y comprender diferencias de valor."],
                     ["Conexión emocional", "Relacionar la solución con una necesidad expresada por el cliente."],
-                    ["Escasez real", "Comunicar promociones o descuentos válidos en esta llamada."],
-                    ["Preguntas persuasivas", "Guiar al cliente para que reconozca su necesidad y evalúe opciones."]
+                    ["Escasez real", "Comunicar promociones o disponibilidad limitada en esta llamada."],
+                    ["Preguntas persuasivas", "Utilizar preguntas que ayuden al cliente a reconocer su necesidad y evaluar alternativas."]
                 ],
+                herramientasExtra: "Herramientas de comunicación: Tono de voz firme y seguro • Escucha activa • Preguntas estratégicas • Argumentación personalizada • Lenguaje positivo y concreto • Pausas para permitir que el cliente procese la información.",
                 ejemplos: [
                     {
-                        situacion: "El cliente minimiza su necesidad",
-                        cliente: "Eso no es tan importante, puedo seguir así.",
-                        asesor: "Te entiendo. Sin embargo, quiero que tengas presente algo: cuando una situación empieza a afectar tu bienestar y tu tranquilidad, vale la pena prestarle atención. Por eso quiero que revisemos una alternativa que responda a lo que me acabas de contar."
+                        situacion: "Situación 1: El cliente no reconoce la importancia de resolver su necesidad",
+                        cliente: "«Eso no es tan importante, puedo seguir así».",
+                        asesor: "«Te entiendo. Sin embargo, quiero que tengas presente algo: cuando una situación empieza a afectar tu bienestar y tu tranquilidad, vale la pena prestarle atención. Por eso quiero que revisemos una alternativa que responda a lo que me acabas de contar»."
                     },
                     {
-                        situacion: "El cliente se enfoca solo en el precio",
-                        cliente: "Está muy caro.",
-                        asesor: "Comprendo que quieras cuidar tu dinero. Por eso no quiero que te fijes únicamente en el precio, sino en lo que te está costando no resolver esta situación hoy."
+                        situacion: "Situación 2: El cliente considera que el producto es costoso",
+                        cliente: "«Está muy caro».",
+                        asesor: "«Comprendo que quieras cuidar tu dinero. Por eso no quiero que te fijes únicamente en el precio, sino en lo que te está costando no resolver esta situación hoy»."
                     },
                     {
-                        situacion: "El cliente tiene dudas antes de comprar",
-                        cliente: "No estoy seguro de comprarlo.",
-                        asesor: "Es normal que quieras estar seguro. Vamos a resolver las dudas juntos y tomar la decisión correcta para ti y tu salud."
+                        situacion: "Situación 3: El cliente tiene dudas",
+                        cliente: "«No estoy seguro de comprarlo».",
+                        asesor: "«Es normal que quieras estar seguro. Vamos a resolver las dudas juntos y tomar la decisión correcta para ti y tu salud»."
                     }
                 ]
             },
             {
                 categoria: "Venta Consultiva",
-                tag: "Pilar 2 • Diagnóstico y Método SPIN",
-                titulo: "Venta Consultiva",
-                descripcion: "Enfoque en el que el asesor actúa como un orientador profesional: primero escucha e investiga la situación del cliente y luego diseña una recomendación personalizada.",
+                tag: "Pilar 2 • Venta Consultiva",
+                titulo: "VENTA CONSULTIVA",
+                descripcion: "La venta consultiva es un enfoque comercial en el que el asesor actúa como un orientador: primero comprende las necesidades del cliente y después presenta una solución adecuada.",
                 principios: [
-                    "<strong>Escuchar antes de ofrecer:</strong> Comprender el contexto completo antes de mencionar productos.",
-                    "<strong>Investigar necesidades:</strong> Detectar problemas, expectativas y prioridades.",
-                    "<strong>Preguntas estratégicas:</strong> Profundizar en lo que el cliente aún no ha expresado.",
-                    "<strong>Personalizar y aportar valor:</strong> Conectar cada beneficio con lo descubierto en el sondeo.",
-                    "<strong>Guiar la decisión:</strong> Acompañar desde el diagnóstico hasta el cierre."
+                    "<strong>Escuchar antes de ofrecer:</strong> comprender la situación del cliente antes de presentar un producto.",
+                    "<strong>Investigar necesidades:</strong> identificar problemas, expectativas y prioridades.",
+                    "<strong>Hacer preguntas estratégicas:</strong> profundizar para descubrir necesidades que el cliente no ha expresado claramente.",
+                    "<strong>Personalizar la propuesta:</strong> conectar la solución con la información obtenida durante el sondeo.",
+                    "<strong>Aportar valor:</strong> explicar por qué la alternativa puede responder a la necesidad identificada.",
+                    "<strong>Guiar la decisión:</strong> acompañar al cliente desde el reconocimiento de su necesidad hasta la decisión de compra."
                 ],
                 herramientas: [
-                    ["Preguntas abiertas", "Obtener información amplia sobre la situación actual del cliente."],
+                    ["Preguntas abiertas", "Obtener información amplia sobre la situación del cliente."],
                     ["Preguntas de profundización", "Descubrir causas, expectativas e impacto del problema."],
-                    ["Escucha activa", "Identificar datos clave sin interrumpir al cliente."],
-                    ["Método SPIN", "Explorar Situación, Problema, Implicaciones y Necesidad de solución."],
-                    ["Personalización", "Adaptar la argumentación exclusivamente a su caso."],
-                    ["Resumen de necesidades", "Confirmar que se comprendió correctamente lo que busca."],
-                    ["Recomendación consultiva", "Presentar una opción coherente con sus necesidades."]
+                    ["Escucha activa", "Identificar información importante y evitar interrumpir."],
+                    ["Método SPIN", "Explorar situación, problema, implicaciones y necesidad de solución."],
+                    ["Personalización", "Adaptar la argumentación a cada cliente."],
+                    ["Resumen de necesidades", "Confirmar que se comprendió correctamente lo que busca el cliente."],
+                    ["Recomendación consultiva", "Presentar una alternativa coherente con sus necesidades y características."]
                 ],
                 ejemplos: [
                     {
-                        situacion: "Necesidad general (Indagación de frecuencia y tiempo)",
-                        cliente: "Quiero mejorar mi energía. -> (Tardes)",
-                        asesor: "Claro. Cuéntame, ¿en qué momentos del día sientes más esa falta de energía? ... Entiendo. ¿Desde hace cuánto tiempo vienes experimentando esa situación?"
+                        situacion: "Situación 1: El cliente expresa una necesidad general",
+                        cliente: "«Quiero mejorar mi energía». -> «Principalmente en las tardes».",
+                        asesor: "«Claro. Cuéntame, ¿en qué momentos del día sientes más esa falta de energía?» ... «Entiendo. ¿Desde hace cuánto tiempo vienes experimentando esa situación?»"
                     },
                     {
-                        situacion: "Implicaciones del problema (SPIN)",
-                        cliente: "Últimamente no descanso bien.",
-                        asesor: "¿Y cómo está afectando eso tu rutina durante el día? ¿Sientes cansancio, falta de concentración o dificultad para realizar tus actividades?"
+                        situacion: "Situación 2: El cliente no identifica el impacto de su problema",
+                        cliente: "«Últimamente no descanso bien».",
+                        asesor: "«¿Y cómo está afectando eso tu rutina durante el día? ¿Sientes cansancio, falta de concentración o dificultad para realizar tus actividades?»"
                     },
                     {
-                        situacion: "Presentación personalizada tras el sondeo",
-                        cliente: "(Tras confirmar que desea recuperar su energía diaria)",
-                        asesor: "Por lo que me has contado, entiendo que tu principal preocupación es recuperar tu energía durante el día. Voy a explicarte qué alternativas tenemos, cómo funcionan y cuál podría ajustarse mejor a tus necesidades."
+                        situacion: "Situación 3: Presentación personalizada",
+                        cliente: "(Tras el sondeo de energía)",
+                        asesor: "«Por lo que me has contado, entiendo que tu principal preocupación es recuperar tu energía durante el día. Voy a explicarte qué alternativas tenemos, cómo funcionan y cuál podría ajustarse mejor a tus necesidades»."
                     }
                 ]
             },
             {
                 categoria: "Psicología del Consumidor",
-                tag: "Pilar 3 • Comportamiento de Compra",
-                titulo: "Psicología del Consumidor",
-                descripcion: "Comprender cómo piensa, siente y decide el comprador permite anticipar miedos, reducir la incertidumbre y construir una percepción de valor superior.",
+                tag: "Pilar 3 • Psicología del Consumidor",
+                titulo: "PSICOLOGÍA DEL CONSUMIDOR",
+                descripcion: "La psicología del consumidor estudia cómo las personas piensan, sienten y toman decisiones al momento de comprar. Comprender estos comportamientos permite identificar qué motiva al cliente, qué genera confianza y qué factores pueden dificultar su decisión.",
                 principios: [
-                    "<strong>Motivaciones de compra:</strong> Compran para resolver problemas, satisfacer necesidades o lograr objetivos.",
-                    "<strong>Emoción y razón:</strong> Las emociones impulsan el deseo; los argumentos lógicos justifican la compra.",
-                    "<strong>Percepción de valor:</strong> Evalúan si los beneficios superan el dinero invertido.",
-                    "<strong>Confianza y miedo a equivocarse:</strong> Experiencias previas negativas generan cautela y postergación.",
-                    "<strong>Percepción de urgencia:</strong> Las prioridades personales definen cuándo actúan."
+                    "<strong>Motivaciones de compra:</strong> las personas compran para satisfacer necesidades, resolver problemas o alcanzar objetivos.",
+                    "<strong>Emoción y razón:</strong> las emociones influyen en las decisiones, mientras que la información y los argumentos ayudan a justificarlas.",
+                    "<strong>Percepción de valor:</strong> el cliente evalúa si lo que recibe corresponde con el dinero que invierte.",
+                    "<strong>Confianza:</strong> la credibilidad del asesor, la empresa y el producto influye en la decisión.",
+                    "<strong>Miedo a equivocarse:</strong> algunos clientes postergan la compra porque temen perder dinero o tomar una mala decisión.",
+                    "<strong>Experiencias anteriores:</strong> las compras que no cumplieron sus expectativas pueden generar resistencia frente a nuevas ofertas.",
+                    "<strong>Percepción de urgencia:</strong> las prioridades y circunstancias personales influyen en el momento en que alguien decide comprar."
                 ],
                 herramientas: [
-                    ["Identificación de motivaciones", "Descubrir qué resultado espera conseguir el cliente."],
-                    ["Detección de barreras", "Identificar miedos, dudas o malas experiencias previas."],
-                    ["Anclaje de valor", "Presentar primero el valor completo antes de mencionar el precio."],
-                    ["Prueba social", "Compartir experiencias positivas de otros compradores para dar seguridad."],
-                    ["Reducción de incertidumbre", "Explicar con claridad producto, proceso de compra, pago y envío."],
-                    ["Personalización emocional", "Conectar la propuesta con sus prioridades personales."],
-                    ["Contraste de alternativas", "Comparar opciones disponibles (tratamiento inicial vs. tratamiento completo)."]
+                    ["Identificación de motivaciones", "Descubrir qué espera conseguir el cliente."],
+                    ["Detección de barreras", "Identificar miedos, dudas y experiencias negativas."],
+                    ["Anclaje de valor", "Presentar primero el valor de la solución antes de abordar su precio."],
+                    ["Prueba social", "Hablar de experiencias de otros compradores y las tuyas para conectar."],
+                    ["Reducción de incertidumbre", "Explicar claramente el producto, el proceso de compra y las condiciones."],
+                    ["Personalización emocional", "Relacionar la propuesta con las prioridades expresadas por el cliente."],
+                    ["Contraste de alternativas", "Ayudar al cliente a comparar opciones disponibles como un tratamiento inicial o un tratamiento completo."]
                 ],
                 ejemplos: [
                     {
-                        situacion: "Miedo a perder dinero por mala experiencia previa",
-                        cliente: "Ya compré algo parecido y no me funcionó.",
-                        asesor: "Comprendo tu desconfianza, especialmente después de esa experiencia. Antes de recomendarte una alternativa, quiero entender qué utilizaste y qué resultados esperabas obtener."
+                        situacion: "Situación 1: El cliente teme perder su dinero",
+                        cliente: "«Ya compré algo parecido y no me funcionó».",
+                        asesor: "«Comprendo tu desconfianza, especialmente después de esa experiencia. Antes de recomendarte una alternativa, quiero entender qué utilizaste y qué resultados esperabas obtener»."
                     },
                     {
-                        situacion: "Postergación de la compra",
-                        cliente: "Lo quiero para el otro mes.",
-                        asesor: "Te entiendo. Quiero comprender algo: ¿qué te hace pensar que el próximo mes será un mejor momento para comenzar?"
+                        situacion: "Situación 2: El cliente posterga la compra",
+                        cliente: "«Lo quiero para el otro mes».",
+                        asesor: "«Te entiendo. Quiero comprender algo: ¿qué te hace pensar que el próximo mes será un mejor momento para comenzar?»"
                     },
                     {
-                        situacion: "Comparación enfocada solo en precio",
-                        cliente: "En otro lugar lo consigo más barato.",
-                        asesor: "Es válido comparar precios. Sin embargo, también es importante revisar qué estás adquiriendo, qué incluye la compra y que realmente empecemos a solucionar esta situación."
+                        situacion: "Situación 3: El cliente compara únicamente precios",
+                        cliente: "«En otro lugar lo consigo más barato».",
+                        asesor: "«Es válido comparar precios. Sin embargo, también es importante revisar qué estás adquiriendo, qué incluye la compra y que realmente empecemos a solucionar esta situación»."
                     }
                 ]
             },
             {
                 categoria: "Técnicas de Negociación",
-                tag: "Pilar 4 • Acuerdos y Cierre Rentable",
-                titulo: "Técnicas de Negociación",
-                descripcion: "Proceso para alcanzar un acuerdo de compra que resuelva la necesidad del cliente y respete las condiciones comerciales de Contacto Vital sin ceder margen innecesariamente.",
+                tag: "Pilar 4 • Técnicas de Negociación",
+                titulo: "TÉCNICAS DE NEGOCIACIÓN",
+                descripcion: "La negociación comercial es el proceso mediante el cual el asesor y el cliente buscan llegar a un acuerdo de compra que responda a las necesidades del cliente y respete las condiciones comerciales de la empresa.",
                 principios: [
-                    "<strong>Defender el valor antes de dar descuentos:</strong> No ceder precio antes de entender la objeción.",
-                    "<strong>Escuchar antes de negociar:</strong> Identificar la barrera real de avance.",
-                    "<strong>Centrarse en soluciones:</strong> Buscar alternativas viables manteniendo el control.",
-                    "<strong>Acuerdos claros y cierre inmediato:</strong> Confirmar producto, precio, pago y envío apenas acepte."
+                    "<strong>Conocer el valor de lo que vendes:</strong> dominar la propuesta para defender su valor sin recurrir inmediatamente a descuentos.",
+                    "<strong>Escuchar antes de negociar:</strong> identificar qué está impidiendo que el cliente avance con la compra.",
+                    "<strong>Centrarse en soluciones:</strong> buscar alternativas que permitan avanzar sin perder de vista las necesidades del cliente.",
+                    "<strong>No ceder demasiado rápido:</strong> evitar ofrecer descuentos o beneficios adicionales antes de comprender la objeción.",
+                    "<strong>Mantener el control de la conversación:</strong> orientar el diálogo con seguridad, argumentos y preguntas estratégicas.",
+                    "<strong>Buscar acuerdos claros:</strong> confirmar producto, precio, condiciones, medio de pago y entrega.",
+                    "<strong>Saber cuándo cerrar:</strong> cuando el cliente acepta las condiciones, avanzar directamente con la compra."
                 ],
                 herramientas: [
-                    ["Negociación por valor", "Defender los beneficios y alcance del tratamiento antes de discutir cifras."],
-                    ["Intercambio de condiciones", "Si se ofrece una alternativa autorizada, dejar claro qué implica."],
+                    ["Negociación por valor", "Defender los beneficios y el valor de la propuesta antes de discutir el precio."],
+                    ["Intercambio de condiciones", "Si se ofrece una alternativa comercial autorizada, establecer claramente qué implica."],
                     ["Doble alternativa", "Presentar dos opciones válidas para facilitar la decisión."],
-                    ["Cierre asumido", "Una vez aceptada la propuesta, avanzar directo al registro de datos."],
-                    ["Manejo de concesiones", "Usar únicamente beneficios autorizados bajo condiciones claras."],
-                    ["Reencuadre de objeciones", "Cambiar el enfoque hacia la verdadera preocupación del cliente."],
-                    ["Acuerdo progresivo", "Confirmar puntos ya aceptados y avanzar hacia los pendientes."]
+                    ["Cierre asumido", "Una vez aceptada la propuesta, avanzar con el siguiente paso de compra."],
+                    ["Manejo de concesiones", "Utilizar únicamente descuentos o beneficios autorizados y bajo condiciones claras."],
+                    ["Reencuadre de objeciones", "Cambiar el enfoque de la conversación para abordar la verdadera preocupación del cliente."],
+                    ["Acuerdo progresivo", "Confirmar los puntos aceptados y avanzar hacia los pendientes."]
                 ],
                 ejemplos: [
                     {
-                        situacion: "El cliente solicita descuento inmediato",
-                        cliente: "Si me baja el precio, se lo compro.",
-                        asesor: "Te entiendo, quieres aprovechar al máximo tu inversión. Antes de revisar las opciones disponibles, quiero que tengas claro qué incluye tu compra y cómo responde a lo que necesitas."
+                        situacion: "Situación 1: El cliente pide un descuento",
+                        cliente: "«Si me baja el precio, se lo compro».",
+                        asesor: "«Te entiendo, quieres aprovechar al máximo tu inversión. Antes de revisar las opciones disponibles, quiero que tengas claro qué incluye tu compra y cómo responde a lo que necesitas»."
                     },
                     {
-                        situacion: "Negociación por disponibilidad de efectivo",
-                        cliente: "No tengo todo ese dinero.",
-                        asesor: "Comprendo. Revisemos: ¿cuánto te hace falta para llegar a los 400 USD? Podemos revisar la opción de que me pagues el 50% hoy y 50% el día que recibas el tratamiento."
+                        situacion: "Situación 2: El cliente dice que no tiene dinero suficiente",
+                        cliente: "«No tengo todo ese dinero».",
+                        asesor: "«Comprendo. Revisemos ¿cuánto te hace falta para llegar a los 400 USD? Podemos revisar la opción de que me pagues el 50% hoy y 50% el día que recibas el tratamiento»."
                     },
                     {
-                        situacion: "Cliente interesado que duda en dar el sí final",
-                        cliente: "Bueno, déjeme pensarlo.",
-                        asesor: "Claro. Ya revisamos lo que necesitas y la alternativa que te propuse. Podemos completar el pedido ahora y dejar de aplazar una situación que con el tiempo se puede ir agravando. ¿Realizamos el pago con tarjeta o Zelle?"
+                        situacion: "Situación 3: El cliente está interesado, pero no decide",
+                        cliente: "«Bueno, déjeme pensarlo».",
+                        asesor: "«Claro. Ya revisamos lo que necesitas y la alternativa que te propuse. Podemos completar el pedido ahora y dejar de aplazar una situación que con el tiempo se puede ir agravando. ¿Realizamos el pago con tarjeta o Zelle?»"
                     }
                 ]
             }
@@ -4024,7 +4333,6 @@
             let selectedMentorId = 1;
             let activeTechCat = 'todos';
 
-            // Cambio entre subcategorías del Módulo 3
             m3CategoryTabs.forEach(function (tab) {
                 tab.addEventListener('click', function () {
                     const target = tab.getAttribute('data-m3panel');
@@ -4106,40 +4414,56 @@
                 updateChecklistScore();
             });
 
-            // 2. Renderizar Grandes Vendedores (14 Referentes)
+            // 2. Renderizar Grandes Vendedores (14 Referentes con texto literal y espacio de foto)
             function renderMentorDetail(mentor) {
                 if (!mentor) {
                     mentorDetailEl.innerHTML = `<p style="color:var(--text-muted); margin:0;">Selecciona un referente comercial de la lista para estudiar sus principios y aplicación en Contacto Vital.</p>`;
                     return;
                 }
 
+                const subBloquesHTML = (mentor.subBloques || []).map(sb => `
+                    <div class="mentor-extra-block">
+                        <span class="arg-step-title" style="color:var(--accent);">${sb.titulo}</span>
+                        ${(sb.parrafos || []).map(p => `<p class="arg-step-text">${p}</p>`).join('')}
+                        ${sb.lista ? `<ul class="m3-bullet-list">${sb.lista.map(li => `<li>${li}</li>`).join('')}</ul>` : ''}
+                    </div>
+                `).join('');
+
                 mentorDetailEl.innerHTML = `
                     <div class="obj-detail-header">
                         <div>
                             <span class="obj-detail-tag">Referente #${mentor.id} • ${mentor.enfoque}</span>
-                            <h2 class="obj-detail-title">${mentor.nombre}</h2>
+                            <h2 class="obj-detail-title">${mentor.nombre} - ${mentor.enfoque}</h2>
                         </div>
                         <div class="copy-actions-row">
-                            <button type="button" class="copy-btn" id="btn-copy-mentor-script">📋 Copiar ejemplo de respuesta</button>
+                            <button type="button" class="copy-btn" id="btn-copy-mentor-script">📋 Copiar ejemplo práctico</button>
                         </div>
                     </div>
 
-                    <div class="arg-step">
-                        <span class="arg-step-title">👤 ¿Quién es y cuál es su filosofía?</span>
-                        <p class="arg-step-text">${mentor.quienEs}</p>
+                    <div class="mentor-bio-top">
+                        <div class="mentor-photo-slot has-photo" id="mentor-photo-container">
+                            <img src="${mentor.foto}" alt="Foto de ${mentor.nombre}"
+                                 onerror="this.parentElement.classList.remove('has-photo'); this.outerHTML='<div class=\\'mentor-photo-placeholder\\'><div class=\\'mentor-initials\\'>${mentor.initials}</div><span class=\\'mentor-photo-hint\\'>Espacio foto:<br>${mentor.foto}</span></div>';">
+                        </div>
+                        <div style="flex:1; min-width:0;">
+                            <span class="arg-step-title">👤 ${mentor.quienPregunta}</span>
+                            <p class="arg-step-text">${mentor.quienEs}</p>
+                        </div>
                     </div>
 
                     <div class="argumento-container">
                         <div class="argumento-header-label">
-                            <span>📌 Sus 5 Grandes Enseñanzas</span>
+                            <span>📌 ${mentor.tituloEnsenanzas}</span>
                         </div>
                         <ul class="m3-bullet-list">
                             ${mentor.ensenanzas.map(item => `<li>${item}</li>`).join('')}
                         </ul>
                     </div>
 
+                    ${subBloquesHTML}
+
                     <div>
-                        <span class="arg-step-title" style="margin-bottom:8px;">🔄 Adaptación Práctica a Contacto Vital</span>
+                        <span class="arg-step-title" style="margin-bottom:8px;">🔄 ${mentor.tituloTablaSeccion}</span>
                         <div class="m3-table-wrapper">
                             <table class="m3-data-table">
                                 <thead>
@@ -4156,17 +4480,18 @@
                     </div>
 
                     <div class="m3-dialogue-box">
-                        <span class="arg-step-title">💬 Ejemplo Práctico en Llamada</span>
-                        <p class="m3-dialogue-line"><span class="m3-role-client">Cliente:</span> "${mentor.ejemploCliente}"</p>
-                        <p class="m3-dialogue-line"><span class="m3-role-advisor">Asesor:</span> "${mentor.ejemploAsesor}"</p>
+                        <span class="arg-step-title">💬 Ejemplo práctico</span>
+                        <p class="m3-dialogue-line"><span class="m3-role-client">Cliente:</span> ${mentor.ejemploCliente}</p>
+                        <p class="m3-dialogue-line"><span class="m3-role-advisor">Asesor:</span> ${mentor.ejemploAsesor}</p>
+                        ${mentor.leccion ? `<p class="m3-dialogue-line" style="margin-top:4px; padding-top:8px; border-top:1px dashed var(--border-color);"><strong>La lección:</strong> ${mentor.leccion}</p>` : ''}
                     </div>
 
                     <div class="m3-warning-callout">
-                        <strong>🎯 Reto Comercial:</strong> ${mentor.reto}
+                        <strong>🎯 Reto comercial:</strong> ${mentor.reto}
                     </div>
 
                     <div class="cierre-container">
-                        <div class="cierre-header-label"><span>💡 Frase para Recordar</span></div>
+                        <div class="cierre-header-label"><span>💡 Sabiduría Comercial</span></div>
                         <p class="cierre-script-text">${mentor.frase}</p>
                     </div>
                 `;
@@ -4182,7 +4507,7 @@
 
                 const filtered = M3_GRANDES_VENDEDORES.filter(function (m) {
                     if (tokens.length === 0) return true;
-                    const text = normalize(`${m.nombre} ${m.enfoque} ${m.quienEs} ${m.ensenanzas.join(' ')} ${m.tablaFilas.flat().join(' ')} ${m.ejemploCliente} ${m.ejemploAsesor}`);
+                    const text = normalize(`${m.nombre} ${m.enfoque} ${m.quienEs} ${m.ensenanzas.join(' ')} ${m.tablaFilas.flat().join(' ')} ${m.ejemploCliente} ${m.ejemploAsesor} ${m.reto} ${m.frase}`);
                     return tokens.every(t => text.includes(t));
                 });
 
@@ -4204,9 +4529,11 @@
                     btn.className = 'objection-item-btn' + (m.id === selectedMentorId ? ' active' : '');
                     btn.innerHTML = `
                         <span class="obj-left-label">
-                            <span class="obj-num-badge">${m.id}</span>
+                            <span class="mentor-list-avatar">
+                                <img src="${m.foto}" alt="${m.nombre}" onerror="this.outerHTML='${m.initials}';">
+                            </span>
                             <span>
-                                <strong>${m.nombre}</strong>
+                                <strong>${m.id}. ${m.nombre}</strong>
                                 <span class="mentor-focus-pill">${m.enfoque}</span>
                             </span>
                         </span>
@@ -4232,7 +4559,7 @@
                     const matchesCat = activeTechCat === 'todos' || t.categoria === activeTechCat;
                     if (!matchesCat) return false;
                     if (tokens.length === 0) return true;
-                    const text = normalize(`${t.categoria} ${t.titulo} ${t.descripcion} ${t.principios.join(' ')} ${t.herramientas.flat().join(' ')} ${t.ejemplos.map(e => e.situacion + ' ' + e.cliente + ' ' + e.asesor).join(' ')}`);
+                    const text = normalize(`${t.categoria} ${t.titulo} ${t.descripcion} ${t.principios.join(' ')} ${t.herramientas.flat().join(' ')} ${t.herramientasExtra || ''} ${t.ejemplos.map(e => e.situacion + ' ' + e.cliente + ' ' + e.asesor).join(' ')}`);
                     return tokens.every(tok => text.includes(tok));
                 });
 
@@ -4257,20 +4584,20 @@
 
                         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:18px;">
                             <div>
-                                <span class="arg-step-title" style="margin-bottom:8px;">📌 Principios Fundamentales</span>
+                                <span class="arg-step-title" style="margin-bottom:8px;">📌 Principios fundamentales</span>
                                 <ul class="m3-bullet-list">
                                     ${t.principios.map(p => `<li>${p}</li>`).join('')}
                                 </ul>
                             </div>
 
                             <div>
-                                <span class="arg-step-title" style="margin-bottom:8px;">🛠️ Técnicas y Herramientas Aplicables</span>
+                                <span class="arg-step-title" style="margin-bottom:8px;">🛠️ Técnicas y herramientas</span>
                                 <div class="m3-table-wrapper">
                                     <table class="m3-data-table">
                                         <thead>
                                             <tr>
                                                 <th>Técnica</th>
-                                                <th>¿Cómo funciona / Aplicación?</th>
+                                                <th>¿Cómo funciona? / Aplicación</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -4278,18 +4605,19 @@
                                         </tbody>
                                     </table>
                                 </div>
+                                ${t.herramientasExtra ? `<div class="m3-warning-callout" style="margin-top:10px;">${t.herramientasExtra}</div>` : ''}
                             </div>
                         </div>
 
                         <div>
-                            <span class="arg-step-title" style="margin-bottom:10px;">📞 Ejemplos de Aplicación en Llamadas</span>
+                            <span class="arg-step-title" style="margin-bottom:10px;">📞 Ejemplos de aplicación en llamadas</span>
                             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap:14px;">
-                                ${t.ejemplos.map((ej, idx) => `
+                                ${t.ejemplos.map(ej => `
                                     <div class="m3-dialogue-box" style="justify-content:space-between;">
                                         <div>
                                             <span class="uso-badge uso-inmediato" style="margin-bottom:8px;">${ej.situacion}</span>
-                                            <p class="m3-dialogue-line" style="margin-bottom:6px;"><span class="m3-role-client">Cliente:</span> "${ej.cliente}"</p>
-                                            <p class="m3-dialogue-line"><span class="m3-role-advisor">Asesor:</span> "${ej.asesor}"</p>
+                                            <p class="m3-dialogue-line" style="margin-bottom:6px;"><span class="m3-role-client">Cliente:</span> ${ej.cliente}</p>
+                                            <p class="m3-dialogue-line"><span class="m3-role-advisor">Asesor:</span> ${ej.asesor}</p>
                                         </div>
                                         <button type="button" class="copy-btn m3-copy-ex-btn" data-script="${ej.asesor.replace(/"/g, '"')}" style="align-self:flex-end; margin-top:6px;">📋 Copiar respuesta</button>
                                     </div>
