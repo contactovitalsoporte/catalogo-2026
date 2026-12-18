@@ -48,9 +48,7 @@
             z-index: 1;
         }
 
-        /* ==========================================
-           ENCABEZADO Y BOTÓN DE ANUNCIOS
-           ========================================== */
+        /* ENCABEZADO Y BOTÓN DE ANUNCIOS */
         .wiki-header {
             display: flex;
             justify-content: space-between;
@@ -170,9 +168,7 @@
             gap: 8px;
         }
 
-        /* ==========================================
-           MODAL EMERGENTE DE ANUNCIOS (CARRUSEL)
-           ========================================== */
+        /* MODAL EMERGENTE DE ANUNCIOS */
         .anuncios-modal-backdrop {
             display: none;
             position: fixed;
@@ -324,9 +320,7 @@
             background: #ffffff;
         }
 
-        /* ==========================================
-           NAVEGACIÓN MÓDULO 1 / MÓDULO 2 / MÓDULO 3
-           ========================================== */
+        /* NAVEGACIÓN MÓDULO 1 / 2 / 3 */
         .module-nav-bar {
             display: flex;
             align-items: center;
@@ -391,9 +385,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ==========================================
-           BÚSQUEDA Y FILTROS INTELIGENTES COMPARTIDOS
-           ========================================== */
+        /* BÚSQUEDA Y FILTROS */
         .search-hub {
             background: rgba(255, 255, 255, 0.96);
             padding: 18px 20px;
@@ -598,9 +590,7 @@
 
         .precautions-protocol-banner.visible { display: block; }
 
-        /* ==========================================
-           FICHAS DE PRODUCTOS (MÓDULO 1)
-           ========================================== */
+        /* FICHAS DE PRODUCTOS (MÓDULO 1) */
         .wiki-section { margin-bottom: 42px; }
 
         .section-title {
@@ -771,9 +761,7 @@
         .empty-catalog-state h3 { margin: 0 0 8px; color: var(--primary); }
         .empty-catalog-state p { margin: 0 0 16px; color: var(--text-muted); }
 
-        /* ==========================================
-           SUBNAVEGACIÓN Y WORKSPACE (MÓDULOS 2 Y 3)
-           ========================================== */
+        /* SUBNAVEGACIÓN Y WORKSPACE (MÓDULOS 2 Y 3) */
         .module2-subnav {
             display: flex;
             align-items: center;
@@ -895,16 +883,6 @@
         .objection-item-btn.active .obj-num-badge {
             background: rgba(255, 255, 255, 0.22);
             color: #ffffff;
-        }
-
-        .obj-status-pill {
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 999px;
-            background: #fef3c7;
-            color: #92400e;
-            flex-shrink: 0;
         }
 
         .objection-detail-card {
@@ -1058,16 +1036,6 @@
             color: #064e3b;
         }
 
-        .pending-notice-box {
-            background: #fffbeb;
-            border: 1px dashed #f59e0b;
-            border-radius: 12px;
-            padding: 16px;
-            color: #92400e;
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
-
         .closings-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
@@ -1132,9 +1100,7 @@
             margin: 0;
         }
 
-        /* ==========================================
-           MÓDULO 3: APRENDE A VENDER Y FOTOS DE AUTORES
-           ========================================== */
+        /* MÓDULO 3: APRENDE A VENDER Y FOTOS DE AUTORES */
         .m3-hero-banner {
             background: linear-gradient(135deg, #10233f 0%, #1d78f2 100%);
             color: #ffffff;
@@ -1149,9 +1115,7 @@
             flex-wrap: wrap;
         }
 
-        .m3-hero-content {
-            flex: 1 1 540px;
-        }
+        .m3-hero-content { flex: 1 1 540px; }
 
         .m3-hero-badge {
             display: inline-flex;
@@ -1275,9 +1239,7 @@
             color: var(--text-main);
         }
 
-        .m3-bullet-list li strong {
-            color: var(--primary);
-        }
+        .m3-bullet-list li strong { color: var(--primary); }
 
         .m3-quote-callout {
             background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
@@ -1303,7 +1265,6 @@
             line-height: 1.48;
         }
 
-        /* Estilos del espacio fotográfico de los 14 autores */
         .mentor-bio-top {
             display: flex;
             gap: 18px;
@@ -1412,7 +1373,6 @@
             gap: 8px;
         }
 
-        /* Checklist interactivo post-llamada */
         .m3-checklist-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -1466,7 +1426,6 @@
             padding: 12px 16px;
         }
 
-        /* Tablas de adaptación / herramientas en Módulo 3 */
         .m3-table-wrapper {
             overflow-x: auto;
             border: 1px solid var(--border-color);
@@ -1519,15 +1478,8 @@
             line-height: 1.5;
         }
 
-        .m3-role-client {
-            font-weight: 800;
-            color: #b45309;
-        }
-
-        .m3-role-advisor {
-            font-weight: 800;
-            color: #047857;
-        }
+        .m3-role-client { font-weight: 800; color: #b45309; }
+        .m3-role-advisor { font-weight: 800; color: #047857; }
 
         .mentor-focus-pill {
             font-size: 0.74rem;
@@ -1635,7 +1587,6 @@
         <!-- ============================================================ -->
         <div id="module-1" class="module-view active">
 
-            <!-- BUSCADOR INTELIGENTE PRIORITARIO -->
             <section class="search-hub" aria-label="Búsqueda inteligente y filtros de catálogo">
                 <div class="catalog-toolbar" role="search">
                     <label class="search-label" for="product-search">
@@ -1657,7 +1608,6 @@
                     </div>
                 </div>
 
-                <!-- Filtros rápidos por necesidad del cliente -->
                 <div class="quick-filters-bar" role="group" aria-label="Filtros rápidos por necesidad del cliente">
                     <span class="filters-title">Necesidad / Uso:</span>
                     <button type="button" class="filter-chip" data-filter="inmediato">⚡ Efecto inmediato / uso ocasional</button>
@@ -1669,14 +1619,12 @@
                     <button type="button" class="filter-chip" data-filter="precauciones">⚠️ Consultar precauciones</button>
                 </div>
 
-                <!-- Protocolo comercial al activar filtro de precauciones -->
                 <div class="precautions-protocol-banner" id="precautions-banner" role="alert">
                     <strong>⚠️ Protocolo Comercial de Precauciones Activo:</strong>
                     Verifica antes de recomendar: (1) Hipertensión arterial no controlada, cardiopatías o uso de nitratos/vasodilatadores; (2) No exceder la dosis máxima indicada en ficha; (3) En tópicos retardantes o con anestésicos locales, indicar lavado previo si habrá contacto oral; (4) En dispositivos de vacío o anillos, respetar tiempos máximos de sesión.
                 </div>
             </section>
 
-            <!-- MENSAJE DE ESTADO VACÍO DEL CATÁLOGO -->
             <div class="empty-catalog-state" id="empty-state" role="status" aria-live="polite">
                 <h3>No se encontraron productos con esos criterios</h3>
                 <p id="empty-state-detail">Intenta con otro término relacionado o restablece los filtros activos para volver al catálogo completo.</p>
@@ -1690,8 +1638,6 @@
                     <span class="section-counter"></span>
                 </h2>
                 <div class="productos-grid">
-
-                    <!-- POTENZIA HONEY -->
                     <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="potensia potencia miel honey sobre sachet ereccion libido pump rendimiento sexual viagra natural">
                         <div class="producto-img-container"><img src="img/potenziahoney.png" alt="POTENZIA HONEY"></div>
                         <div class="producto-info">
@@ -1710,7 +1656,6 @@
                         </div>
                     </div>
 
-                    <!-- MACA CAPS -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="maca peruana capsulas energia fatiga cansancio vitalidad hormonal libido deseo">
                         <div class="producto-img-container"><img src="img/maca.png" alt="MACA CAPS"></div>
                         <div class="producto-info">
@@ -1725,7 +1670,6 @@
                         </div>
                     </div>
 
-                    <!-- TIGER / VIGRA VEGETAL -->
                     <div class="producto-card" data-categories="inmediato precauciones" data-keywords="viagra vigra tiger vegetal ereccion firmeza inmediato potencia sildenafil natural">
                         <div class="producto-img-container"><img src="img/tigervegetal.png" alt="TIGER VEGETAL"></div>
                         <div class="producto-info">
@@ -1743,7 +1687,6 @@
                         </div>
                     </div>
 
-                    <!-- DIA B-T CAPS -->
                     <div class="producto-card" data-categories="diario precauciones" data-keywords="diabet diabetes azucar glucosa insulina metabolismo glicemia">
                         <div class="producto-img-container"><img src="img/diab-t.png" alt="DIA B-T CAPS"></div>
                         <div class="producto-info">
@@ -1761,7 +1704,6 @@
                         </div>
                     </div>
 
-                    <!-- HGH CV -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="hgh hormona crecimiento masa muscular regeneracion vitalidad gimnasio">
                         <div class="producto-img-container"><img src="img/hghcv.png" alt="HGH CV"></div>
                         <div class="producto-info">
@@ -1776,7 +1718,6 @@
                         </div>
                     </div>
 
-                    <!-- SLIM BURNER -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="slim burner bajar peso quemador grasa metabolismo higado adelgazar">
                         <div class="producto-img-container"><img src="img/slimburner.png" alt="SLIM BURNER"></div>
                         <div class="producto-info">
@@ -1790,7 +1731,6 @@
                         </div>
                     </div>
 
-                    <!-- PROSTA VITAL -->
                     <div class="producto-card" data-categories="diario prostata" data-keywords="prosta vital prostata orinar miccion inflamacion vejiga flujo urinario">
                         <div class="producto-img-container"><img src="img/prostavital.png" alt="PROSTA VITAL"></div>
                         <div class="producto-info">
@@ -1805,7 +1745,6 @@
                         </div>
                     </div>
 
-                    <!-- TESTO VITAL -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="testo vital testosterona libido deseo sexual circulacion rendimiento">
                         <div class="producto-img-container"><img src="img/testovital.png" alt="TESTO VITAL"></div>
                         <div class="producto-info">
@@ -1820,7 +1759,6 @@
                         </div>
                     </div>
 
-                    <!-- VIGOR VITAL -->
                     <div class="producto-card" data-categories="diario prostata energia" data-keywords="vigor vital prostata testosterona vitalidad conductos limpieza masculina">
                         <div class="producto-img-container"><img src="img/vigorvital.png" alt="VIGOR VITAL"></div>
                         <div class="producto-info">
@@ -1835,7 +1773,6 @@
                         </div>
                     </div>
 
-                    <!-- CREATINE GUMMIES -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="creatina gomitas gummies fuerza potencia muscular deporte gimnasio energia">
                         <div class="producto-img-container"><img src="img/creatinegummies.png" alt="CREATINE GUMMIES"></div>
                         <div class="producto-info">
@@ -1849,7 +1786,6 @@
                         </div>
                     </div>
 
-                    <!-- VIAX 4MEN -->
                     <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="viax 4men viagra ereccion libido inmediato potencia">
                         <div class="producto-img-container"><img src="img/viax4men.png" alt="VIAX 4MEN"></div>
                         <div class="producto-info">
@@ -1867,7 +1803,6 @@
                         </div>
                     </div>
 
-                    <!-- ASHWAGANDHA GUMMIES -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="ashwagandha ashwa gomitas gummies estres ansiedad dormir sueño relajacion calma">
                         <div class="producto-img-container"><img src="img/ashwagummies.png" alt="ASHWA GUMMIES"></div>
                         <div class="producto-info">
@@ -1881,7 +1816,6 @@
                         </div>
                     </div>
 
-                    <!-- MACA GUMMIES -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="maca gomitas gummies mujer hormonal libido fertilidad fatiga energia">
                         <div class="producto-img-container"><img src="img/macagummies.png" alt="MACA GUMMIES"></div>
                         <div class="producto-info">
@@ -1895,7 +1829,6 @@
                         </div>
                     </div>
 
-                    <!-- SHILAJIT GUMMIES -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="shilajit gomitas gummies testosterona fatiga energia memoria vitalidad">
                         <div class="producto-img-container"><img src="img/shilajitgummies.png" alt="SHILAJIT GUMMIES"></div>
                         <div class="producto-info">
@@ -1909,7 +1842,6 @@
                         </div>
                     </div>
 
-                    <!-- SHILAJIT RESINA -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="shilajit resina pura minerales desintoxicacion memoria fertilidad inmunologico">
                         <div class="producto-img-container"><img src="img/shilajitresina.png" alt="SHILAJIT RESINA"></div>
                         <div class="producto-info">
@@ -1923,7 +1855,6 @@
                         </div>
                     </div>
 
-                    <!-- SHILAJIT GOODSSY -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="shilajit goodssy capsulas metabolismo peso hormonal muscular oseo">
                         <div class="producto-img-container"><img src="img/shilajitgoodssy.png" alt="SHILAJIT GOODSSY"></div>
                         <div class="producto-info">
@@ -1937,7 +1868,6 @@
                         </div>
                     </div>
 
-                    <!-- POTENZIA MIEL -->
                     <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="potensia potencia miel sobre rapido 5 minutos libido pump ereccion">
                         <div class="producto-img-container"><img src="img/potenziamiel.png" alt="POTENZIA MIEL"></div>
                         <div class="producto-info">
@@ -1955,7 +1885,6 @@
                         </div>
                     </div>
 
-                    <!-- POTENZIA DROPS -->
                     <div class="producto-card" data-categories="inmediato energia" data-keywords="potensia potencia gotas drops liquido circulacion ereccion hormonal">
                         <div class="producto-img-container"><img src="img/potenziadrops.png" alt="POTENZIA DROPS"></div>
                         <div class="producto-info">
@@ -1969,7 +1898,6 @@
                         </div>
                     </div>
 
-                    <!-- POTENZIA OIL -->
                     <div class="producto-card" data-categories="inmediato" data-keywords="potensia potencia aceite oil gotas masaje ereccion local libido">
                         <div class="producto-img-container"><img src="img/potenziaoil.png" alt="POTENZIA OIL"></div>
                         <div class="producto-info">
@@ -1983,7 +1911,6 @@
                         </div>
                     </div>
 
-                    <!-- POTENZIA MULTIVITAMIN -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="potensia potencia multivitamin vitaminas defensas inmunologico energia diaria">
                         <div class="producto-img-container"><img src="img/potenziamultivitamin.png" alt="POTENZIA MULTIVITAMIN"></div>
                         <div class="producto-info">
@@ -1997,7 +1924,6 @@
                         </div>
                     </div>
 
-                    <!-- POTENZIA GUMMIES -->
                     <div class="producto-card" data-categories="inmediato energia" data-keywords="potensia potencia gomitas gummies libido circulacion desempeño">
                         <div class="producto-img-container"><img src="img/potenziagummies.png" alt="POTENZIA GUMMIES"></div>
                         <div class="producto-info">
@@ -2011,7 +1937,6 @@
                         </div>
                     </div>
 
-                    <!-- POTENZIA BLISTER -->
                     <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="potensia potencia blister pastilla tableta viagra inmediato rendimiento">
                         <div class="producto-img-container"><img src="img/potenziablister.png" alt="POTENZIA BLISTER"></div>
                         <div class="producto-info">
@@ -2029,7 +1954,6 @@
                         </div>
                     </div>
 
-                    <!-- NAD -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="nad antienvejecimiento celular atp energia cardiovascular resistencia">
                         <div class="producto-img-container"><img src="img/nad.png" alt="NAD"></div>
                         <div class="producto-info">
@@ -2043,7 +1967,6 @@
                         </div>
                     </div>
 
-                    <!-- BLACK ANT -->
                     <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="black ant hormiga negra gomita masticable ereccion libido viagra">
                         <div class="producto-img-container"><img src="img/blackant.png" alt="BLACK ANT"></div>
                         <div class="producto-info">
@@ -2061,7 +1984,6 @@
                         </div>
                     </div>
 
-                    <!-- POWER HORSE -->
                     <div class="producto-card" data-categories="inmediato diario energia" data-keywords="power horse caballo fuerza energia vitalidad masa muscular rendimiento">
                         <div class="producto-img-container"><img src="img/powerhorse.png" alt="POWER HORSE"></div>
                         <div class="producto-info">
@@ -2075,7 +1997,6 @@
                         </div>
                     </div>
 
-                    <!-- POWER V -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="power v testosterona aguante resistencia desempeño diario">
                         <div class="producto-img-container"><img src="img/powerv.png" alt="POWER V"></div>
                         <div class="producto-info">
@@ -2089,7 +2010,6 @@
                         </div>
                     </div>
 
-                    <!-- ALPHA MEN -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="alpha men alfa circulacion ereccion deseo sexual vitalidad">
                         <div class="producto-img-container"><img src="img/alphamen.png" alt="ALPHA MEN"></div>
                         <div class="producto-info">
@@ -2103,7 +2023,6 @@
                         </div>
                     </div>
 
-                    <!-- SUPER 4C-FACTOR -->
                     <div class="producto-card" data-categories="inmediato diario energia" data-keywords="super 4c factor flujo sanguineo libido resistencia fisica rendimiento">
                         <div class="producto-img-container"><img src="img/super4cfactor.png" alt="SUPER 4C-FACTOR"></div>
                         <div class="producto-info">
@@ -2117,7 +2036,6 @@
                         </div>
                     </div>
 
-                    <!-- T FACTOR MEN -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="t factor men fuerza muscular erecciones firmes tratamiento mes">
                         <div class="producto-img-container"><img src="img/tfactormen.png" alt="T FACTOR MEN"></div>
                         <div class="producto-info">
@@ -2131,7 +2049,6 @@
                         </div>
                     </div>
 
-                    <!-- TONG KALI -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="tong kali tongkat ali testosterona fertilidad estres ansiedad hormonal">
                         <div class="producto-img-container"><img src="img/tongkali.png" alt="TONG KALI"></div>
                         <div class="producto-info">
@@ -2145,7 +2062,6 @@
                         </div>
                     </div>
 
-                    <!-- VIGRA XL -->
                     <div class="producto-card" data-categories="diario retardante" data-keywords="viagra vigra xl circulacion erecciones firmes orgasmos control sexual">
                         <div class="producto-img-container"><img src="img/vigraxl.png" alt="VIGRA XL"></div>
                         <div class="producto-info">
@@ -2159,7 +2075,6 @@
                         </div>
                     </div>
 
-                    <!-- ERECTUS -->
                     <div class="producto-card" data-categories="diario inmediato energia" data-keywords="erectus ereccion libido energia salud reproductiva masculina">
                         <div class="producto-img-container"><img src="img/erectus.png" alt="ERECTUS"></div>
                         <div class="producto-info">
@@ -2173,7 +2088,6 @@
                         </div>
                     </div>
 
-                    <!-- ENGROMAX -->
                     <div class="producto-card" data-categories="diario" data-keywords="engromax engrosamiento alargamiento tamaño miembro crecimiento">
                         <div class="producto-img-container"><img src="img/engromax.png" alt="ENGROMAX"></div>
                         <div class="producto-info">
@@ -2187,7 +2101,6 @@
                         </div>
                     </div>
 
-                    <!-- POTENCY 3X CAPS -->
                     <div class="producto-card" data-categories="inmediato diario energia" data-keywords="potency 3x potencia capsulas circulacion ereccion resistencia">
                         <div class="producto-img-container"><img src="img/potency3xcaps.png" alt="POTENCY 3X CAPS"></div>
                         <div class="producto-info">
@@ -2201,7 +2114,6 @@
                         </div>
                     </div>
 
-                    <!-- POTENCY 3X GOTAS -->
                     <div class="producto-card" data-categories="inmediato retardante" data-keywords="potency 3x potencia gotas sublingual resistencia control desempeño ereccion">
                         <div class="producto-img-container"><img src="img/potency3xdrops.png" alt="POTENCY 3X GOTAS"></div>
                         <div class="producto-info">
@@ -2215,7 +2127,6 @@
                         </div>
                     </div>
 
-                    <!-- XTRONGER CAPS -->
                     <div class="producto-card" data-categories="inmediato precauciones" data-keywords="xtronger stronger 72 horas ocasional firmeza resistencia viagra">
                         <div class="producto-img-container"><img src="img/xtrongercaps.png" alt="XTRONGER CAPS"></div>
                         <div class="producto-info">
@@ -2233,7 +2144,6 @@
                         </div>
                     </div>
 
-                    <!-- MAXIMUS 4MEN ONLY -->
                     <div class="producto-card" data-categories="inmediato energia" data-keywords="maximus 4men tribulus terrestris rendimiento ocasional">
                         <div class="producto-img-container"><img src="img/maximus4men.png" alt="MAXIMUS 4MEN ONLY"></div>
                         <div class="producto-info">
@@ -2247,7 +2157,6 @@
                         </div>
                     </div>
 
-                    <!-- MR YOHIMBE -->
                     <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="mr yohimbe yohimbina circulacion vitalidad rendimiento sexual">
                         <div class="producto-img-container"><img src="img/mryohimbe.png" alt="MR YOHIMBE"></div>
                         <div class="producto-info">
@@ -2265,7 +2174,6 @@
                         </div>
                     </div>
 
-                    <!-- BLACK BULL EXTREME SOBRES -->
                     <div class="producto-card" data-categories="inmediato energia precauciones" data-keywords="black bull toro negro sobres booster energia resistencia rendimiento">
                         <div class="producto-img-container"><img src="img/blackbullextreme.png" alt="BLACK BULL EXTREME"></div>
                         <div class="producto-info">
@@ -2283,7 +2191,6 @@
                         </div>
                     </div>
 
-                    <!-- BLACK BULL EXTREME CAPS -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="black bull toro negro capsulas libido energia vitalidad">
                         <div class="producto-img-container"><img src="img/blackbullcaps.png" alt="BLACK BULL CAPS"></div>
                         <div class="producto-info">
@@ -2297,7 +2204,6 @@
                         </div>
                     </div>
 
-                    <!-- VIGRAMEN -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="vigramen viagra estres libido rendimiento vitalidad">
                         <div class="producto-img-container"><img src="img/vigramen.png" alt="VIGRAMEN"></div>
                         <div class="producto-info">
@@ -2311,7 +2217,6 @@
                         </div>
                     </div>
 
-                    <!-- DIA B-T GOTAS -->
                     <div class="producto-card" data-categories="diario precauciones" data-keywords="diabet gotas diabetes antioxidante antiinflamatorio inmunologico">
                         <div class="producto-img-container"><img src="img/diabtgotas.png" alt="DIA B-T GOTAS"></div>
                         <div class="producto-info">
@@ -2329,7 +2234,6 @@
                         </div>
                     </div>
 
-                    <!-- COLLAGEN CAPS -->
                     <div class="producto-card" data-categories="diario articulaciones" data-keywords="colageno collagen piel huesos articulaciones cartilagos tejidos">
                         <div class="producto-img-container"><img src="img/collagencaps.png" alt="COLLAGEN CAPS"></div>
                         <div class="producto-info">
@@ -2343,7 +2247,6 @@
                         </div>
                     </div>
 
-                    <!-- SUPER FLEX 2000 -->
                     <div class="producto-card" data-categories="diario articulaciones" data-keywords="super flex 2000 dolor articular cartilago rodillas rigidez artritis huesos">
                         <div class="producto-img-container"><img src="img/superflex2000.png" alt="SUPER FLEX 2000"></div>
                         <div class="producto-info">
@@ -2357,7 +2260,6 @@
                         </div>
                     </div>
 
-                    <!-- FLEX SOLUTION CAPS -->
                     <div class="producto-card" data-categories="diario articulaciones" data-keywords="flex solution capsulas dolor articular inflamacion cartilago movilidad">
                         <div class="producto-img-container"><img src="img/flexsolutioncaps.png" alt="FLEX SOLUTION CAPS"></div>
                         <div class="producto-info">
@@ -2371,7 +2273,6 @@
                         </div>
                     </div>
 
-                    <!-- OMEGA 3 -->
                     <div class="producto-card" data-categories="diario articulaciones" data-keywords="omega 3 corazon trigliceridos presion arterial memoria cardiovascular">
                         <div class="producto-img-container"><img src="img/omega3.png" alt="OMEGA 3"></div>
                         <div class="producto-info">
@@ -2385,7 +2286,6 @@
                         </div>
                     </div>
 
-                    <!-- WOMEN'S HORMONE BALANCE -->
                     <div class="producto-card" data-categories="diario" data-keywords="womens hormone balance mujer ciclo menstrual menopausia sueño peso">
                         <div class="producto-img-container"><img src="img/womenshormonebalance.png" alt="WOMEN'S HORMONE BALANCE"></div>
                         <div class="producto-info">
@@ -2399,7 +2299,6 @@
                         </div>
                     </div>
 
-                    <!-- FEMINA CÁPSULAS -->
                     <div class="producto-card" data-categories="diario" data-keywords="femina mujer sofocos calores menopausia hormonal huesos">
                         <div class="producto-img-container"><img src="img/feminacapsulas.png" alt="FEMINA CÁPSULAS"></div>
                         <div class="producto-info">
@@ -2413,7 +2312,6 @@
                         </div>
                     </div>
 
-                    <!-- FULL 4 WOMEN'S -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="full 4 womens mujer vitaminas defensas energia vitalidad">
                         <div class="producto-img-container"><img src="img/full4womens.png" alt="FULL 4 WOMEN'S"></div>
                         <div class="producto-info">
@@ -2427,7 +2325,6 @@
                         </div>
                     </div>
 
-                    <!-- FULL 4 MEN'S -->
                     <div class="producto-card" data-categories="diario energia" data-keywords="full 4 mens hombre libido energia circulacion rendimiento">
                         <div class="producto-img-container"><img src="img/full4mens.png" alt="FULL 4 MEN'S"></div>
                         <div class="producto-info">
@@ -2440,7 +2337,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </section>
 
@@ -2451,8 +2347,6 @@
                     <span class="section-counter"></span>
                 </h2>
                 <div class="productos-grid">
-
-                    <!-- DIABETIC PATCH -->
                     <div class="producto-card" data-categories="diario precauciones" data-keywords="diabetic patch parche diabetes azucar glucosa transdermico">
                         <div class="producto-img-container"><img src="img/diabeticpatch.png" alt="DIABETIC PATCH"></div>
                         <div class="producto-info">
@@ -2469,7 +2363,6 @@
                         </div>
                     </div>
 
-                    <!-- HIPERTENSIÓN PATCH -->
                     <div class="producto-card" data-categories="diario precauciones" data-keywords="hipertension patch parche presion arterial corazon cardiovascular">
                         <div class="producto-img-container"><img src="img/hypertensionpatch.png" alt="HIPERTENSIÓN PATCH"></div>
                         <div class="producto-info">
@@ -2486,7 +2379,6 @@
                         </div>
                     </div>
 
-                    <!-- PARCHE PROSTÁTICO -->
                     <div class="producto-card" data-categories="diario prostata" data-keywords="parche prostatico prostata orinar vejiga miccion inflamacion">
                         <div class="producto-img-container"><img src="img/parcheprostatico.png" alt="PARCHE PROSTÁTICO"></div>
                         <div class="producto-info">
@@ -2499,7 +2391,6 @@
                         </div>
                     </div>
 
-                    <!-- PARCHES PESO -->
                     <div class="producto-card" data-categories="diario" data-keywords="parches peso abdomen piernas adelgazar grasa apetito tonificar">
                         <div class="producto-img-container"><img src="img/parchespeso.png" alt="PARCHES PESO"></div>
                         <div class="producto-info">
@@ -2511,7 +2402,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </section>
 
@@ -2522,8 +2412,6 @@
                     <span class="section-counter"></span>
                 </h2>
                 <div class="productos-grid">
-
-                    <!-- STUD 100 -->
                     <div class="producto-card" data-categories="inmediato retardante precauciones" data-keywords="stud 100 spray retardante eyaculacion precoz durar mas control">
                         <div class="producto-img-container"><img src="img/stud100.png" alt="STUD 100"></div>
                         <div class="producto-info">
@@ -2541,7 +2429,6 @@
                         </div>
                     </div>
 
-                    <!-- POTENZIA SPRAY -->
                     <div class="producto-card" data-categories="inmediato retardante precauciones" data-keywords="potensia potencia spray retardante eyaculacion durar mas control">
                         <div class="producto-img-container"><img src="img/potenziaspray.png" alt="POTENZIA SPRAY"></div>
                         <div class="producto-info">
@@ -2559,7 +2446,6 @@
                         </div>
                     </div>
 
-                    <!-- BIG XXL CREMA -->
                     <div class="producto-card" data-categories="inmediato diario retardante" data-keywords="big xxl crema rojo volumen firmeza retardante masaje tamaño">
                         <div class="producto-img-container"><img src="img/bigxxl.png" alt="BIG XXL CREMA"></div>
                         <div class="producto-info">
@@ -2573,7 +2459,6 @@
                         </div>
                     </div>
 
-                    <!-- RHINO GOLD -->
                     <div class="producto-card" data-categories="inmediato retardante" data-keywords="rhino gold gel estimulante retardante ereccion">
                         <div class="producto-img-container"><img src="img/rhinogold.png" alt="RHINO GOLD"></div>
                         <div class="producto-info">
@@ -2587,7 +2472,6 @@
                         </div>
                     </div>
 
-                    <!-- MAXMAN GEL -->
                     <div class="producto-card" data-categories="inmediato retardante precauciones" data-keywords="maxman gel masaje retardante ereccion firme">
                         <div class="producto-img-container"><img src="img/maxman.png" alt="MAXMAN GEL"></div>
                         <div class="producto-info">
@@ -2605,7 +2489,6 @@
                         </div>
                     </div>
 
-                    <!-- TITAN GOLD GEL -->
                     <div class="producto-card" data-categories="inmediato diario retardante" data-keywords="titan gold gel retardante lubricante ereccion tamaño">
                         <div class="producto-img-container"><img src="img/titangold.png" alt="TITAN GOLD GEL"></div>
                         <div class="producto-info">
@@ -2619,7 +2502,6 @@
                         </div>
                     </div>
 
-                    <!-- ENLARGER MASSAGE OIL -->
                     <div class="producto-card" data-categories="inmediato" data-keywords="enlarger massage oil aceite lubricante masaje friccion">
                         <div class="producto-img-container"><img src="img/enlargermassageoil.png" alt="ENLARGER MASSAGE OIL"></div>
                         <div class="producto-info">
@@ -2633,7 +2515,6 @@
                         </div>
                     </div>
 
-                    <!-- ENLARGER OIL/X -->
                     <div class="producto-card" data-categories="inmediato precauciones" data-keywords="enlarger oil x gel estimulante frio calor mentol sensibilidad">
                         <div class="producto-img-container"><img src="img/enlargeroilx.png" alt="ENLARGER OIL/X"></div>
                         <div class="producto-info">
@@ -2651,7 +2532,6 @@
                         </div>
                     </div>
 
-                    <!-- FLEX SOLUTION CREMA -->
                     <div class="producto-card" data-categories="inmediato articulaciones" data-keywords="flex solution crema dolor muscular articular inflamacion rodilla espalda">
                         <div class="producto-img-container"><img src="img/flexsolutioncrema.png" alt="FLEX SOLUTION CREMA"></div>
                         <div class="producto-info">
@@ -2664,7 +2544,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </section>
 
@@ -2675,8 +2554,6 @@
                     <span class="section-counter"></span>
                 </h2>
                 <div class="productos-grid">
-
-                    <!-- ELASTIC RING -->
                     <div class="producto-card" data-categories="inmediato retardante precauciones" data-keywords="elastic pleasure ring anillo constriccion firmeza retardar">
                         <div class="producto-img-container"><img src="img/elasticring.png" alt="ELASTIC RING"></div>
                         <div class="producto-info">
@@ -2693,7 +2570,6 @@
                         </div>
                     </div>
 
-                    <!-- LILY / PLAY / MAGIC RING -->
                     <div class="producto-card" data-categories="inmediato precauciones" data-keywords="lily play magic ring anillo soporte sensibilidad rigidez">
                         <div class="producto-img-container"><img src="img/magicring.png" alt="MAGIC RING"></div>
                         <div class="producto-info">
@@ -2710,7 +2586,6 @@
                         </div>
                     </div>
 
-                    <!-- ELECTRIC PUMP -->
                     <div class="producto-card" data-categories="inmediato precauciones" data-keywords="electric pump bomba vacio automatica ereccion rehabilitacion">
                         <div class="producto-img-container"><img src="img/electricpump.png" alt="ELECTRIC PUMP"></div>
                         <div class="producto-info">
@@ -2727,7 +2602,6 @@
                         </div>
                     </div>
 
-                    <!-- MANUAL PUMP -->
                     <div class="producto-card" data-categories="inmediato precauciones" data-keywords="manual hydro pump bomba vacio aire agua firmeza">
                         <div class="producto-img-container"><img src="img/manualpump.png" alt="MANUAL PUMP"></div>
                         <div class="producto-info">
@@ -2744,7 +2618,6 @@
                         </div>
                     </div>
 
-                    <!-- VAG TOY -->
                     <div class="producto-card" data-categories="inmediato" data-keywords="vag toy accesorio silicona masturbador estimulacion individual">
                         <div class="producto-img-container"><img src="img/vagtoy.png" alt="VAG TOY"></div>
                         <div class="producto-info">
@@ -2756,7 +2629,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </section>
         </div>
@@ -2766,7 +2638,6 @@
         <!-- ============================================================ -->
         <div id="module-2" class="module-view">
 
-            <!-- BUSCADOR RÁPIDO DEL MÓDULO 2 -->
             <section class="search-hub" aria-label="Buscador de objeciones y cierres comerciales">
                 <div class="catalog-toolbar" role="search">
                     <label class="search-label" for="objection-search">
@@ -2783,7 +2654,6 @@
                     <span class="search-count" id="obj-search-count">20 objeciones</span>
                 </div>
 
-                <!-- Sub-navegación Sección A (Objeciones) / Sección B (Cierres Comerciales) -->
                 <div class="module2-subnav">
                     <div class="subnav-buttons">
                         <button type="button" class="subnav-pill active" data-subpanel="panel-objeciones">
@@ -2796,7 +2666,6 @@
                 </div>
             </section>
 
-            <!-- SECCIÓN A: BANCO DE OBJECIONES -->
             <div id="panel-objeciones" class="subpanel-view active">
                 <div class="objections-workspace">
                     <aside class="objections-list-panel" id="objections-list" aria-label="Listado rápido de objeciones"></aside>
@@ -2804,7 +2673,6 @@
                 </div>
             </div>
 
-            <!-- SECCIÓN B: BANCO INDEPENDIENTE DE CIERRES COMERCIALES -->
             <div id="panel-cierres" class="subpanel-view">
                 <div class="quick-filters-bar" style="border-top:none; padding-top:0; margin-bottom:18px;" id="closing-type-filters">
                     <span class="filters-title">Tipo de cierre:</span>
@@ -2826,7 +2694,6 @@
         <!-- ============================================================ -->
         <div id="module-3" class="module-view">
 
-            <!-- ENCABEZADO PEDAGÓGICO DEL MÓDULO 3 -->
             <section class="m3-hero-banner" aria-label="Introducción al Módulo 3">
                 <div class="m3-hero-content">
                     <span class="m3-hero-badge">🎓 Escuela Comercial Contacto Vital</span>
@@ -2841,7 +2708,6 @@
                 </div>
             </section>
 
-            <!-- BUSCADOR Y NAVEGACIÓN POR CATEGORÍAS DEL MÓDULO 3 -->
             <section class="search-hub" aria-label="Buscador de técnicas, mentalidad y referentes de venta">
                 <div class="catalog-toolbar" role="search">
                     <label class="search-label" for="m3-search">
@@ -2873,11 +2739,9 @@
                 </div>
             </section>
 
-            <!-- CATEGORÍA 1: MENTALIDAD COMERCIAL -->
             <div id="m3-mentalidad" class="subpanel-view active">
                 <div class="m3-cards-grid" id="m3-mentalidad-grid"></div>
 
-                <!-- Ejercicio Práctico Interactivo: Evalúa tu Potencia Comercial -->
                 <article class="m3-card" style="margin-top: 22px; border-top-color: #059669;" id="m3-checklist-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                         <div>
@@ -2908,7 +2772,6 @@
                 </article>
             </div>
 
-            <!-- CATEGORÍA 2: APRENDE DE LOS GRANDES VENDEDORES (14 REFERENTES) -->
             <div id="m3-referentes" class="subpanel-view">
                 <div class="objections-workspace">
                     <aside class="objections-list-panel" id="mentors-list" aria-label="Listado de 14 grandes vendedores"></aside>
@@ -2916,7 +2779,6 @@
                 </div>
             </div>
 
-            <!-- CATEGORÍA 3: TÉCNICAS DE VENTA -->
             <div id="m3-tecnicas" class="subpanel-view">
                 <div class="quick-filters-bar" style="border-top:none; padding-top:0; margin-bottom:18px;" id="m3-tech-filters">
                     <span class="filters-title">Pilar técnico:</span>
@@ -2936,7 +2798,7 @@
 
     <script>
         /* =====================================================================
-           MÓDULO 2: DATOS APROBADOS DE FORMACIÓN COMERCIAL
+           MÓDULO 2: DATOS APROBADOS DE FORMACIÓN COMERCIAL (20 OBJECIONES)
            ===================================================================== */
         const BANCO_OBJECIONES = [
             {
@@ -3120,21 +2982,6 @@
                 cierre: "La confianza comienza con información clara. Vamos a revisar juntos tu tratamiento, el valor de tu compra y las condiciones de entrega. Confirmame tu dirección y dejamos tu pedido organizado."
             }
         ];
-            { id: 7, objecion: "Me estoy mudando y no puedo recibir.", keywords: "mudanza cambio casa direccion envio", pendiente: true },
-            { id: 8, objecion: "Solo estaré en USA por estos días.", keywords: "viaje estados unidos vacaciones dias", pendiente: true },
-            { id: 9, objecion: "No tengo dónde recibir el paquete.", keywords: "recibir correo oficina discrecion", pendiente: true },
-            { id: 10, objecion: "No me sé la dirección.", keywords: "calle numero casa ubicacion", pendiente: true },
-            { id: 11, objecion: "No me sé el código postal.", keywords: "zip code ciudad estado", pendiente: true },
-            { id: 12, objecion: "Es muy caro.", keywords: "precio costoso mucho dinero", pendiente: true },
-            { id: 13, objecion: "Un amigo lo probó y no le funcionó.", keywords: "conocido primo vecino comentario", pendiente: true },
-            { id: 14, objecion: "No tengo la dirección ahora y no estoy en mi casa.", keywords: "calle trabajo fuera casa", pendiente: true },
-            { id: 15, objecion: "No estoy seguro, mejor llámeme después.", keywords: "inseguro duda llamar mañana tarde", pendiente: true },
-            { id: 16, objecion: "Estoy ocupado y tengo que colgar.", keywords: "ocupado reunion tiempo rapido", pendiente: true },
-            { id: 17, objecion: "Tengo que colgar.", keywords: "cortar llamada prisa", pendiente: true },
-            { id: 18, objecion: "Voy manejando, llámeme después.", keywords: "carro conduciendo trafico", pendiente: true },
-            { id: 19, objecion: "Llegó mi jefe y ahora no puedo hablar.", keywords: "trabajo patron supervisor", pendiente: true },
-            { id: 20, objecion: "No confío en comprar por teléfono.", keywords: "seguridad estafa miedo datos tarjeta", pendiente: true }
-        ];
 
         const BANCO_CIERRES = [
             {
@@ -3188,7 +3035,7 @@
         ];
 
         /* =====================================================================
-           MÓDULO 3: DATOS ESTRUCTURADOS DE FORMACIÓN COMERCIAL (TEXTO ÍNTEGRO DEL PDF)
+           MÓDULO 3: DATOS ESTRUCTURADOS DE FORMACIÓN COMERCIAL (TEXTO ÍNTEGRO)
            ===================================================================== */
         const M3_MENTALIDAD_BLOQUES = [
             {
@@ -4262,22 +4109,6 @@
                     return;
                 }
 
-                if (obj.pendiente) {
-                    objectionDetailEl.innerHTML = `
-                        <div class="obj-detail-header">
-                            <div>
-                                <span class="obj-detail-tag">Objeción #${obj.id}</span>
-                                <h2 class="obj-detail-title">"${obj.objecion}"</h2>
-                            </div>
-                        </div>
-                        <div class="pending-notice-box">
-                            <strong>⏳ Respuesta en construcción por Formación Comercial:</strong><br>
-                            Esta objeción ya se encuentra registrada en el listado oficial (#${obj.id}). Tan pronto Formación Corporativa apruebe el guion de Desarme Mental, Argumento, Beneficio y Cierre, se visualizará aquí.
-                        </div>
-                    `;
-                    return;
-                }
-
                 const fullScript = `${obj.desarme} ${obj.argumento} ${obj.beneficio}\n\nCierre: ${obj.cierre}`;
 
                 objectionDetailEl.innerHTML = `
@@ -4357,7 +4188,6 @@
                             <span class="obj-num-badge">${item.id}</span>
                             <span>${item.objecion}</span>
                         </span>
-                        ${item.pendiente ? '<span class="obj-status-pill">Pendiente</span>' : ''}
                     `;
                     btn.addEventListener('click', function () {
                         selectedObjectionId = item.id;
@@ -4469,7 +4299,6 @@
                 });
             });
 
-            // 1. Renderizar Mentalidad Comercial
             function renderMentalidad(query) {
                 const q = normalize(query);
                 const tokens = q ? q.split(' ') : [];
@@ -4506,7 +4335,6 @@
                 return filtered.length;
             }
 
-            // Checklist interactivo de potencia comercial
             const powerChecks = Array.from(document.querySelectorAll('.m3-power-check'));
             const scoreLabel = document.getElementById('m3-score-label');
             const scoreFeedback = document.getElementById('m3-score-feedback');
@@ -4541,7 +4369,6 @@
                 updateChecklistScore();
             });
 
-            // 2. Renderizar Grandes Vendedores (14 Referentes con texto literal y espacio de foto)
             function renderMentorDetail(mentor) {
                 if (!mentor) {
                     mentorDetailEl.innerHTML = `<p style="color:var(--text-muted); margin:0;">Selecciona un referente comercial de la lista para estudiar sus principios y aplicación en Contacto Vital.</p>`;
@@ -4677,7 +4504,6 @@
                 return filtered.length;
             }
 
-            // 3. Renderizar Técnicas de Venta
             function renderTecnicas(query) {
                 const q = normalize(query);
                 const tokens = q ? q.split(' ') : [];
